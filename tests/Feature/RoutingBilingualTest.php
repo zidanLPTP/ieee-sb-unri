@@ -2,10 +2,22 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class RoutingBilingualTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->withoutVite();
+        $this->seed(DatabaseSeeder::class);
+    }
+
     public function test_halaman_akar_mengarahkan_ke_beranda_bahasa_indonesia(): void
     {
         $respons = $this->get('/');
@@ -14,37 +26,50 @@ class RoutingBilingualTest extends TestCase
         $respons->assertRedirect('/id');
     }
 
-    public function test_rute_beranda_id_mengatur_locale_indonesia(): void
+    public function test_rute_beranda_id_dan_en_merender_komponen_layout_editorial(): void
     {
-        $respons = $this->get('/id');
-
-        $respons->assertStatus(200);
+        $responsId = $this->get('/id');
+        $responsId->assertStatus(200);
         $this->assertSame('id', app()->getLocale());
+        $responsId->assertSee('data-scrollspy-nav', false);
+        $responsId->assertSee('data-lang-switch="en"', false);
+        $responsId->assertSee('Sinergi Kolaborasi untuk Teknologi Berkelanjutan');
+
+        $responsEn = $this->get('/en');
+        $responsEn->assertStatus(200);
+        $this->assertSame('en', app()->getLocale());
+        $responsEn->assertSee('Synergy Collaboration for Sustainable Technology');
     }
 
-    public function test_rute_beranda_en_mengatur_locale_inggris(): void
+    public function test_seluruh_rute_publik_id_dan_en_merender_tanpa_error(): void
     {
-        $respons = $this->get('/en');
+        $daftarUrl = [
+            '/id/tentang',
+            '/en/about',
+            '/id/acara',
+            '/en/events',
+            '/id/acara/contoh-acara',
+            '/en/events/contoh-acara',
+            '/id/berita',
+            '/en/news',
+            '/id/berita/contoh-berita',
+            '/en/news/contoh-berita',
+            '/id/galeri',
+            '/en/gallery',
+            '/id/pendaftaran',
+            '/en/registration',
+        ];
 
-        $respons->assertStatus(200);
-        $this->assertSame('en', app()->getLocale());
+        foreach ($daftarUrl as $url) {
+            $this->get($url)->assertStatus(200);
+        }
     }
 
-    public function test_peralihan_rute_halaman_publik_id_dan_en_aktif(): void
+    public function test_pengalih_bahasa_memetakan_rute_aktif_ke_padanan_bahasa_lain(): void
     {
-        $this->get('/id/tentang')->assertStatus(200);
-        $this->assertSame('id', app()->getLocale());
-
-        $this->get('/en/about')->assertStatus(200);
-        $this->assertSame('en', app()->getLocale());
-
-        $this->get('/id/acara')->assertStatus(200);
-        $this->get('/en/events')->assertStatus(200);
-        $this->get('/id/berita')->assertStatus(200);
-        $this->get('/en/news')->assertStatus(200);
-        $this->get('/id/galeri')->assertStatus(200);
-        $this->get('/en/gallery')->assertStatus(200);
-        $this->get('/id/pendaftaran')->assertStatus(200);
-        $this->get('/en/registration')->assertStatus(200);
+        $this->get('/id/tentang')->assertSee(route('en.tentang'), false);
+        $this->get('/en/about')->assertSee(route('id.tentang'), false);
+        $this->get('/id/acara')->assertSee(route('en.acara.indeks'), false);
+        $this->get('/id/berita/riset-unri')->assertSee(route('en.berita.detail', ['slug' => 'riset-unri']), false);
     }
 }

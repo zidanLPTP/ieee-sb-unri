@@ -6,6 +6,7 @@ use App\Contracts\KontrakLayananMedia;
 use App\Services\Media\LayananMediaCloudinary;
 use App\Services\Media\LayananMediaLokal;
 use App\Services\Media\LayananMediaR2;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -29,6 +30,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Blade::anonymousComponentPath(resource_path('views/komponen'));
+        Blade::anonymousComponentPath(resource_path('views/tata-letak'), 'tata-letak');
     }
 }
