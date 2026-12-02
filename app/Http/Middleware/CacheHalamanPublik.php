@@ -17,11 +17,16 @@ class CacheHalamanPublik
 
     public function handle(Request $request, Closure $next): Response
     {
-        if (! $request->isMethod('GET') || app()->environment('local', 'testing')) {
+        $cacheAktif = config('cache.publik_aktif', ! app()->environment('local', 'testing'));
+
+        if (! $request->isMethod('GET') || ! $cacheAktif) {
             return $next($request);
         }
 
-        $kunci = 'halaman_publik:'.sha1($request->fullUrl());
+        $query = $request->query();
+        ksort($query);
+        $queryString = http_build_query($query);
+        $kunci = 'halaman_publik:'.sha1(app()->getLocale().'|'.$request->path().'|'.$queryString);
         $store = Cache::store('file');
 
         if ($store->has($kunci)) {

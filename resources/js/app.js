@@ -5,6 +5,83 @@ import gsap from 'gsap';
 window.Alpine = Alpine;
 window.gsap = gsap;
 
+window.kalenderAcara = function (daftarAcara = [], labelBulan = []) {
+    const sekarang = new Date();
+    const acaraPertama = daftarAcara.length > 0 && daftarAcara[0].tanggal
+        ? new Date(`${daftarAcara[0].tanggal}T00:00:00`)
+        : sekarang;
+
+    return {
+        tahun: acaraPertama.getFullYear(),
+        bulan: acaraPertama.getMonth(),
+        tanggalTerpilih: daftarAcara.length > 0 ? daftarAcara[0].tanggal : sekarang.toISOString().slice(0, 10),
+        daftarAcara,
+        labelBulan,
+
+        get judulBulan() {
+            const nama = this.labelBulan[this.bulan] || '';
+            return `${nama} ${this.tahun}`;
+        },
+
+        get selKosongAwal() {
+            return new Date(this.tahun, this.bulan, 1).getDay();
+        },
+
+        get daftarHari() {
+            const jumlahHari = new Date(this.tahun, this.bulan + 1, 0).getDate();
+            const hasil = [];
+
+            for (let hari = 1; hari <= jumlahHari; hari++) {
+                const bln = String(this.bulan + 1).padStart(2, '0');
+                const tgl = String(hari).padStart(2, '0');
+                const iso = `${this.tahun}-${bln}-${tgl}`;
+                const acaraHariIni = this.daftarAcara.filter((a) => a.tanggal === iso);
+
+                hasil.push({
+                    angka: hari,
+                    iso,
+                    punyaAcara: acaraHariIni.length > 0,
+                    jumlah: acaraHariIni.length,
+                });
+            }
+
+            return hasil;
+        },
+
+        get acaraTerpilih() {
+            return this.daftarAcara.filter((a) => a.tanggal === this.tanggalTerpilih);
+        },
+
+        pilihTanggal(iso) {
+            this.tanggalTerpilih = iso;
+        },
+
+        bulanSebelumnya() {
+            if (this.bulan === 0) {
+                this.bulan = 11;
+                this.tahun -= 1;
+            } else {
+                this.bulan -= 1;
+            }
+        },
+
+        bulanBerikutnya() {
+            if (this.bulan === 11) {
+                this.bulan = 0;
+                this.tahun += 1;
+            } else {
+                this.bulan += 1;
+            }
+        },
+
+        keBulanIni() {
+            const kini = new Date();
+            this.tahun = kini.getFullYear();
+            this.bulan = kini.getMonth();
+        },
+    };
+};
+
 Alpine.start();
 
 const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -84,27 +161,53 @@ function inisialisasiScrollspy() {
         });
     };
 
-    const observer = new IntersectionObserver(
-        (entries) => {
-            const terlihat = entries
-                .filter((entry) => entry.isIntersecting)
-                .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    const perbaruiDariPosisi = () => {
+        const tinggiDokumen = document.documentElement.scrollHeight;
+        const batasBawah = window.scrollY + window.innerHeight >= tinggiDokumen - 24;
 
-            if (terlihat.length > 0) {
-                const target = terlihat[0].target;
-                aturSeksiAktif(target.dataset.scrollspyId, target.dataset.tema);
+        if (batasBawah) {
+            const terakhir = daftarSeksi[daftarSeksi.length - 1];
+            aturSeksiAktif(terakhir.dataset.scrollspyId, terakhir.dataset.tema);
+            return;
+        }
+
+        const titikBaca = window.scrollY + Math.min(240, window.innerHeight * 0.34);
+        let kandidat = daftarSeksi[0];
+
+        for (const seksi of daftarSeksi) {
+            const posisiAtas = seksi.getBoundingClientRect().top + window.scrollY;
+            if (posisiAtas <= titikBaca) {
+                kandidat = seksi;
             }
-        },
+        }
+
+        aturSeksiAktif(kandidat.dataset.scrollspyId, kandidat.dataset.tema);
+    };
+
+    let terjadwal = false;
+    const jadwalkanPembaruan = () => {
+        if (terjadwal) return;
+        terjadwal = true;
+        requestAnimationFrame(() => {
+            terjadwal = false;
+            perbaruiDariPosisi();
+        });
+    };
+
+    const observer = new IntersectionObserver(
+        () => jadwalkanPembaruan(),
         {
-            rootMargin: '-25% 0px -55% 0px',
-            threshold: [0, 0.2, 0.5, 0.8],
+            rootMargin: '-20% 0px -50% 0px',
+            threshold: [0, 0.25, 0.5],
         },
     );
 
     daftarSeksi.forEach((seksi) => observer.observe(seksi));
+    window.addEventListener('scroll', jadwalkanPembaruan, { passive: true });
+    window.addEventListener('resize', jadwalkanPembaruan, { passive: true });
 
     // Set state awal sesuai seksi pertama
-    aturSeksiAktif(daftarSeksi[0].dataset.scrollspyId, daftarSeksi[0].dataset.tema);
+    perbaruiDariPosisi();
 
     daftarTautan.forEach((tautan) => {
         tautan.addEventListener('click', (e) => {
