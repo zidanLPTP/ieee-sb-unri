@@ -10,7 +10,21 @@
         {{-- Grid Arsitektural 1px Menyambung Antar Kolom --}}
         <div class="grid border-x border-[var(--color-hairline-dark)] lg:grid-cols-12 lg:divide-x lg:divide-[var(--color-hairline-dark)]">
             {{-- Kolom Identitas & Sekretariat --}}
+            @php
+                $urlLogoTerang = \App\Support\AsetStatis::url('logo_terang');
+                $urlLogoIeeeIndonesia = \App\Support\AsetStatis::url('logo_ieee_indonesia');
+                $urlLogoUnri = \App\Support\AsetStatis::url('logo_unri');
+                $urlLogoIeee = \App\Support\AsetStatis::url('logo_ieee');
+            @endphp
             <div class="p-6 sm:p-8 lg:col-span-6">
+                @if ($urlLogoTerang)
+                    <img
+                        src="{{ $urlLogoTerang }}"
+                        alt="{{ __('publik.singkatan') }}"
+                        loading="lazy"
+                        class="mb-4 h-10 w-auto object-contain"
+                    >
+                @endif
                 <p class="mb-2 font-mono text-xs tracking-[0.08em] uppercase text-[var(--color-golden-yellow)]">
                     {{ __('publik.afiliasi') }}
                 </p>
@@ -22,24 +36,30 @@
                 </p>
 
                 <div class="mt-6 flex flex-wrap items-center gap-6 border-t border-[var(--color-hairline-dark)] pt-5">
-                    <img
-                        src="{{ asset('images/merek/logo-ieee-indonesia.svg') }}"
-                        alt="IEEE Indonesia Section"
-                        loading="lazy"
-                        class="h-9 w-auto object-contain"
-                    >
-                    <img
-                        src="{{ asset('images/merek/logo-unri.png') }}"
-                        alt="Universitas Riau"
-                        loading="lazy"
-                        class="h-10 w-auto object-contain"
-                    >
-                    <img
-                        src="{{ asset('images/merek/ieee-logo.jpg') }}"
-                        alt="IEEE"
-                        loading="lazy"
-                        class="h-9 w-auto object-contain"
-                    >
+                    @if ($urlLogoIeeeIndonesia)
+                        <img
+                            src="{{ $urlLogoIeeeIndonesia }}"
+                            alt="IEEE Indonesia Section"
+                            loading="lazy"
+                            class="h-9 w-auto object-contain"
+                        >
+                    @endif
+                    @if ($urlLogoUnri)
+                        <img
+                            src="{{ $urlLogoUnri }}"
+                            alt="Universitas Riau"
+                            loading="lazy"
+                            class="h-10 w-auto object-contain"
+                        >
+                    @endif
+                    @if ($urlLogoIeee)
+                        <img
+                            src="{{ $urlLogoIeee }}"
+                            alt="IEEE"
+                            loading="lazy"
+                            class="h-9 w-auto object-contain"
+                        >
+                    @endif
                 </div>
 
                 <div class="mt-5 border-t border-[var(--color-hairline-dark)] pt-5">

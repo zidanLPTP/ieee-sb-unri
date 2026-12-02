@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AcaraAdminController;
+use App\Http\Controllers\Admin\AkunAdminController;
 use App\Http\Controllers\Admin\AuthAdminController;
 use App\Http\Controllers\Admin\BeritaAdminController;
 use App\Http\Controllers\Admin\DashboardAdminController;
@@ -10,9 +11,11 @@ use App\Http\Controllers\Admin\KepengurusanAdminController;
 use App\Http\Controllers\Admin\MitraAdminController;
 use App\Http\Controllers\Admin\TerjemahanAdminController;
 use App\Http\Controllers\HalamanPublikController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect('/id', 302));
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 Route::prefix('id')
     ->name('id.')
@@ -53,6 +56,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth')->group(function () {
         Route::post('/keluar', [AuthAdminController::class, 'keluar'])->name('keluar');
         Route::get('/', [DashboardAdminController::class, 'indeks'])->name('dashboard');
+        Route::get('/akun', [AkunAdminController::class, 'edit'])->name('akun.edit');
+        Route::put('/akun', [AkunAdminController::class, 'update'])->name('akun.perbarui');
         Route::post('/cache/segarkan', [DashboardAdminController::class, 'segarkanCache'])->name('cache.segarkan');
         Route::post('/api/terjemahkan', [TerjemahanAdminController::class, 'terjemahkan'])
             ->middleware('throttle:20,1')

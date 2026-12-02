@@ -47,14 +47,25 @@
                     </div>
                 </div>
 
+                @php
+                    $urlSekretariat = \App\Support\AsetStatis::url('sekretariat');
+                @endphp
                 <div class="lg:col-span-5">
                     <div class="border border-[var(--color-hairline-dark)] bg-[var(--color-deep-navy)] p-2">
-                        <img
-                            src="{{ asset('images/beranda/sekretariat.webp') }}"
-                            alt="{{ $localeAktif === 'id' ? 'Sekretariat IEEE SB UNRI' : 'IEEE SB UNRI Secretariat' }}"
-                            loading="lazy"
-                            class="aspect-[4/3] w-full object-cover"
-                        >
+                        @if ($urlSekretariat)
+                            <img
+                                src="{{ $urlSekretariat }}"
+                                alt="{{ $localeAktif === 'id' ? 'Sekretariat IEEE SB UNRI' : 'IEEE SB UNRI Secretariat' }}"
+                                loading="lazy"
+                                class="aspect-[4/3] w-full object-cover"
+                            >
+                        @else
+                            <x-placeholder-visual
+                                rasio="4/3"
+                                label="SEKRETARIAT IEEE SB UNRI"
+                                tema="gelap"
+                            />
+                        @endif
                     </div>
                 </div>
             </div>

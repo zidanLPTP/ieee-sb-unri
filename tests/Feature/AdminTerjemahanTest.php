@@ -22,9 +22,39 @@ class AdminTerjemahanTest extends TestCase
         $this->admin = Pengguna::where('email', '4dm1nIEEE@ieeesb.unri.ac.id')->firstOrFail();
     }
 
-    public function test_endpoint_terjemahan_mengembalikan_error_ramah_jika_api_key_kosong(): void
+    public function test_endpoint_terjemahan_menggunakan_layanan_gratis_jika_api_key_kosong(): void
     {
         config(['services.gemini.api_key' => '']);
+
+        Http::fake([
+            'translate.googleapis.com/*' => Http::response([
+                [
+                    ['IoT Workshop', 'Lokakarya IoT', null, null, 1],
+                ],
+            ], 200),
+        ]);
+
+        $this->actingAs($this->admin)
+            ->postJson('/admin/api/terjemahkan', [
+                'arah' => 'id_ke_en',
+                'fields' => ['judul' => 'Lokakarya IoT'],
+            ])
+            ->assertStatus(200)
+            ->assertJson([
+                'hasil' => [
+                    'judul' => 'IoT Workshop',
+                ],
+            ]);
+    }
+
+    public function test_endpoint_terjemahan_fallback_ke_mymemory_dan_mengembalikan_422_jika_semua_gagal(): void
+    {
+        config(['services.gemini.api_key' => '']);
+
+        Http::fake([
+            'translate.googleapis.com/*' => Http::response([], 503),
+            'api.mymemory.translated.net/*' => Http::response([], 503),
+        ]);
 
         $this->actingAs($this->admin)
             ->postJson('/admin/api/terjemahkan', [

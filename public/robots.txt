@@ -1,2 +1,6 @@
 User-agent: *
-Disallow:
+Allow: /id
+Allow: /en
+Disallow: /admin
+
+Sitemap: https://ieeesb.unri.ac.id/sitemap.xml

@@ -12,7 +12,9 @@
         ['label' => 'Kepengurusan', 'route' => 'admin.kepengurusan.indeks', 'aktif' => request()->routeIs('admin.kepengurusan.*')],
         ['label' => 'Mitra / Partner', 'route' => 'admin.mitra.index', 'aktif' => request()->routeIs('admin.mitra.*')],
         ['label' => 'Instagram', 'route' => 'admin.instagram.index', 'aktif' => request()->routeIs('admin.instagram.*')],
+        ['label' => 'Pengaturan Akun', 'route' => 'admin.akun.edit', 'aktif' => request()->routeIs('admin.akun.*')],
     ];
+    $urlLogoTerang = \App\Support\AsetStatis::url('logo_terang');
 @endphp
 
 <!DOCTYPE html>
@@ -21,6 +23,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="robots" content="noindex, nofollow">
     <title>{{ $judul }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
@@ -48,17 +51,25 @@
             <div>
                 <div class="flex h-16 items-center justify-between border-b border-[var(--color-hairline-dark)] px-6">
                     <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center border border-[var(--color-golden-yellow)] bg-[var(--color-deep-navy)] font-mono text-xs font-semibold text-[var(--color-golden-yellow)]">
-                            SB
-                        </span>
-                        <span class="flex flex-col leading-tight">
-                            <span class="font-display text-xs font-bold tracking-tight text-[var(--color-paper-on-dark)]">
-                                IEEE SB UNRI
+                        @if ($urlLogoTerang)
+                            <img
+                                src="{{ $urlLogoTerang }}"
+                                alt="IEEE SB UNRI"
+                                class="h-8 w-auto object-contain"
+                            >
+                        @else
+                            <span class="flex h-8 w-8 items-center justify-center border border-[var(--color-golden-yellow)] bg-[var(--color-deep-navy)] font-mono text-xs font-semibold text-[var(--color-golden-yellow)]">
+                                SB
                             </span>
-                            <span class="font-mono text-[10px] tracking-[0.08em] uppercase text-[var(--color-muted-on-dark)]">
-                                Studio CMS
+                            <span class="flex flex-col leading-tight">
+                                <span class="font-display text-xs font-bold tracking-tight text-[var(--color-paper-on-dark)]">
+                                    IEEE SB UNRI
+                                </span>
+                                <span class="font-mono text-[10px] tracking-[0.08em] uppercase text-[var(--color-muted-on-dark)]">
+                                    Studio CMS
+                                </span>
                             </span>
-                        </span>
+                        @endif
                     </a>
                     <button
                         type="button"
@@ -127,7 +138,7 @@
                 </div>
             </header>
 
-            <main class="min-w-0 flex-1 overflow-x-hidden">
+            <main class="min-w-0 flex-1 overflow-x-hidden {{ ! empty($seksiScrollspy) ? 'xl:pr-56' : '' }}">
                 <div data-kontainer-admin class="mx-auto w-full max-w-5xl px-6 py-6 lg:px-10 lg:py-8">
                     @if (session('sukses'))
                         <div class="mb-6 flex items-center gap-3 border border-[var(--color-status-success)]/40 bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-status-success)]">

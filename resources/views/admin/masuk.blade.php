@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
     <title>Masuk Admin | IEEE SB UNRI</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
@@ -24,8 +25,19 @@
     </svg>
 
     <main class="relative z-10 w-full max-w-md border border-[var(--color-hairline-dark)] bg-[var(--color-surface)] p-8 sm:p-10">
+        @php
+            $urlLogoGelap = \App\Support\AsetStatis::url('logo_gelap');
+        @endphp
         <div class="flex items-center justify-between gap-4 border-b border-[var(--color-hairline-light)] pb-4 font-mono text-[11px] tracking-[0.08em] uppercase">
-            <span class="text-[var(--color-muted-gold)]">IEEE SB UNRI</span>
+            @if ($urlLogoGelap)
+                <img
+                    src="{{ $urlLogoGelap }}"
+                    alt="IEEE SB UNRI"
+                    class="h-7 w-auto object-contain"
+                >
+            @else
+                <span class="text-[var(--color-muted-gold)]">IEEE SB UNRI</span>
+            @endif
             <a
                 href="{{ route('id.beranda') }}"
                 class="text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-deep-navy)]"

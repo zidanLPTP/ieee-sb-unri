@@ -6,8 +6,8 @@ use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
 /**
- * Layanan terjemahan otomatis ID <-> EN menggunakan Gemini API
- * dengan gaya bahasa alami dan menjaga istilah baku IEEE.
+ * Layanan terjemahan otomatis ID <-> EN menggunakan Gemini API jika tersedia,
+ * atau otomatis beralih ke layanan gratis Google Translate / MyMemory.
  */
 class LayananTerjemahan
 {
@@ -26,7 +26,8 @@ class LayananTerjemahan
     }
 
     /**
-     * Menerjemahkan beberapa field sekaligus dalam 1 panggilan API Gemini (hemat kuota Free Tier).
+     * Menerjemahkan beberapa field sekaligus menggunakan Gemini API jika API key terisi,
+     * atau fallback gratis (Google Translate GTX + MyMemory) jika kosong.
      *
      * @param  array<string, string>  $fields
      * @return array<string, string>
@@ -40,7 +41,10 @@ class LayananTerjemahan
 
         $apiKey = (string) config('services.gemini.api_key');
         if ($apiKey === '') {
-            throw new RuntimeException('GEMINI_API_KEY belum diisi pada berkas .env. Silakan isi kunci API terlebih dahulu.');
+            $dariKode = $arah === 'en_ke_id' ? 'en' : 'id';
+            $keKode = $arah === 'en_ke_id' ? 'id' : 'en';
+
+            return $this->terjemahkanGratisBatch($fieldTerisi, $dariKode, $keKode);
         }
 
         $model = (string) config('services.gemini.model', 'gemini-2.5-flash');
@@ -88,5 +92,76 @@ class LayananTerjemahan
         }
 
         return $hasil;
+    }
+
+    /**
+     * Terjemahan gratis tanpa API key menggunakan Google Translate GTX, lalu fallback ke MyMemory.
+     *
+     * @param  array<string, string>  $fieldTerisi
+     * @return array<string, string>
+     */
+    private function terjemahkanGratisBatch(array $fieldTerisi, string $dariKode, string $keKode): array
+    {
+        $hasil = [];
+
+        foreach ($fieldTerisi as $kunci => $teks) {
+            $terjemahan = $this->terjemahkanViaGoogleGtx($teks, $dariKode, $keKode)
+                ?? $this->terjemahkanViaMyMemory($teks, $dariKode, $keKode);
+
+            if ($terjemahan === null) {
+                throw new RuntimeException('Layanan terjemahan gratis sedang tidak dapat diakses. Coba beberapa saat lagi.');
+            }
+
+            $hasil[$kunci] = $terjemahan;
+        }
+
+        return $hasil;
+    }
+
+    private function terjemahkanViaGoogleGtx(string $teks, string $dariKode, string $keKode): ?string
+    {
+        $respons = Http::timeout(10)->get('https://translate.googleapis.com/translate_a/single', [
+            'client' => 'gtx',
+            'sl' => $dariKode,
+            'tl' => $keKode,
+            'dt' => 't',
+            'q' => $teks,
+        ]);
+
+        if (! $respons->successful()) {
+            return null;
+        }
+
+        $segmen = data_get($respons->json(), '0');
+        if (! is_array($segmen)) {
+            return null;
+        }
+
+        $gabung = '';
+        foreach ($segmen as $bagian) {
+            if (is_array($bagian) && isset($bagian[0]) && is_string($bagian[0])) {
+                $gabung .= $bagian[0];
+            }
+        }
+
+        $gabung = trim($gabung);
+
+        return $gabung !== '' ? $gabung : null;
+    }
+
+    private function terjemahkanViaMyMemory(string $teks, string $dariKode, string $keKode): ?string
+    {
+        $respons = Http::timeout(10)->get('https://api.mymemory.translated.net/get', [
+            'q' => $teks,
+            'langpair' => "{$dariKode}|{$keKode}",
+        ]);
+
+        if (! $respons->successful()) {
+            return null;
+        }
+
+        $hasil = trim((string) data_get($respons->json(), 'responseData.translatedText', ''));
+
+        return $hasil !== '' ? $hasil : null;
     }
 }

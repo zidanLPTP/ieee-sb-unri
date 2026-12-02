@@ -71,12 +71,24 @@
                     </div>
                 </div>
 
+                @php
+                    $urlHeroUtama = \App\Support\AsetStatis::url('hero_utama');
+                @endphp
                 <div class="border border-[var(--color-hairline-dark)] p-2 lg:col-span-5">
-                    <x-placeholder-visual
-                        rasio="4/3"
-                        label="HERO IEEE SB UNRI"
-                        tema="gelap"
-                    />
+                    @if ($urlHeroUtama)
+                        <img
+                            src="{{ $urlHeroUtama }}"
+                            alt="{{ __('publik.nama_organisasi') }}"
+                            fetchpriority="high"
+                            class="aspect-[4/3] w-full bg-[var(--color-deep-navy)] object-contain p-6"
+                        >
+                    @else
+                        <x-placeholder-visual
+                            rasio="4/3"
+                            label="HERO IEEE SB UNRI"
+                            tema="gelap"
+                        />
+                    @endif
                 </div>
             </div>
         </div>
@@ -98,13 +110,24 @@
             />
 
             <div class="grid items-stretch border border-[var(--color-hairline-light)] bg-[var(--color-surface)] lg:grid-cols-12 lg:divide-x lg:divide-[var(--color-hairline-light)]">
+                @php
+                    $urlSekretariat = \App\Support\AsetStatis::url('sekretariat');
+                @endphp
                 <div class="p-6 lg:col-span-5">
-                    <img
-                        src="{{ asset('images/beranda/sekretariat.webp') }}"
-                        alt="{{ $localeAktif === 'id' ? 'Sekretariat Fakultas Teknik Universitas Riau' : 'Faculty of Engineering Secretariat Universitas Riau' }}"
-                        loading="lazy"
-                        class="aspect-[3/4] w-full border border-[var(--color-hairline-light)] object-cover"
-                    >
+                    @if ($urlSekretariat)
+                        <img
+                            src="{{ $urlSekretariat }}"
+                            alt="{{ $localeAktif === 'id' ? 'Sekretariat Fakultas Teknik Universitas Riau' : 'Faculty of Engineering Secretariat Universitas Riau' }}"
+                            loading="lazy"
+                            class="aspect-[3/4] w-full border border-[var(--color-hairline-light)] object-cover"
+                        >
+                    @else
+                        <x-placeholder-visual
+                            rasio="3/4"
+                            label="SEKRETARIAT IEEE SB UNRI"
+                            tema="terang"
+                        />
+                    @endif
                 </div>
                 <div class="flex flex-col justify-between border-t border-[var(--color-hairline-light)] p-6 sm:p-10 lg:col-span-7 lg:border-t-0">
                     <div>

@@ -16,23 +16,33 @@
 >
     <div class="mx-auto flex h-16 max-w-7xl items-stretch justify-between px-4 sm:px-8">
         {{-- Zona 1: Identitas Logo Kiri --}}
+        @php
+            $urlLogoGelap = \App\Support\AsetStatis::url('logo_gelap');
+        @endphp
         <a
             href="{{ route("{$localeAktif}.beranda") }}"
+            aria-label="{{ __('publik.nama_organisasi') }}"
             class="flex items-center gap-3 border-r border-[var(--color-hairline-light)] pr-5 text-[var(--color-midnight-blue)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-steel-blue)] sm:pr-7"
         >
-            <img
-                src="{{ asset('images/merek/logo-ieeesb-gelap.svg') }}"
-                alt="{{ __('publik.singkatan') }}"
-                class="h-8 w-auto shrink-0"
-            >
-            <span class="flex flex-col leading-tight">
-                <span class="font-display text-sm font-bold tracking-tight text-[var(--color-midnight-blue)]">
-                    IEEE SB
+            @if ($urlLogoGelap)
+                <img
+                    src="{{ $urlLogoGelap }}"
+                    alt="{{ __('publik.singkatan') }}"
+                    class="h-9 w-auto shrink-0 object-contain"
+                >
+            @else
+                <span class="flex h-8 w-8 items-center justify-center border border-[var(--color-midnight-blue)] font-mono text-xs font-semibold">
+                    SB
                 </span>
-                <span class="font-mono text-[10px] tracking-[0.06em] uppercase text-[var(--color-ink-muted)]">
-                    Universitas Riau
+                <span class="flex flex-col leading-tight">
+                    <span class="font-display text-sm font-bold tracking-tight text-[var(--color-midnight-blue)]">
+                        IEEE SB
+                    </span>
+                    <span class="font-mono text-[10px] tracking-[0.06em] uppercase text-[var(--color-ink-muted)]">
+                        Universitas Riau
+                    </span>
                 </span>
-            </span>
+            @endif
         </a>
 
         {{-- Zona 2: Menu Navigasi Tengah (Desktop) --}}
