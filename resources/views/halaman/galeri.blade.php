@@ -13,10 +13,10 @@
     >
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
             <x-kepala-seksi
-                nomor="01"
-                :label="__('publik.navigasi.galeri')"
                 :judul="$localeAktif === 'id' ? 'Dokumentasi Kegiatan' : 'Activity Photo Archive'"
+                :konteks="$localeAktif === 'id' ? 'Arsip foto kegiatan resmi yang dapat disaring berdasarkan album.' : 'Official activity photo archive filterable by album.'"
                 tema="terang"
+                tata-letak="sejajar"
             />
 
             {{-- Filter Album Underline Tabs (Tanpa Badge/Pill) --}}
@@ -46,17 +46,16 @@
                     <p class="text-sm text-[var(--color-ink-muted)]">{{ __('publik.galeri.belum_ada') }}</p>
                 </div>
             @else
-                <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="grid gap-px border border-[var(--color-hairline-light)] bg-[var(--color-hairline-light)] sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($daftarGaleri as $index => $foto)
                         @php
                             $gambarUrl = $media->url($foto->gambar_path);
-                            $rasioKartu = $index % 3 === 0 ? '4/3' : ($index % 3 === 1 ? '3/4' : '1/1');
                         @endphp
                         <button
                             type="button"
                             @click="buka({{ $index }})"
                             data-galeri-item="{{ $index }}"
-                            class="group flex flex-col border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-4 text-left transition-colors hover:border-[var(--color-deep-navy)]"
+                            class="group flex flex-col bg-[var(--color-surface)] p-5 text-left transition-colors hover:bg-[var(--color-paper)]"
                         >
                             <div class="w-full overflow-hidden">
                                 @if ($gambarUrl)
@@ -68,7 +67,7 @@
                                     >
                                 @else
                                     <x-placeholder-visual
-                                        :rasio="$rasioKartu"
+                                        rasio="4/3"
                                         :label="strtoupper($foto->nama_album)"
                                         tema="terang"
                                     />
@@ -79,7 +78,7 @@
                                 <p class="font-mono text-[10px] tracking-[0.08em] uppercase text-[var(--color-muted-gold)]">
                                     {{ $foto->nama_album }} &middot; {{ $foto->tanggal_kegiatan?->format('d M Y') }}
                                 </p>
-                                <h3 class="mt-1.5 font-display text-2xl text-[var(--color-deep-navy)]">
+                                <h3 class="mt-1.5 font-display text-xl font-semibold text-[var(--color-deep-navy)]">
                                     {{ $foto->teksBilingual('judul', $localeAktif) }}
                                 </h3>
                             </div>

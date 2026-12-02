@@ -1,26 +1,35 @@
 @props([
-    'nomor' => '01',
-    'label' => '',
     'judul' => '',
+    'konteks' => '',
     'tema' => 'terang',
+    'tataLetak' => 'sejajar',
 ])
 
 @php
     $isGelap = $tema === 'gelap';
-    $warnaLabel = $isGelap ? 'text-[var(--color-golden-yellow)]' : 'text-[var(--color-muted-gold)]';
     $warnaGaris = $isGelap ? 'border-[var(--color-hairline-dark)]' : 'border-[var(--color-hairline-light)]';
     $warnaJudul = $isGelap ? 'text-[var(--color-paper-on-dark)]' : 'text-[var(--color-deep-navy)]';
+    $warnaKonteks = $isGelap ? 'text-[var(--color-muted-on-dark)]' : 'text-[var(--color-ink-muted)]';
 @endphp
 
-<div {{ $attributes->merge(['class' => 'mb-10']) }}>
-    <div class="mb-4 flex items-center gap-4 border-b pb-3 {{ $warnaGaris }}">
-        <span class="font-mono text-xs tracking-[0.08em] uppercase {{ $warnaLabel }}">
-            {{ $nomor }} / {{ $label }}
-        </span>
-    </div>
-    @if ($judul !== '')
+<div {{ $attributes->merge(['class' => "mb-12 border-b pb-6 {$warnaGaris}"]) }}>
+    @if ($tataLetak === 'sejajar' && $konteks !== '')
+        <div class="grid items-end gap-4 lg:grid-cols-12">
+            <h2 class="judul-seksi lg:col-span-7 {{ $warnaJudul }}">
+                {{ $judul }}
+            </h2>
+            <p class="text-sm leading-relaxed lg:col-span-5 lg:text-right {{ $warnaKonteks }}">
+                {{ $konteks }}
+            </p>
+        </div>
+    @else
         <h2 class="judul-seksi {{ $warnaJudul }}">
             {{ $judul }}
         </h2>
+        @if ($konteks !== '')
+            <p class="mt-3 max-w-[65ch] text-sm leading-relaxed {{ $warnaKonteks }}">
+                {{ $konteks }}
+            </p>
+        @endif
     @endif
 </div>

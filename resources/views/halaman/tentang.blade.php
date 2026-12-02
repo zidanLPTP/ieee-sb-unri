@@ -21,10 +21,10 @@
     >
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
             <x-kepala-seksi
-                nomor="01"
-                :label="__('publik.scrollspy.tentang.profil')"
                 :judul="__('publik.nama_organisasi')"
+                :konteks="__('publik.afiliasi')"
                 tema="gelap"
+                tata-letak="tumpuk"
             />
 
             <div class="grid items-start gap-12 lg:grid-cols-12">
@@ -67,10 +67,10 @@
     >
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
             <x-kepala-seksi
-                nomor="02"
-                :label="__('publik.scrollspy.tentang.visi_misi')"
                 :judul="$localeAktif === 'id' ? 'Visi, Misi & Pilar Utama' : 'Vision, Missions & Core Pillars'"
+                :konteks="$localeAktif === 'id' ? 'Landasan kerja organisasi mahasiswa teknik Universitas Riau.' : 'Guiding principles for student engineering programs at Universitas Riau.'"
                 tema="terang"
+                tata-letak="sejajar"
             />
 
             <div class="grid gap-12 lg:grid-cols-12">
@@ -133,10 +133,10 @@
     >
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
             <x-kepala-seksi
-                nomor="03"
-                :label="__('publik.scrollspy.tentang.kepengurusan')"
                 :judul="$localeAktif === 'id' ? 'Struktur Kepengurusan' : 'Executive Board Hierarchy'"
+                :konteks="$localeAktif === 'id' ? 'Susunan pengurus lintas periode dan koordinasi departemen.' : 'Multi-term leadership structure and department coordination.'"
                 tema="terang"
+                tata-letak="sejajar"
             />
 
             {{-- Pemilih Periode (Underline Tabs Editorial — Tanpa Badge/Pill) --}}

@@ -5,18 +5,18 @@
 <div
     x-data="kalenderAcara(@js($kalenderAcara), @js(__('publik.kalender.bulan')))"
     data-kalender-acara
-    class="grid gap-10 lg:grid-cols-12"
+    class="grid border border-[var(--color-hairline-light)] bg-[var(--color-surface)] lg:grid-cols-12 lg:divide-x lg:divide-[var(--color-hairline-light)]"
 >
     {{-- Grid Kalender Bulanan --}}
-    <div class="border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6 lg:col-span-7">
+    <div class="p-6 lg:col-span-7">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-hairline-light)] pb-4">
-            <h3 class="font-display text-2xl text-[var(--color-deep-navy)]" x-text="judulBulan"></h3>
-            <div class="flex items-center gap-2 font-mono text-xs">
+            <h3 class="font-display text-2xl font-semibold tracking-tight text-[var(--color-deep-navy)]" x-text="judulBulan"></h3>
+            <div class="flex items-center border border-[var(--color-hairline-light)] divide-x divide-[var(--color-hairline-light)] font-mono text-xs">
                 <button
                     type="button"
                     @click="bulanSebelumnya()"
                     data-kalender-prev
-                    class="border border-[var(--color-hairline-light)] px-3 py-1.5 text-[var(--color-deep-navy)] transition-colors hover:bg-[var(--color-paper)]"
+                    class="px-3 py-1.5 text-[var(--color-deep-navy)] transition-colors hover:bg-[var(--color-paper)]"
                 >
                     {{ __('publik.kalender.sebelumnya') }}
                 </button>
@@ -24,7 +24,7 @@
                     type="button"
                     @click="keBulanIni()"
                     data-kalender-today
-                    class="border border-[var(--color-hairline-light)] px-3 py-1.5 text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-deep-navy)]"
+                    class="px-3 py-1.5 text-[var(--color-ink-muted)] transition-colors hover:bg-[var(--color-paper)] hover:text-[var(--color-deep-navy)]"
                 >
                     {{ __('publik.kalender.bulan_ini') }}
                 </button>
@@ -32,7 +32,7 @@
                     type="button"
                     @click="bulanBerikutnya()"
                     data-kalender-next
-                    class="border border-[var(--color-hairline-light)] px-3 py-1.5 text-[var(--color-deep-navy)] transition-colors hover:bg-[var(--color-paper)]"
+                    class="px-3 py-1.5 text-[var(--color-deep-navy)] transition-colors hover:bg-[var(--color-paper)]"
                 >
                     {{ __('publik.kalender.berikutnya') }}
                 </button>
@@ -45,9 +45,9 @@
             @endforeach
         </div>
 
-        <div class="grid grid-cols-7 gap-1">
+        <div class="grid grid-cols-7 gap-px border border-[var(--color-hairline-light)] bg-[var(--color-hairline-light)]">
             <template x-for="kosong in selKosongAwal" :key="'kosong-' + kosong">
-                <div class="h-12"></div>
+                <div class="h-12 bg-[var(--color-paper)]"></div>
             </template>
 
             <template x-for="hari in daftarHari" :key="hari.iso">
@@ -58,8 +58,8 @@
                     :data-punya-acara="hari.punyaAcara ? 'true' : 'false'"
                     :class="{
                         'bg-[var(--color-midnight-blue)] text-[var(--color-paper-on-dark)] font-semibold': tanggalTerpilih === hari.iso,
-                        'border-b-2 border-[var(--color-muted-gold)] font-semibold text-[var(--color-deep-navy)]': hari.punyaAcara && tanggalTerpilih !== hari.iso,
-                        'text-[var(--color-ink-muted)] hover:bg-[var(--color-paper)]': !hari.punyaAcara && tanggalTerpilih !== hari.iso,
+                        'bg-[var(--color-surface)] border-b-2 border-[var(--color-muted-gold)] font-semibold text-[var(--color-deep-navy)]': hari.punyaAcara && tanggalTerpilih !== hari.iso,
+                        'bg-[var(--color-surface)] text-[var(--color-ink-muted)] hover:bg-[var(--color-paper)]': !hari.punyaAcara && tanggalTerpilih !== hari.iso,
                     }"
                     class="relative flex h-12 flex-col items-center justify-center font-mono text-xs transition-colors"
                 >
@@ -75,7 +75,7 @@
     </div>
 
     {{-- Panel Detail Acara Terpilih --}}
-    <div class="flex flex-col justify-between border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6 lg:col-span-5">
+    <div class="flex flex-col justify-between border-t border-[var(--color-hairline-light)] p-6 lg:col-span-5 lg:border-t-0">
         <div>
             <p class="font-mono text-xs tracking-[0.08em] uppercase text-[var(--color-muted-gold)]">
                 <span x-text="tanggalTerpilih"></span>
@@ -96,7 +96,7 @@
                         <p class="font-mono text-[11px] tracking-[0.08em] uppercase text-[var(--color-muted-gold)]">
                             <span x-text="item.kategori"></span> &middot; <span x-text="item.tipe_lokasi"></span>
                         </p>
-                        <h4 class="mt-1.5 font-display text-2xl text-[var(--color-deep-navy)]" x-text="item.judul"></h4>
+                        <h4 class="mt-1.5 font-display text-xl font-semibold tracking-tight text-[var(--color-deep-navy)]" x-text="item.judul"></h4>
                         <p class="mt-2 font-mono text-xs text-[var(--color-ink-muted)]" x-text="item.jam"></p>
                         <p class="mt-1 text-sm text-[var(--color-ink-muted)]" x-text="item.lokasi"></p>
 

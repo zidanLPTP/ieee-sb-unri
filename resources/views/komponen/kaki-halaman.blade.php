@@ -1,24 +1,33 @@
+@props([
+    'hasScrollspy' => false,
+])
+
 @php
     $localeAktif = app()->getLocale();
+    $kelasSafeRail = $hasScrollspy ? 'xl:pr-56' : '';
 @endphp
 
-<footer class="border-t border-[var(--color-hairline-dark)] bg-[var(--color-midnight-blue)] text-[var(--color-paper-on-dark)] lg:pl-12">
-    <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8">
-        <div class="grid gap-12 lg:grid-cols-12">
+<footer
+    data-kaki-halaman
+    class="border-t border-[var(--color-hairline-dark)] bg-[var(--color-midnight-blue)] text-[var(--color-paper-on-dark)]"
+>
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 {{ $kelasSafeRail }}">
+        {{-- Grid Arsitektural 1px Menyambung Antar Kolom --}}
+        <div class="grid border-x border-[var(--color-hairline-dark)] lg:grid-cols-12 lg:divide-x lg:divide-[var(--color-hairline-dark)]">
             {{-- Kolom Identitas & Sekretariat --}}
-            <div class="lg:col-span-5">
-                <p class="mb-3 font-mono text-xs tracking-[0.1em] uppercase text-[var(--color-golden-yellow)]">
+            <div class="p-6 sm:p-8 lg:col-span-6">
+                <p class="mb-2 font-mono text-xs tracking-[0.08em] uppercase text-[var(--color-golden-yellow)]">
                     {{ __('publik.afiliasi') }}
                 </p>
-                <h2 class="font-display text-3xl text-[var(--color-paper-on-dark)]">
+                <h2 class="font-display text-2xl font-semibold tracking-tight text-[var(--color-paper-on-dark)] sm:text-3xl">
                     {{ __('publik.nama_organisasi') }}
                 </h2>
-                <p class="mt-4 text-sm leading-relaxed text-[var(--color-muted-on-dark)]">
+                <p class="mt-3 text-sm leading-relaxed text-[var(--color-muted-on-dark)]">
                     {{ __('publik.slogan') }}
                 </p>
 
-                <div class="mt-8 border-t border-[var(--color-hairline-dark)] pt-5">
-                    <p class="mb-2 font-mono text-[11px] tracking-[0.08em] uppercase text-[var(--color-muted-on-dark)]">
+                <div class="mt-6 border-t border-[var(--color-hairline-dark)] pt-5">
+                    <p class="mb-1.5 font-mono text-[11px] tracking-[0.08em] uppercase text-[var(--color-muted-on-dark)]">
                         {{ __('publik.kaki.sekretariat_label') }}
                     </p>
                     <p class="max-w-md text-sm leading-relaxed text-[var(--color-paper-on-dark)]/90">
@@ -28,7 +37,7 @@
             </div>
 
             {{-- Kolom Navigasi Cepat --}}
-            <div class="lg:col-span-3 lg:col-start-7">
+            <div class="border-t border-[var(--color-hairline-dark)] p-6 sm:p-8 lg:col-span-3 lg:border-t-0">
                 <p class="mb-4 font-mono text-[11px] tracking-[0.08em] uppercase text-[var(--color-muted-on-dark)]">
                     {{ __('publik.kaki.tautan_cepat') }}
                 </p>
@@ -43,7 +52,7 @@
             </div>
 
             {{-- Kolom Kontak Resmi --}}
-            <div class="lg:col-span-3">
+            <div class="border-t border-[var(--color-hairline-dark)] p-6 sm:p-8 lg:col-span-3 lg:border-t-0">
                 <p class="mb-4 font-mono text-[11px] tracking-[0.08em] uppercase text-[var(--color-muted-on-dark)]">
                     {{ __('publik.kaki.kontak_label') }}
                 </p>
@@ -72,7 +81,7 @@
             </div>
         </div>
 
-        <div class="mt-14 flex flex-col justify-between gap-4 border-t border-[var(--color-hairline-dark)] pt-6 font-mono text-xs text-[var(--color-muted-on-dark)] sm:flex-row sm:items-center">
+        <div class="flex flex-col justify-between gap-4 border-x border-t border-[var(--color-hairline-dark)] px-6 py-5 font-mono text-xs text-[var(--color-muted-on-dark)] sm:flex-row sm:items-center sm:px-8">
             <span>&copy; {{ date('Y') }} {{ __('publik.singkatan') }}. {{ __('publik.kaki.hak_cipta') }}</span>
             <span>ieeesb.unri.ac.id</span>
         </div>

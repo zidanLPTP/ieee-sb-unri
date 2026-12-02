@@ -293,20 +293,36 @@ document.addEventListener('DOMContentLoaded', () => {
 function inisialisasiScrollspy() {
     const daftarSeksi = Array.from(document.querySelectorAll('section[data-scrollspy-id]'));
     const navKanan = document.querySelector('[data-scrollspy-nav]');
+    const penggarisKanan = document.querySelector('[data-penggaris-kanan]');
+    const progressTick = document.querySelector('[data-scroll-progress-tick]');
+    const progressLabel = document.querySelector('[data-scroll-progress-label]');
     const daftarTautan = Array.from(document.querySelectorAll('[data-scrollspy-target]'));
 
-    if (!daftarSeksi.length || !navKanan || !daftarTautan.length) {
+    if (!daftarSeksi.length || !navKanan) {
         return;
     }
 
     const aturSeksiAktif = (idAktif, temaAktif) => {
         navKanan.dataset.temaAktif = temaAktif || 'terang';
-
         const temaGelap = temaAktif === 'gelap';
-        const labelJudul = navKanan.querySelector('[data-scrollspy-heading]');
-        if (labelJudul) {
-            labelJudul.classList.toggle('text-[var(--color-muted-on-dark)]', temaGelap);
-            labelJudul.classList.toggle('text-[var(--color-ink-muted)]', !temaGelap);
+
+        if (penggarisKanan) {
+            penggarisKanan.classList.toggle('border-[var(--color-hairline-dark)]', temaGelap);
+            penggarisKanan.classList.toggle('text-[var(--color-muted-on-dark)]', temaGelap);
+            penggarisKanan.classList.toggle('border-[var(--color-hairline-light)]', !temaGelap);
+            penggarisKanan.classList.toggle('text-[var(--color-ink-muted)]', !temaGelap);
+        }
+
+        if (progressTick) {
+            progressTick.classList.toggle('bg-[var(--color-golden-yellow)]', temaGelap);
+            progressTick.classList.toggle('bg-[var(--color-steel-blue)]', !temaGelap);
+        }
+
+        if (progressLabel) {
+            progressLabel.classList.toggle('bg-[var(--color-midnight-blue)]', temaGelap);
+            progressLabel.classList.toggle('text-[var(--color-golden-yellow)]', temaGelap);
+            progressLabel.classList.toggle('bg-[var(--color-paper)]', !temaGelap);
+            progressLabel.classList.toggle('text-[var(--color-steel-blue)]', !temaGelap);
         }
 
         daftarTautan.forEach((tautan) => {
@@ -316,29 +332,31 @@ function inisialisasiScrollspy() {
             tautan.setAttribute('aria-current', cocok ? 'true' : 'false');
 
             tautan.classList.remove(
+                'text-xs',
+                'text-[11px]',
                 'font-semibold',
                 'font-normal',
                 'text-[var(--color-midnight-blue)]',
                 'text-[var(--color-golden-yellow)]',
                 'text-[var(--color-ink-muted)]',
                 'text-[var(--color-muted-on-dark)]',
-                'opacity-65',
+                'opacity-50',
                 'opacity-100',
             );
 
             if (cocok) {
-                tautan.classList.add('font-semibold', 'opacity-100');
+                tautan.classList.add('text-xs', 'font-semibold', 'opacity-100');
                 tautan.classList.add(temaGelap ? 'text-[var(--color-golden-yellow)]' : 'text-[var(--color-midnight-blue)]');
                 if (garis) {
-                    garis.classList.remove('w-3', 'opacity-30');
-                    garis.classList.add('w-6', 'opacity-100');
+                    garis.classList.remove('w-2.5', 'opacity-40');
+                    garis.classList.add('w-5', 'opacity-100');
                 }
             } else {
-                tautan.classList.add('font-normal', 'opacity-65');
+                tautan.classList.add('text-[11px]', 'font-normal', 'opacity-50');
                 tautan.classList.add(temaGelap ? 'text-[var(--color-muted-on-dark)]' : 'text-[var(--color-ink-muted)]');
                 if (garis) {
-                    garis.classList.remove('w-6', 'opacity-100');
-                    garis.classList.add('w-3', 'opacity-30');
+                    garis.classList.remove('w-5', 'opacity-100');
+                    garis.classList.add('w-2.5', 'opacity-40');
                 }
             }
         });
@@ -414,16 +432,17 @@ function inisialisasiScrollspy() {
 }
 
 function inisialisasiProgresGulir() {
-    const bilah = document.querySelector('[data-scroll-progress-bar]');
+    const indikator = document.querySelector('[data-scroll-progress-indicator]');
     const labelPersen = document.querySelector('[data-scroll-progress-label]');
-    if (!bilah) return;
+    if (!indikator) return;
 
     const perbarui = () => {
         const tinggiGulir = document.documentElement.scrollHeight - window.innerHeight;
         const rasio = tinggiGulir > 0 ? Math.min(1, Math.max(0, window.scrollY / tinggiGulir)) : 0;
         const persen = Math.round(rasio * 100);
+        const posisiTop = Math.min(96, Math.max(4, Math.round(rasio * 92) + 4));
 
-        bilah.style.height = `${persen}%`;
+        indikator.style.top = `${posisiTop}%`;
         if (labelPersen) {
             labelPersen.textContent = `${String(persen).padStart(2, '0')}%`;
         }

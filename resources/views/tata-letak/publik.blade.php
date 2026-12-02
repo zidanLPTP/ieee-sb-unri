@@ -15,14 +15,13 @@
     <style>[x-cloak] { display: none !important; }</style>
 </head>
 <body class="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)] selection:bg-[var(--color-golden-yellow)] selection:text-[var(--color-midnight-blue)]">
-    <x-penggaris-vertikal />
     <x-header-publik />
     <x-navigasi-scrollspy :seksi="$seksiScrollspy" />
 
-    <main class="lg:pl-12">
+    <main>
         {{ $slot }}
     </main>
 
-    <x-kaki-halaman />
+    <x-kaki-halaman :has-scrollspy="! empty($seksiScrollspy)" />
 </body>
 </html>

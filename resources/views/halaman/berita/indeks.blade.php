@@ -6,10 +6,10 @@
     <section class="bg-[var(--color-paper)]">
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
             <x-kepala-seksi
-                nomor="01"
-                :label="__('publik.navigasi.berita')"
                 :judul="$localeAktif === 'id' ? 'Publikasi & Liputan Kegiatan' : 'News & Activity Reports'"
+                :konteks="$localeAktif === 'id' ? 'Catatan resmi seputar program kerja, riset, dan kolaborasi mahasiswa.' : 'Official stories covering student programs, research, and collaborations.'"
                 tema="terang"
+                tata-letak="sejajar"
             />
 
             @if ($daftarBerita->isEmpty())

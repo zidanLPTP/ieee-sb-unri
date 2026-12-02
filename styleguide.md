@@ -47,15 +47,15 @@ Gaya visual terinspirasi dari struktur editorial modern (`getartcraft.com`) yang
 
 ## 3. Tipografi Editorial
 
-Kombinasi 3 keluarga huruf yang menciptakan kesan publikasi teknologi kelas atas (dimuat efisien via Google Fonts / self-hosted WOFF2):
+Kombinasi 3 keluarga huruf yang menciptakan kesan studio rekayasa teknologi kelas atas (dimuat efisien via Vite / self-hosted WOFF2):
 
-1. **Display / Judul Editorial:** `Instrument Serif` atau `Fraunces` (opsional fallback: `Playfair Display`) — memberi karakter editorial kuat seperti studio kreatif, dipakai pada H1 Hero dan judul seksi besar.
+1. **Display / Judul Editorial:** `Space Grotesk` (berat `500`, `600`, `700`, *tight tracking* `-0.03em` pada judul besar) — memberi karakter tegas studio rekayasa modern, dipakai pada H1 Hero dan judul seksi besar.
 2. **UI & Teks Isi:** `Plus Jakarta Sans` — sangat terbaca untuk teks panjang Bahasa Indonesia dan Inggris, bersih di desktop maupun mobile.
-3. **Indeks, Penggaris & Metadata Teknis:** `JetBrains Mono` — dipakai untuk angka penggaris kiri, nomor urut (`01`, `02`), tanggal acara, periode kepengurusan, dan label kategori polos (**pengganti badge**).
+3. **Indeks, Penggaris & Metadata Teknis:** `JetBrains Mono` — dipakai untuk angka penggaris kanan, persentase live gulir, nomor urut (`01`–`06` pada item), tanggal acara, periode kepengurusan, dan label kategori polos (**pengganti badge**).
 
 ### Skala Tipografi (Fluid Responsive)
-- **Display Hero (`H1`):** `clamp(2.5rem, 5.5vw, 5.25rem)`, `line-height: 1.04`, `letter-spacing: -0.025em`
-- **Judul Seksi (`H2`):** `clamp(1.85rem, 3.4vw, 3.25rem)`, `line-height: 1.12`, `letter-spacing: -0.02em`
+- **Display Hero (`H1`):** `clamp(2.5rem, 5.5vw, 5.25rem)`, `line-height: 1.02`, `letter-spacing: -0.03em`, `font-weight: 700`
+- **Judul Seksi (`H2`):** `clamp(1.85rem, 3.4vw, 3.25rem)`, `line-height: 1.1`, `letter-spacing: -0.025em`, `font-weight: 600`
 - **Subjudul / Kartu (`H3`):** `clamp(1.25rem, 1.8vw, 1.625rem)`, `line-height: 1.25`
 - **Teks Isi (`Body`):** `1rem` – `1.0625rem` (`16px`–`17px`), `line-height: 1.7`, lebar baca maksimum `65ch`
 - **Metadata Monospace:** `0.75rem` – `0.8125rem` (`12px`–`13px`), `uppercase`, `letter-spacing: 0.08em`
@@ -68,7 +68,7 @@ Kombinasi 3 keluarga huruf yang menciptakan kesan publikasi teknologi kelas atas
 
 | Kebutuhan UI | Yang Dilarang | Pengganti Gaya Editorial |
 |---|---|---|
-| Label seksi | `[ • ABOUT US ]` berkotak kapsul | Teks monospace polos bernomor: `01 / TENTANG KAMI` dengan garis tipis `1px` di bawahnya |
+| Label seksi | `[ • ABOUT US ]` berkotak kapsul atau `01 / TENTANG KAMI` berulang | Judul Space Grotesk tegas didampingi 1 baris konteks singkat yang alami |
 | Kategori Acara/Berita | Pill biru/kuning `Workshop` | Teks monospace uppercase `WORKSHOP · OFFLINE` dipisahkan titik tengah |
 | Periode Kepengurusan | Pill tombol bulat | Tab teks garis bawah (*underline tab*) bergaya indeks arsip `2026/2027` |
 | Status Acara | Badge hijau/merah | Indikator titik kecil `6px` + teks datar tanpa kotak latar |
@@ -77,23 +77,19 @@ Kombinasi 3 keluarga huruf yang menciptakan kesan publikasi teknologi kelas atas
 
 ## 5. Elemen Khas Layout & Navigasi
 
-### 5.1 Left Vertical Ruler (Penggaris Vertikal Kiri)
-- Posisi: `position: fixed; left: 0; top: 0; bottom: 0; width: 48px;` (aktif di breakpoint `lg` ke atas; pada mobile/tablet mengecil menjadi garis tepi `1px` agar tidak memakan ruang baca).
-- Visual: Garis vertikal `1px` dengan *tick marks* horizontal rutin setiap `16px` dan *major tick* lebih panjang setiap `80px` yang disertai angka koordinat monospace super halus.
-- Konten utama halaman memiliki *safe margin* kiri (`lg:pl-16`) dan kanan (`xl:pr-52` pada halaman dengan *Scrollspy*) sehingga teks tidak pernah bertabrakan dengan penggaris maupun navigasi kanan.
+### 5.1 Penggaris Vertikal Kanan, Scrollspy, & Indikator Persentase Live
+- Posisi: `position: fixed; right: 0; top: 64px; bottom: 0;` (aktif pada breakpoint `xl` ke atas), menggabungkan **penggaris vertikal di tepi kanan ekstrem** (`0` s.d. `100` dengan *tick marks* horizontal setiap interval dan angka koordinat `JetBrains Mono` setiap kelipatan `10`) dengan **daftar Scrollspy** tepat di sebelah kirinya.
+- **Indikator Persentase Live (`00%` – `100%`):** Garis horizontal penunjuk tipis + angka persentase gulir aktual yang bergerak mulus mengikuti posisi gulir di sepanjang penggaris kanan. Warnanya otomatis beradaptasi: **Golden Yellow (`#FCC518`)** di atas seksi gelap (*Deep Navy*), dan **Steel Blue (`#365085`)** di atas seksi terang (*Clean Editorial*).
+- **Hierarki Visual State Scrollspy:**
+  - **Seksi Aktif:** Lebih besar, tebal, dan tegas (`#F4F3EE` / `#FCC518` di seksi gelap; `#151442` di seksi terang).
+  - **Seksi Tidak Aktif:** Mengecil dan redup (`opacity-50`, `#A9B2CC` di seksi gelap; `#5A6078` di seksi terang).
+  - **Interaksi Klik:** Klik item menjalankan *smooth scroll* ke elemen target dengan memperhitungkan tinggi header.
+- **Anti-Overlap Wajib:** Seluruh seksi halaman utama **termasuk Footer** wajib menyisakan ruang *safe rail* di sisi kanan (`xl:pr-56`) pada desktop agar daftar Scrollspy dan penggaris kanan tidak pernah menimpa teks konten maupun tautan Footer.
 
-### 5.2 Right Fixed Scrollspy Navigation & Scroll Progress Indicator
-- Posisi: `position: fixed; right: 24px; top: 112px;` (aktif pada breakpoint `xl` ke atas; pada layar kecil beralih ke penunjuk seksi ringkas atau navigasi standar).
-- **Deteksi Seksi:** Menggunakan `IntersectionObserver` dengan `rootMargin` terkalibrasi (misal `-25% 0px -55% 0px`) pada setiap `<section data-scrollspy-id="..." data-tema="gelap|terang">`.
-- **Hierarki Visual State:**
-  - **Seksi Aktif:** Font tebal (`font-semibold`), warna kontras tegas (`#151442` di latar terang; `#FCC518` atau `#F4F3EE` di latar *Deep Navy*), disertai garis horizontal penanda pendek di sisi kanan.
-  - **Seksi Tidak Aktif / Sudah Dilewati:** Warna abu-abu redup (`#5A6078` di latar terang; `#A9B2CC` dengan opasitas 60% di latar gelap), font reguler.
-- **Interaksi Klik:** Klik judul seksi menggulir halus (*smooth scroll*) ke elemen target dengan memperhitungkan tinggi header.
-- **Scroll Progress Indicator:** Jalur vertikal tipis dengan *tick marks* halus di tepi kanan ekstrem (`right: 10px`) dan bilah/penanda emas (`#FCC518` / `#AB8447`) yang bergerak proporsional dari `0%` hingga `100%` mengikuti progres gulir halaman.
-
-### 5.3 Asymmetric Grid & Sistem Placeholder Visual
-- **Asymmetric Grid:** Gunakan rasio kolom tidak simetris khas editorial (misal `12 kolom`: `5 / 7`, `4 / 8`, atau `7 / 5` berselang-seling antar seksi) dengan celah lega (`gap-8` hingga `gap-12`) dan *whitespace* yang terencana.
-- **Sistem Placeholder Visual Terstruktur:** Selama foto/logo asli belum diunggah, gunakan komponen Blade `<x-placeholder-visual>` berupa kanvas `#EFECE6` (atau `#1E2046` di latar gelap) bergaris silang teknis sangat tipis, ikon geometris sederhana, dan label monospace rasio/subjek (misal `RATIO 16:9 — HERO IEEE SB UNRI`, `PORTRAIT 3:4 — DIRECTOR`) agar tata letak sudah tampak rapi sejak hari pertama.
+### 5.2 Grid Arsitektural 1px Menyambung (*Border-Shared Cells*) & Placeholder Visual
+- **Grid 1px Menyambung:** Header, Departemen, Mitra Kolaborasi, Sorotan Instagram, Kalender Acara, dan Footer menggunakan sistem sel grid bergaris `1px` yang saling menyambung tanpa sudut membulat (`rounded-none`), menciptakan presisi cetak biru teknik.
+- **Asymmetric Grid:** Gunakan rasio kolom tidak simetris khas studio rekayasa (misal `12 kolom`: `5 / 7`, `4 / 8`, atau `7 / 5` berselang-seling antar seksi).
+- **Sistem Placeholder Visual Terstruktur:** Selama foto/logo asli belum diunggah, gunakan komponen Blade `<x-placeholder-visual>` berupa kanvas `#EFECE6` (atau `#1E2046` di latar gelap) bergaris silang teknis sangat tipis, penanda sudut, dan label monospace rasio/subjek.
 
 ---
 

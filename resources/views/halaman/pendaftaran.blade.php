@@ -22,7 +22,7 @@
     >
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
             <p class="mb-5 font-mono text-xs tracking-[0.12em] uppercase text-[var(--color-golden-yellow)]">
-                01 / {{ __('publik.afiliasi') }}
+                {{ __('publik.afiliasi') }}
             </p>
             <h1 class="judul-hero max-w-4xl text-[var(--color-paper-on-dark)]">
                 {{ $localeAktif === 'id'
@@ -46,10 +46,10 @@
     >
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
             <x-kepala-seksi
-                nomor="02"
-                :label="__('publik.pendaftaran.seksi_manfaat')"
                 :judul="$localeAktif === 'id' ? 'Manfaat Keanggotaan Mahasiswa' : 'Student Membership Benefits'"
+                :konteks="$localeAktif === 'id' ? 'Nilai tambah yang diperoleh mahasiswa ketika bergabung dengan IEEE.' : 'Key benefits available to IEEE student members.'"
                 tema="terang"
+                tata-letak="sejajar"
             />
 
             <div class="grid gap-10 md:grid-cols-2">
@@ -73,10 +73,10 @@
     >
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
             <x-kepala-seksi
-                nomor="03"
-                :label="__('publik.pendaftaran.seksi_alur')"
                 :judul="$localeAktif === 'id' ? 'Empat Langkah Pendaftaran' : 'Four Steps to Register'"
+                :konteks="$localeAktif === 'id' ? 'Alur pendaftaran akun resmi IEEE hingga konfirmasi ke sekretariat.' : 'Step-by-step registration from IEEE portal signup to branch confirmation.'"
                 tema="gelap"
+                tata-letak="tumpuk"
             />
 
             <div class="divide-y divide-[var(--color-hairline-dark)] border-y border-[var(--color-hairline-dark)]">
@@ -106,10 +106,10 @@
     >
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
             <x-kepala-seksi
-                nomor="04"
-                :label="__('publik.pendaftaran.seksi_faq')"
                 :judul="$localeAktif === 'id' ? 'Pertanyaan yang Sering Diajukan' : 'Frequently Asked Questions'"
+                :konteks="$localeAktif === 'id' ? 'Informasi ringkas seputar syarat, biaya, dan keaktifan anggota.' : 'Quick answers on eligibility, fees, and member participation.'"
                 tema="terang"
+                tata-letak="sejajar"
             />
 
             <div
@@ -157,10 +157,10 @@
     >
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
             <x-kepala-seksi
-                nomor="05"
-                :label="__('publik.pendaftaran.seksi_cta')"
                 :judul="$localeAktif === 'id' ? 'Siap Mendaftar Keanggotaan IEEE?' : 'Ready to Apply for IEEE Membership?'"
+                :konteks="$localeAktif === 'id' ? 'Lanjutkan proses melalui portal resmi IEEE pusat.' : 'Complete your application via the official IEEE headquarters portal.'"
                 tema="gelap"
+                tata-letak="tumpuk"
             />
 
             <div class="grid items-center gap-10 lg:grid-cols-12">

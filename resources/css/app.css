@@ -27,7 +27,7 @@
 }
 
 @theme {
-    --font-display: 'Instrument Serif', Georgia, serif;
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
@@ -63,22 +63,26 @@
 
     .judul-hero {
         font-family: var(--font-display);
-        font-size: clamp(2.5rem, 5.5vw, 5.25rem);
-        line-height: 1.04;
-        letter-spacing: -0.025em;
+        font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+        font-weight: 700;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
     }
 
     .judul-seksi {
         font-family: var(--font-display);
-        font-size: clamp(1.85rem, 3.4vw, 3.25rem);
-        line-height: 1.12;
-        letter-spacing: -0.02em;
+        font-size: clamp(1.85rem, 3.2vw, 3rem);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
     }
 
     .subjudul-editorial {
         font-family: var(--font-display);
-        font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+        font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+        font-weight: 600;
         line-height: 1.25;
+        letter-spacing: -0.015em;
     }
 
     .tautan-editorial {

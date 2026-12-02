@@ -17,45 +17,61 @@
     :deskripsi="__('publik.slogan')"
     :seksi-scrollspy="$seksiScrollspy"
 >
-    {{-- Seksi 01: Hero Banner (Deep Navy / Gelap) --}}
+    {{-- Seksi 1: Hero Banner Dark Engineering Studio --}}
     <section
         id="hero"
         data-scrollspy-id="hero"
         data-tema="gelap"
-        class="border-b border-[var(--color-hairline-dark)] bg-[var(--color-midnight-blue)] text-[var(--color-paper-on-dark)]"
+        class="relative overflow-hidden border-b border-[var(--color-hairline-dark)] bg-[var(--color-midnight-blue)] text-[var(--color-paper-on-dark)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28 xl:pr-56">
+        {{-- Pola Orbit & Garis Geometris Teknik Tipis --}}
+        <svg
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 h-full w-full"
+            preserveAspectRatio="xMidYMid slice"
+            viewBox="0 0 1440 720"
+            fill="none"
+        >
+            <circle cx="1060" cy="360" r="240" stroke="rgba(248, 247, 244, 0.07)" stroke-width="1" />
+            <circle cx="1060" cy="360" r="380" stroke="rgba(248, 247, 244, 0.05)" stroke-width="1" stroke-dasharray="4 6" />
+            <line x1="0" y1="360" x2="1440" y2="360" stroke="rgba(248, 247, 244, 0.05)" stroke-width="1" />
+            <line x1="1060" y1="0" x2="1060" y2="720" stroke="rgba(248, 247, 244, 0.05)" stroke-width="1" />
+            <circle cx="1060" cy="120" r="3" fill="#FCC518" fill-opacity="0.55" />
+            <circle cx="820" cy="360" r="3" fill="#FCC518" fill-opacity="0.45" />
+        </svg>
+
+        <div class="relative z-10 mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28 xl:pr-56">
             <div class="grid items-center gap-12 lg:grid-cols-12">
                 <div class="lg:col-span-7">
-                    <p class="mb-6 font-mono text-xs tracking-[0.12em] uppercase text-[var(--color-golden-yellow)]">
-                        01 / {{ __('publik.afiliasi') }}
+                    <p class="mb-5 font-mono text-xs tracking-[0.12em] uppercase text-[var(--color-golden-yellow)]">
+                        {{ __('publik.afiliasi') }}
                     </p>
                     <h1 class="judul-hero text-[var(--color-paper-on-dark)]">
                         {{ __('publik.slogan') }}
                     </h1>
-                    <p class="mt-6 max-w-[65ch] text-base leading-relaxed text-[var(--color-muted-on-dark)]">
+                    <p class="mt-6 max-w-[60ch] text-base leading-relaxed text-[var(--color-muted-on-dark)]">
                         {{ $localeAktif === 'id'
                             ? 'Pusat kegiatan ilmiah, pengembangan kompetensi rekayasa, dan kolaborasi mahasiswa Universitas Riau di bawah naungan IEEE Indonesia Section.'
                             : 'A student-led hub for technical workshops, engineering research, and industry collaboration at Universitas Riau under the IEEE Indonesia Section.' }}
                     </p>
 
-                    <div class="mt-10 flex flex-wrap items-center gap-6">
+                    <div class="mt-10 flex flex-wrap items-center gap-4">
                         <a
                             href="{{ route("{$localeAktif}.pendaftaran") }}"
-                            class="inline-flex items-center border border-[var(--color-golden-yellow)] bg-[var(--color-golden-yellow)] px-6 py-3 font-mono text-xs font-semibold tracking-[0.08em] uppercase text-[var(--color-midnight-blue)] transition-colors hover:bg-[var(--color-mustard-gold)]"
+                            class="inline-flex items-center bg-[var(--color-golden-yellow)] px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.08em] uppercase text-[var(--color-midnight-blue)] transition-colors hover:bg-[var(--color-mustard-gold)]"
                         >
                             {{ __('publik.aksi.gabung_ieee') }}
                         </a>
                         <a
                             href="{{ route("{$localeAktif}.acara.indeks") }}"
-                            class="tautan-editorial font-mono text-xs tracking-[0.08em] uppercase text-[var(--color-paper-on-dark)] hover:text-[var(--color-golden-yellow)]"
+                            class="inline-flex items-center border border-[rgba(248,247,244,0.35)] px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.08em] uppercase text-[var(--color-paper-on-dark)] transition-colors hover:border-[var(--color-golden-yellow)] hover:text-[var(--color-golden-yellow)]"
                         >
                             {{ __('publik.aksi.lihat_acara') }}
                         </a>
                     </div>
                 </div>
 
-                <div class="lg:col-span-5">
+                <div class="border border-[var(--color-hairline-dark)] p-2 lg:col-span-5">
                     <x-placeholder-visual
                         rasio="4/3"
                         label="HERO IEEE SB UNRI"
@@ -66,7 +82,7 @@
         </div>
     </section>
 
-    {{-- Seksi 02: Cuplikan Tentang Kami (Clean Editorial / Terang) --}}
+    {{-- Seksi 2: Cuplikan Tentang Kami (Clean Editorial / Terang) --}}
     <section
         id="tentang"
         data-scrollspy-id="tentang"
@@ -75,35 +91,37 @@
     >
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
             <x-kepala-seksi
-                nomor="02"
-                :label="__('publik.scrollspy.seksi.tentang')"
                 :judul="$localeAktif === 'id' ? 'Wadah Kolaborasi Teknik di Pekanbaru' : 'Engineering Collaboration Hub in Pekanbaru'"
+                :konteks="$localeAktif === 'id' ? 'Mengenal peran IEEE Student Branch di Fakultas Teknik Universitas Riau.' : 'Exploring the role of IEEE Student Branch at Universitas Riau.'"
                 tema="terang"
+                tata-letak="sejajar"
             />
 
-            <div class="grid items-start gap-12 lg:grid-cols-12">
-                <div class="lg:col-span-5">
+            <div class="grid items-stretch border border-[var(--color-hairline-light)] bg-[var(--color-surface)] lg:grid-cols-12 lg:divide-x lg:divide-[var(--color-hairline-light)]">
+                <div class="p-6 lg:col-span-5">
                     <x-placeholder-visual
                         rasio="3/4"
                         label="SEKRETARIAT FAKULTAS TEKNIK"
                         tema="terang"
                     />
                 </div>
-                <div class="lg:col-span-7">
-                    <p class="max-w-[65ch] text-base leading-relaxed text-[var(--color-ink)]">
-                        {{ $localeAktif === 'id'
-                            ? 'IEEE Student Branch Universitas Riau menghubungkan mahasiswa lintas jurusan teknik untuk belajar langsung dari praktisi, mengerjakan proyek riset terapan, dan membangun jejaring profesional sejak masa kuliah.'
-                            : 'IEEE Student Branch Universitas Riau connects engineering students across disciplines to learn from practitioners, build applied research projects, and grow professional networks during university.' }}
-                    </p>
-                    <p class="mt-4 max-w-[65ch] text-sm leading-relaxed text-[var(--color-ink-muted)]">
-                        {{ __('publik.kaki.sekretariat_alamat') }}
-                    </p>
+                <div class="flex flex-col justify-between border-t border-[var(--color-hairline-light)] p-6 sm:p-10 lg:col-span-7 lg:border-t-0">
+                    <div>
+                        <p class="max-w-[65ch] text-base leading-relaxed text-[var(--color-ink)]">
+                            {{ $localeAktif === 'id'
+                                ? 'IEEE Student Branch Universitas Riau menghubungkan mahasiswa lintas jurusan teknik untuk belajar langsung dari praktisi, mengerjakan proyek riset terapan, dan membangun jejaring profesional sejak masa kuliah.'
+                                : 'IEEE Student Branch Universitas Riau connects engineering students across disciplines to learn from practitioners, build applied research projects, and grow professional networks during university.' }}
+                        </p>
+                        <p class="mt-5 max-w-[65ch] text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                            {{ __('publik.kaki.sekretariat_alamat') }}
+                        </p>
+                    </div>
                     <div class="mt-8 border-t border-[var(--color-hairline-light)] pt-6">
                         <a
                             href="{{ route("{$localeAktif}.tentang") }}"
                             class="tautan-editorial font-mono text-xs tracking-[0.08em] uppercase text-[var(--color-deep-navy)]"
                         >
-                            {{ __('publik.aksi.pelajari_tentang') }}
+                            {{ __('publik.aksi.pelajari_tentang') }} &rarr;
                         </a>
                     </div>
                 </div>
@@ -111,7 +129,7 @@
         </div>
     </section>
 
-    {{-- Seksi 03: Visi, Misi & Pilar Utama (Deep Navy / Gelap) --}}
+    {{-- Seksi 3: Visi, Misi & Pilar Utama (Deep Navy / Gelap) --}}
     <section
         id="visi-misi"
         data-scrollspy-id="visi-misi"
@@ -120,18 +138,18 @@
     >
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
             <x-kepala-seksi
-                nomor="03"
-                :label="__('publik.scrollspy.seksi.visi_misi')"
                 :judul="$localeAktif === 'id' ? 'Visi, Misi & Lima Pilar Utama' : 'Vision, Missions & Five Core Pillars'"
+                :konteks="$localeAktif === 'id' ? 'Arah gerak organisasi dalam membangun kompetensi dan keberlanjutan program.' : 'Strategic direction guiding member growth and sustainable programs.'"
                 tema="gelap"
+                tata-letak="tumpuk"
             />
 
-            <div class="grid gap-12 lg:grid-cols-12">
-                <div class="lg:col-span-5">
+            <div class="grid border border-[var(--color-hairline-dark)] lg:grid-cols-12 lg:divide-x lg:divide-[var(--color-hairline-dark)]">
+                <div class="p-6 sm:p-8 lg:col-span-5">
                     <p class="font-mono text-xs tracking-[0.1em] uppercase text-[var(--color-golden-yellow)]">
                         {{ $localeAktif === 'id' ? 'Visi Organisasi' : 'Branch Vision' }}
                     </p>
-                    <p class="mt-4 font-display text-3xl leading-snug text-[var(--color-paper-on-dark)]">
+                    <p class="mt-3 font-display text-2xl font-semibold leading-snug text-[var(--color-paper-on-dark)] sm:text-3xl">
                         {{ $visi }}
                     </p>
 
@@ -148,36 +166,31 @@
                     </ol>
                 </div>
 
-                <div class="lg:col-span-7">
-                    <p class="mb-4 font-mono text-xs tracking-[0.1em] uppercase text-[var(--color-golden-yellow)]">
-                        {{ $localeAktif === 'id' ? 'Pilar Utama (Core Pillars)' : 'Core Pillars' }}
-                    </p>
-                    <div class="divide-y divide-[var(--color-hairline-dark)] border-y border-[var(--color-hairline-dark)]">
-                        @foreach ($daftarPilar as $pilar)
-                            <div class="py-5">
-                                <div class="flex flex-wrap items-baseline justify-between gap-2">
-                                    <div class="flex items-baseline gap-3">
-                                        <span class="font-mono text-xs text-[var(--color-golden-yellow)]">{{ $pilar['nomor'] }}</span>
-                                        <h3 class="font-display text-2xl text-[var(--color-paper-on-dark)]">
-                                            {{ $pilar['judul_utama'] }}
-                                        </h3>
-                                    </div>
-                                    <span class="font-mono text-[11px] uppercase text-[var(--color-muted-on-dark)]">
-                                        {{ $pilar['judul_sekunder'] }}
-                                    </span>
+                <div class="divide-y divide-[var(--color-hairline-dark)] border-t border-[var(--color-hairline-dark)] lg:col-span-7 lg:border-t-0">
+                    @foreach ($daftarPilar as $pilar)
+                        <div class="p-6 sm:px-8">
+                            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                <div class="flex items-baseline gap-3">
+                                    <span class="font-mono text-xs text-[var(--color-golden-yellow)]">{{ $pilar['nomor'] }}</span>
+                                    <h3 class="font-display text-xl font-semibold text-[var(--color-paper-on-dark)]">
+                                        {{ $pilar['judul_utama'] }}
+                                    </h3>
                                 </div>
-                                <p class="mt-2 pl-7 text-sm leading-relaxed text-[var(--color-muted-on-dark)]">
-                                    {{ $pilar['deskripsi'] }}
-                                </p>
+                                <span class="font-mono text-[11px] uppercase text-[var(--color-muted-on-dark)]">
+                                    {{ $pilar['judul_sekunder'] }}
+                                </span>
                             </div>
-                        @endforeach
-                    </div>
+                            <p class="mt-2 pl-7 text-sm leading-relaxed text-[var(--color-muted-on-dark)]">
+                                {{ $pilar['deskripsi'] }}
+                            </p>
+                        </div>
+                    @endforeach
                 </div>
             </div>
         </div>
     </section>
 
-    {{-- Seksi 04: Enam Departemen (Clean Editorial / Terang) --}}
+    {{-- Seksi 4: Enam Departemen (Grid 1px Menyambung 3x2) --}}
     <section
         id="departemen"
         data-scrollspy-id="departemen"
@@ -186,31 +199,33 @@
     >
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
             <x-kepala-seksi
-                nomor="04"
-                :label="__('publik.scrollspy.seksi.departemen')"
                 :judul="$localeAktif === 'id' ? 'Enam Departemen Penggerak' : 'Six Core Departments'"
+                :konteks="$localeAktif === 'id' ? 'Unit kerja yang menggerakkan administrasi, kemitraan, media, hingga riset teknis.' : 'Operational teams driving administration, partnerships, media, and technical growth.'"
                 tema="terang"
+                tata-letak="sejajar"
             />
 
-            <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+            <div class="grid gap-px border border-[var(--color-hairline-light)] bg-[var(--color-hairline-light)] md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($daftarDepartemen as $index => $departemen)
-                    <article class="border-t border-[var(--color-hairline-light)] pt-5">
-                        <p class="mb-2 font-mono text-xs tracking-[0.08em] text-[var(--color-muted-gold)]">
-                            {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
-                        </p>
-                        <h3 class="subjudul-editorial text-[var(--color-deep-navy)]">
-                            {{ $departemen->teksBilingual('nama', $localeAktif) }}
-                        </h3>
-                        <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]">
-                            {{ $departemen->teksBilingual('deskripsi', $localeAktif) }}
-                        </p>
+                    <article class="flex flex-col justify-between bg-[var(--color-surface)] p-6 sm:p-8">
+                        <div>
+                            <p class="mb-3 font-mono text-xs tracking-[0.08em] text-[var(--color-muted-gold)]">
+                                {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
+                            </p>
+                            <h3 class="subjudul-editorial text-[var(--color-deep-navy)]">
+                                {{ $departemen->teksBilingual('nama', $localeAktif) }}
+                            </h3>
+                            <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                                {{ $departemen->teksBilingual('deskripsi', $localeAktif) }}
+                            </p>
+                        </div>
                     </article>
                 @endforeach
             </div>
         </div>
     </section>
 
-    {{-- Seksi 05: Mitra Kolaborasi / Partner PT (Clean Editorial / Terang) --}}
+    {{-- Seksi 5: Mitra Kolaborasi / Partner PT (Grid 1px Menyambung 5 Kolom) --}}
     <section
         id="mitra"
         data-scrollspy-id="mitra"
@@ -219,18 +234,18 @@
     >
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
             <x-kepala-seksi
-                nomor="05"
-                :label="__('publik.scrollspy.seksi.mitra')"
                 :judul="$localeAktif === 'id' ? 'Mitra Kolaborasi & Industri' : 'Industry & Institutional Partners'"
+                :konteks="$localeAktif === 'id' ? 'Institusi dan perusahaan yang mendukung program kerja mahasiswa.' : 'Institutions and companies supporting student engineering initiatives.'"
                 tema="terang"
+                tata-letak="tumpuk"
             />
 
-            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            <div class="grid gap-px border border-[var(--color-hairline-light)] bg-[var(--color-hairline-light)] sm:grid-cols-2 lg:grid-cols-5">
                 @foreach ($daftarMitra as $mitra)
                     @php
                         $logoUrl = $media->url($mitra->logo_path);
                     @endphp
-                    <div class="flex flex-col justify-between border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-4">
+                    <div class="flex flex-col justify-between bg-[var(--color-surface)] p-4">
                         @if ($logoUrl)
                             <div class="flex aspect-[4/3] items-center justify-center overflow-hidden bg-[var(--color-paper)] p-3">
                                 <img
@@ -268,7 +283,7 @@
         </div>
     </section>
 
-    {{-- Seksi 06: Sorotan Instagram @ieee.sb.unri (Clean Editorial / Terang) --}}
+    {{-- Seksi 6: Sorotan Instagram @ieee.sb.unri (Grid 1px Menyambung 4 Kolom) --}}
     <section
         id="instagram"
         data-scrollspy-id="instagram"
@@ -277,18 +292,18 @@
     >
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
             <x-kepala-seksi
-                nomor="06"
-                :label="__('publik.scrollspy.seksi.instagram')"
                 judul="@ieee.sb.unri"
+                :konteks="$localeAktif === 'id' ? 'Kabar ringkas dan dokumentasi visual dari kanal Instagram resmi.' : 'Visual updates and highlights from our official Instagram channel.'"
                 tema="terang"
+                tata-letak="sejajar"
             />
 
-            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="grid gap-px border border-[var(--color-hairline-light)] bg-[var(--color-hairline-light)] sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($daftarInstagram as $post)
                     @php
                         $gambarIgUrl = $media->url($post->gambar_path);
                     @endphp
-                    <article class="group flex flex-col justify-between border border-[var(--color-hairline-light)] bg-[var(--color-paper)] p-4">
+                    <article class="group flex flex-col justify-between bg-[var(--color-surface)] p-5">
                         <div>
                             <div class="overflow-hidden">
                                 @if ($gambarIgUrl)
@@ -331,7 +346,7 @@
         </div>
     </section>
 
-    {{-- Seksi 07: Berita Terbaru (Deep Navy / Gelap) --}}
+    {{-- Seksi 7: Berita Terbaru (Deep Navy / Gelap) --}}
     <section
         id="berita"
         data-scrollspy-id="berita"
@@ -340,19 +355,19 @@
     >
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
             <x-kepala-seksi
-                nomor="07"
-                :label="__('publik.scrollspy.seksi.berita')"
                 :judul="$localeAktif === 'id' ? 'Berita & Liputan Terbaru' : 'Latest News & Stories'"
+                :konteks="$localeAktif === 'id' ? 'Catatan kegiatan, kolaborasi riset, dan pengumuman resmi cabang.' : 'Activity recaps, research collaborations, and official branch updates.'"
                 tema="gelap"
+                tata-letak="tumpuk"
             />
 
-            <div class="grid gap-10 lg:grid-cols-12">
+            <div class="grid border border-[var(--color-hairline-dark)] lg:grid-cols-12 lg:divide-x lg:divide-[var(--color-hairline-dark)]">
                 @if ($daftarBerita->isNotEmpty())
                     @php
                         $beritaUtama = $daftarBerita->first();
                         $gambarUtama = $media->url($beritaUtama->gambar_path);
                     @endphp
-                    <article class="lg:col-span-6">
+                    <article class="p-6 sm:p-8 lg:col-span-6">
                         <div class="overflow-hidden">
                             @if ($gambarUtama)
                                 <img
@@ -372,7 +387,7 @@
                         <p class="mt-5 font-mono text-xs text-[var(--color-golden-yellow)]">
                             {{ $beritaUtama->diterbitkan_pada?->format('d M Y') }} &middot; {{ $beritaUtama->penulis }}
                         </p>
-                        <h3 class="mt-2 font-display text-3xl leading-tight text-[var(--color-paper-on-dark)]">
+                        <h3 class="mt-2 font-display text-2xl font-semibold leading-tight text-[var(--color-paper-on-dark)] sm:text-3xl">
                             <a
                                 href="{{ route("{$localeAktif}.berita.detail", ['slug' => $beritaUtama->slug]) }}"
                                 class="tautan-editorial hover:text-[var(--color-golden-yellow)]"
@@ -385,13 +400,13 @@
                         </p>
                     </article>
 
-                    <div class="flex flex-col justify-between divide-y divide-[var(--color-hairline-dark)] border-t border-[var(--color-hairline-dark)] lg:col-span-6">
+                    <div class="flex flex-col justify-between divide-y divide-[var(--color-hairline-dark)] border-t border-[var(--color-hairline-dark)] lg:col-span-6 lg:border-t-0">
                         @foreach ($daftarBerita->slice(1) as $artikel)
-                            <article class="py-5">
+                            <article class="p-6 sm:px-8">
                                 <p class="font-mono text-[11px] text-[var(--color-golden-yellow)]">
                                     {{ $artikel->diterbitkan_pada?->format('d M Y') }} &middot; {{ $artikel->penulis }}
                                 </p>
-                                <h3 class="mt-1.5 font-display text-2xl text-[var(--color-paper-on-dark)]">
+                                <h3 class="mt-1.5 font-display text-xl font-semibold text-[var(--color-paper-on-dark)]">
                                     <a
                                         href="{{ route("{$localeAktif}.berita.detail", ['slug' => $artikel->slug]) }}"
                                         class="tautan-editorial hover:text-[var(--color-golden-yellow)]"
@@ -405,12 +420,12 @@
                             </article>
                         @endforeach
 
-                        <div class="pt-6">
+                        <div class="p-6 sm:px-8">
                             <a
                                 href="{{ route("{$localeAktif}.berita.indeks") }}"
                                 class="tautan-editorial font-mono text-xs tracking-[0.08em] uppercase text-[var(--color-golden-yellow)]"
                             >
-                                {{ __('publik.aksi.lihat_semua_berita') }}
+                                {{ __('publik.aksi.lihat_semua_berita') }} &rarr;
                             </a>
                         </div>
                     </div>
@@ -419,7 +434,7 @@
         </div>
     </section>
 
-    {{-- Seksi 08: Kalender Acara Mendatang Interaktif (Clean Editorial / Terang) --}}
+    {{-- Seksi 8: Kalender Acara Mendatang Interaktif (Clean Editorial / Terang) --}}
     <section
         id="acara"
         data-scrollspy-id="acara"
@@ -428,10 +443,10 @@
     >
         <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
             <x-kepala-seksi
-                nomor="08"
-                :label="__('publik.scrollspy.seksi.acara')"
                 :judul="$localeAktif === 'id' ? 'Kalender Acara Mendatang' : 'Upcoming Event Calendar'"
+                :konteks="$localeAktif === 'id' ? 'Pilih tanggal bertanda untuk melihat jadwal dan tautan pendaftaran acara.' : 'Select a highlighted date to inspect schedule details and registration links.'"
                 tema="terang"
+                tata-letak="sejajar"
             />
 
             <x-kalender-acara :kalender-acara="$kalenderAcara" />
