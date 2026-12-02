@@ -47,6 +47,6 @@ class LayananMediaLokal implements KontrakLayananMedia
             return null;
         }
 
-        return Storage::disk('public')->url($path);
+        return '/storage/'.ltrim($path, '/');
     }
 }

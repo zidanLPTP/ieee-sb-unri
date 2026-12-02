@@ -18,6 +18,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'atur.bahasa' => AturBahasa::class,
             'cache.publik' => CacheHalamanPublik::class,
         ]);
+
+        $middleware->redirectGuestsTo(fn () => route('admin.masuk'));
+        $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

@@ -116,6 +116,155 @@ window.galeriLightbox = function (daftarFoto = []) {
     };
 };
 
+window.unggahGambarWebp = function (maksLebar = 1600, pratinjauAwal = null) {
+    return {
+        pratinjau: pratinjauAwal,
+        sedangProses: false,
+        infoUkuran: '',
+        galat: '',
+
+        async prosesFile(event) {
+            const input = event.target;
+            const file = input.files?.[0];
+            this.galat = '';
+            this.infoUkuran = '';
+
+            if (!file) return;
+
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+                this.galat = 'Format file harus JPG, PNG, atau WebP.';
+                input.value = '';
+                return;
+            }
+
+            this.sedangProses = true;
+
+            try {
+                const urlSementara = URL.createObjectURL(file);
+                const gambar = await new Promise((resolve, reject) => {
+                    const img = new Image();
+                    img.onload = () => resolve(img);
+                    img.onerror = () => reject(new Error('Gagal membaca berkas gambar.'));
+                    img.src = urlSementara;
+                });
+
+                let lebar = gambar.naturalWidth;
+                let tinggi = gambar.naturalHeight;
+
+                if (lebar > maksLebar) {
+                    tinggi = Math.round((tinggi * maksLebar) / lebar);
+                    lebar = maksLebar;
+                }
+
+                const canvas = document.createElement('canvas');
+                canvas.width = lebar;
+                canvas.height = tinggi;
+
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(gambar, 0, 0, lebar, tinggi);
+                URL.revokeObjectURL(urlSementara);
+
+                const blobWebp = await new Promise((resolve) =>
+                    canvas.toBlob((blob) => resolve(blob), 'image/webp', 0.82),
+                );
+
+                if (!blobWebp) {
+                    throw new Error('Gagal mengonversi gambar ke WebP.');
+                }
+
+                const namaDasar = file.name.replace(/\.[^/.]+$/, '');
+                const fileWebp = new File([blobWebp], `${namaDasar}.webp`, {
+                    type: 'image/webp',
+                    lastModified: Date.now(),
+                });
+
+                const dt = new DataTransfer();
+                dt.items.add(fileWebp);
+                input.files = dt.files;
+
+                this.pratinjau = URL.createObjectURL(fileWebp);
+                const kbAsli = Math.round(file.size / 1024);
+                const kbWebp = Math.round(fileWebp.size / 1024);
+                this.infoUkuran = `WebP siap diunggah: ${kbWebp} KB (asli ${kbAsli} KB, ${lebar}x${tinggi}px)`;
+            } catch (err) {
+                this.galat = err instanceof Error ? err.message : 'Gagal memproses gambar.';
+            } finally {
+                this.sedangProses = false;
+            }
+        },
+    };
+};
+
+window.autoTerjemahAdmin = function (endpoint) {
+    return {
+        sedangMemproses: false,
+        pesan: '',
+        isGalat: false,
+
+        async jalankan(arah) {
+            const form = this.$el.closest('form');
+            if (!form) return;
+
+            const sumberAttr = arah === 'id_ke_en' ? 'data-terjemah-id' : 'data-terjemah-en';
+            const targetAttr = arah === 'id_ke_en' ? 'data-terjemah-en' : 'data-terjemah-id';
+
+            const elemenSumber = Array.from(form.querySelectorAll(`[${sumberAttr}]`));
+            const fields = {};
+
+            elemenSumber.forEach((el) => {
+                const key = el.getAttribute(sumberAttr);
+                if (key && el.value.trim() !== '') {
+                    fields[key] = el.value;
+                }
+            });
+
+            if (Object.keys(fields).length === 0) {
+                this.isGalat = true;
+                this.pesan = 'Isi minimal satu kolom bahasa sumber terlebih dahulu.';
+                return;
+            }
+
+            this.sedangMemproses = true;
+            this.isGalat = false;
+            this.pesan = 'Sedang menerjemahkan...';
+
+            try {
+                const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+                const respons = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Accept: 'application/json',
+                        'X-CSRF-TOKEN': token,
+                    },
+                    body: JSON.stringify({ arah, fields }),
+                });
+
+                const data = await respons.json();
+                if (!respons.ok) {
+                    throw new Error(data.pesan || 'Gagal menerjemahkan teks.');
+                }
+
+                const hasil = data.hasil || {};
+                Object.entries(hasil).forEach(([key, teks]) => {
+                    const targetEl = form.querySelector(`[${targetAttr}="${key}"]`);
+                    if (targetEl && typeof teks === 'string') {
+                        targetEl.value = teks;
+                    }
+                });
+
+                this.isGalat = false;
+                this.pesan = 'Terjemahan selesai. Silakan periksa kembali sebelum menyimpan.';
+            } catch (err) {
+                this.isGalat = true;
+                this.pesan = err instanceof Error ? err.message : 'Terjadi kesalahan saat menerjemahkan.';
+            } finally {
+                this.sedangMemproses = false;
+            }
+        },
+    };
+};
+
 Alpine.start();
 
 const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
