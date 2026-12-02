@@ -48,12 +48,12 @@ class RoutingBilingualTest extends TestCase
             '/en/about',
             '/id/acara',
             '/en/events',
-            '/id/acara/contoh-acara',
-            '/en/events/contoh-acara',
+            '/id/acara/ieee-tech-talk-embedded-systems-iot-smart-campus',
+            '/en/events/ieee-tech-talk-embedded-systems-iot-smart-campus',
             '/id/berita',
             '/en/news',
-            '/id/berita/contoh-berita',
-            '/en/news/contoh-berita',
+            '/id/berita/pelantikan-pengurus-ieee-sb-unri-periode-2026-2027',
+            '/en/news/pelantikan-pengurus-ieee-sb-unri-periode-2026-2027',
             '/id/galeri',
             '/en/gallery',
             '/id/pendaftaran',
@@ -70,6 +70,7 @@ class RoutingBilingualTest extends TestCase
         $this->get('/id/tentang')->assertSee(route('en.tentang'), false);
         $this->get('/en/about')->assertSee(route('id.tentang'), false);
         $this->get('/id/acara')->assertSee(route('en.acara.indeks'), false);
-        $this->get('/id/berita/riset-unri')->assertSee(route('en.berita.detail', ['slug' => 'riset-unri']), false);
+        $slugBerita = 'pelantikan-pengurus-ieee-sb-unri-periode-2026-2027';
+        $this->get("/id/berita/{$slugBerita}")->assertSee(route('en.berita.detail', ['slug' => $slugBerita]), false);
     }
 }

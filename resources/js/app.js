@@ -82,6 +82,40 @@ window.kalenderAcara = function (daftarAcara = [], labelBulan = []) {
     };
 };
 
+window.galeriLightbox = function (daftarFoto = []) {
+    return {
+        terbuka: false,
+        indeksAktif: 0,
+        daftarFoto,
+
+        get fotoAktif() {
+            return this.daftarFoto[this.indeksAktif] || null;
+        },
+
+        buka(indeks) {
+            if (indeks < 0 || indeks >= this.daftarFoto.length) return;
+            this.indeksAktif = indeks;
+            this.terbuka = true;
+            document.body.style.overflow = 'hidden';
+        },
+
+        tutup() {
+            this.terbuka = false;
+            document.body.style.overflow = '';
+        },
+
+        sebelumnya() {
+            if (!this.daftarFoto.length) return;
+            this.indeksAktif = (this.indeksAktif - 1 + this.daftarFoto.length) % this.daftarFoto.length;
+        },
+
+        berikutnya() {
+            if (!this.daftarFoto.length) return;
+            this.indeksAktif = (this.indeksAktif + 1) % this.daftarFoto.length;
+        },
+    };
+};
+
 Alpine.start();
 
 const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

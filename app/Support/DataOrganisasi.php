@@ -93,4 +93,70 @@ class DataOrganisasi
             ];
         }, $daftar);
     }
+
+    /**
+     * @return array<int, array{nomor: string, judul: string, deskripsi: string}>
+     */
+    public static function manfaatKeanggotaan(string $locale): array
+    {
+        if ($locale === 'en') {
+            return [
+                ['nomor' => '01', 'judul' => 'Global IEEE Network', 'deskripsi' => 'Connect with engineering students, researchers, and IEEE professionals across Indonesia and worldwide.'],
+                ['nomor' => '02', 'judul' => 'Research & Competitions', 'deskripsi' => 'Access technical resources, IEEE Spectrum, and international student competitions such as IEEEXtreme.'],
+                ['nomor' => '03', 'judul' => 'Technical & Leadership Growth', 'deskripsi' => 'Take part in hands-on workshops, committee work, and project leadership inside the Student Branch.'],
+                ['nomor' => '04', 'judul' => 'Campus Community', 'deskripsi' => 'Collaborate with peers across departments at the Faculty of Engineering, Universitas Riau.'],
+            ];
+        }
+
+        return [
+            ['nomor' => '01', 'judul' => 'Jejaring Global IEEE', 'deskripsi' => 'Terhubung langsung dengan mahasiswa teknik, peneliti, dan praktisi IEEE di Indonesia maupun tingkat internasional.'],
+            ['nomor' => '02', 'judul' => 'Akses Riset & Kompetisi', 'deskripsi' => 'Mendapat akses publikasi IEEE Spectrum serta peluang mengikuti kompetisi teknis global seperti IEEEXtreme.'],
+            ['nomor' => '03', 'judul' => 'Pengembangan Teknis & Kepemimpinan', 'deskripsi' => 'Belajar langsung melalui lokakarya praktik, kepanitiaan program, dan pengelolaan proyek organisasi.'],
+            ['nomor' => '04', 'judul' => 'Komunitas Lintas Jurusan', 'deskripsi' => 'Berkolaborasi dengan sesama mahasiswa Fakultas Teknik Universitas Riau di lingkungan yang terbuka dan suportif.'],
+        ];
+    }
+
+    /**
+     * @return array<int, array{nomor: string, judul: string, deskripsi: string}>
+     */
+    public static function alurPendaftaran(string $locale): array
+    {
+        if ($locale === 'en') {
+            return [
+                ['nomor' => '01', 'judul' => 'Create an IEEE Account', 'deskripsi' => 'Visit the official IEEE membership portal and register with your active university or personal email address.'],
+                ['nomor' => '02', 'judul' => 'Select Student Membership', 'deskripsi' => 'Choose Student Member status and select Universitas Riau as your affiliated institution.'],
+                ['nomor' => '03', 'judul' => 'Complete Verification & Payment', 'deskripsi' => 'Fill out your academic details and complete the annual student membership fee via the IEEE portal.'],
+                ['nomor' => '04', 'judul' => 'Confirm with IEEE SB UNRI', 'deskripsi' => 'Send your IEEE Member Number to our secretariat via WhatsApp or email so we can add you to branch activities.'],
+            ];
+        }
+
+        return [
+            ['nomor' => '01', 'judul' => 'Buat Akun di Portal IEEE', 'deskripsi' => 'Buka situs resmi pendaftaran IEEE dan buat akun menggunakan alamat email aktif Anda.'],
+            ['nomor' => '02', 'judul' => 'Pilih Keanggotaan Student Member', 'deskripsi' => 'Tentukan tipe keanggotaan mahasiswa dan pilih Universitas Riau sebagai institusi afiliasi.'],
+            ['nomor' => '03', 'judul' => 'Lengkapi Data & Pembayaran', 'deskripsi' => 'Isi informasi program studi lalu selesaikan pembayaran iuran tahunan mahasiswa melalui portal IEEE.'],
+            ['nomor' => '04', 'judul' => 'Konfirmasi ke Sekretariat UNRI', 'deskripsi' => 'Kirimkan nomor keanggotaan IEEE Anda melalui WhatsApp atau email resmi agar kami daftarkan ke grup kegiatan cabang.'],
+        ];
+    }
+
+    /**
+     * @return array<int, array{tanya: string, jawab: string}>
+     */
+    public static function faqPendaftaran(string $locale): array
+    {
+        if ($locale === 'en') {
+            return [
+                ['tanya' => 'Who can join IEEE SB UNRI?', 'jawab' => 'Active undergraduate and graduate students at Universitas Riau with an interest in electrical engineering, informatics, computing, or related engineering fields may join.'],
+                ['tanya' => 'Do I register through this website or the IEEE global portal?', 'jawab' => 'Official registration and membership numbers are issued directly by IEEE headquarters at ieee.org. After registering there, confirm your member ID with our secretariat.'],
+                ['tanya' => 'How much is the student membership fee?', 'jawab' => 'IEEE sets an annual student rate in USD, often with regional discounts for Indonesia Section. Check the latest rate directly on the official IEEE join page.'],
+                ['tanya' => 'Can first-year students participate in branch programs?', 'jawab' => 'Yes. First-year students are welcome to join workshops, committees, and technical study groups once registered.'],
+            ];
+        }
+
+        return [
+            ['tanya' => 'Siapa saja yang dapat bergabung dengan IEEE SB UNRI?', 'jawab' => 'Seluruh mahasiswa aktif Universitas Riau, terutama dari bidang teknik elektro, informatika, komputer, dan disiplin rekayasa terkait, dapat mendaftar sebagai anggota.'],
+            ['tanya' => 'Apakah pendaftaran dilakukan di website ini atau di situs IEEE pusat?', 'jawab' => 'Pendaftaran resmi dan penerbitan nomor anggota dilakukan langsung melalui portal IEEE pusat di ieee.org. Setelah selesai, Anda cukup mengonfirmasi nomor anggota ke sekretariat kami.'],
+            ['tanya' => 'Berapa biaya keanggotaan mahasiswa IEEE?', 'jawab' => 'Biaya iuran tahunan mahasiswa ditetapkan oleh IEEE pusat dalam dolar AS dan biasanya tersedia tarif khusus wilayah Asia-Pasifik. Tarif terbaru dapat dilihat langsung pada halaman pendaftaran resmi IEEE.'],
+            ['tanya' => 'Apakah mahasiswa baru semester awal boleh ikut program kerja?', 'jawab' => 'Boleh. Mahasiswa semester awal dapat langsung mengikuti lokakarya teknis, kepanitiaan, maupun kelompok riset setelah terdaftar.'],
+        ];
+    }
 }

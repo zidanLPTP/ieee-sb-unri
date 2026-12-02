@@ -6,11 +6,13 @@ use App\Contracts\KontrakLayananMedia;
 use App\Models\Acara;
 use App\Models\Berita;
 use App\Models\Departemen;
+use App\Models\Galeri;
 use App\Models\Mitra;
 use App\Models\PeriodeKepengurusan;
 use App\Models\PostinganInstagram;
 use App\Support\DataOrganisasi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 class HalamanPublikController extends Controller
@@ -28,25 +30,6 @@ class HalamanPublikController extends Controller
             ->orderBy('waktu_mulai')
             ->get();
 
-        $kalenderAcara = $daftarAcara->map(function (Acara $acara) use ($locale): array {
-            $jamMulai = $acara->waktu_mulai?->format('H:i');
-            $jamSelesai = $acara->waktu_selesai?->format('H:i');
-            $rentangJam = $jamMulai ? ($jamSelesai ? "{$jamMulai} – {$jamSelesai} WIB" : "{$jamMulai} WIB") : '';
-
-            return [
-                'id' => $acara->id,
-                'slug' => $acara->slug,
-                'tanggal' => $acara->waktu_mulai?->format('Y-m-d'),
-                'judul' => $acara->teksBilingual('judul', $locale) ?? '',
-                'kategori' => strtoupper($acara->kategori),
-                'tipe_lokasi' => strtoupper($acara->tipe_lokasi),
-                'jam' => $rentangJam,
-                'lokasi' => $acara->lokasi_detail ?? '',
-                'url_detail' => route("{$locale}.acara.detail", ['slug' => $acara->slug]),
-                'tautan_pendaftaran' => $acara->tautan_pendaftaran,
-            ];
-        })->values();
-
         return view('halaman.beranda', [
             'visi' => DataOrganisasi::visi($locale),
             'daftarMisi' => DataOrganisasi::misi($locale),
@@ -55,7 +38,7 @@ class HalamanPublikController extends Controller
             'daftarMitra' => Mitra::query()->where('is_aktif', true)->orderBy('urutan')->get(),
             'daftarInstagram' => PostinganInstagram::query()->where('is_aktif', true)->orderBy('urutan')->limit(4)->get(),
             'daftarBerita' => Berita::query()->where('status', 'terbit')->orderByDesc('diterbitkan_pada')->limit(4)->get(),
-            'kalenderAcara' => $kalenderAcara,
+            'kalenderAcara' => $this->formatKalenderAcara($daftarAcara, $locale),
             'media' => $this->media,
         ]);
     }
@@ -127,72 +110,156 @@ class HalamanPublikController extends Controller
         ]);
     }
 
-    public function acaraIndeks(): View
+    public function acaraIndeks(Request $request): View
     {
-        return $this->kerangka(
-            __('publik.navigasi.acara'),
-            app()->getLocale() === 'id'
-                ? 'Daftar agenda kegiatan, lokakarya, seminar, dan kompetisi IEEE SB UNRI.'
-                : 'Schedule of workshops, seminars, and technical competitions at IEEE SB UNRI.'
-        );
+        $locale = app()->getLocale();
+
+        $daftarKategori = Acara::query()
+            ->where('status', 'terbit')
+            ->distinct()
+            ->orderBy('kategori')
+            ->pluck('kategori');
+
+        $paramKategori = $request->query('kategori');
+        $kategoriTerpilih = is_string($paramKategori) && $daftarKategori->contains($paramKategori)
+            ? $paramKategori
+            : null;
+
+        $daftarAcara = Acara::query()
+            ->where('status', 'terbit')
+            ->when($kategoriTerpilih, fn ($q) => $q->where('kategori', $kategoriTerpilih))
+            ->orderBy('waktu_mulai')
+            ->get();
+
+        $batasSekarang = now()->startOfDay();
+        $acaraMendatang = $daftarAcara->filter(fn (Acara $a) => $a->waktu_mulai && $a->waktu_mulai->gte($batasSekarang))->values();
+        $acaraArsip = $daftarAcara->filter(fn (Acara $a) => $a->waktu_mulai && $a->waktu_mulai->lt($batasSekarang))->sortByDesc('waktu_mulai')->values();
+
+        return view('halaman.acara.indeks', [
+            'daftarKategori' => $daftarKategori,
+            'kategoriTerpilih' => $kategoriTerpilih,
+            'acaraMendatang' => $acaraMendatang,
+            'acaraArsip' => $acaraArsip,
+            'kalenderAcara' => $this->formatKalenderAcara($daftarAcara, $locale),
+            'media' => $this->media,
+        ]);
     }
 
     public function acaraDetail(string $slug): View
     {
-        return $this->kerangka(
-            __('publik.navigasi.acara')." — {$slug}",
-            app()->getLocale() === 'id'
-                ? "Informasi lengkap acara untuk slug {$slug}."
-                : "Detailed event information for {$slug}."
-        );
+        $acara = Acara::query()
+            ->where('slug', $slug)
+            ->where('status', 'terbit')
+            ->firstOrFail();
+
+        return view('halaman.acara.detail', [
+            'acara' => $acara,
+            'media' => $this->media,
+        ]);
     }
 
     public function beritaIndeks(): View
     {
-        return $this->kerangka(
-            __('publik.navigasi.berita'),
-            app()->getLocale() === 'id'
-                ? 'Publikasi berita dan liputan kegiatan terbaru IEEE SB UNRI.'
-                : 'Latest news and activity reports from IEEE SB UNRI.'
-        );
+        $daftarBerita = Berita::query()
+            ->where('status', 'terbit')
+            ->orderByDesc('diterbitkan_pada')
+            ->paginate(6);
+
+        return view('halaman.berita.indeks', [
+            'daftarBerita' => $daftarBerita,
+            'media' => $this->media,
+        ]);
     }
 
     public function beritaDetail(string $slug): View
     {
-        return $this->kerangka(
-            __('publik.navigasi.berita')." — {$slug}",
-            app()->getLocale() === 'id'
-                ? "Artikel berita untuk slug {$slug}."
-                : "News article for {$slug}."
-        );
+        $berita = Berita::query()
+            ->where('slug', $slug)
+            ->where('status', 'terbit')
+            ->firstOrFail();
+
+        $rekomendasi = Berita::query()
+            ->where('status', 'terbit')
+            ->where('id', '!=', $berita->id)
+            ->orderByDesc('diterbitkan_pada')
+            ->limit(3)
+            ->get();
+
+        return view('halaman.berita.detail', [
+            'berita' => $berita,
+            'rekomendasi' => $rekomendasi,
+            'media' => $this->media,
+        ]);
     }
 
-    public function galeri(): View
+    public function galeri(Request $request): View
     {
-        return $this->kerangka(
-            __('publik.navigasi.galeri'),
-            app()->getLocale() === 'id'
-                ? 'Dokumentasi foto kegiatan IEEE Student Branch Universitas Riau.'
-                : 'Activity photo archive of IEEE Student Branch Universitas Riau.'
-        );
+        $locale = app()->getLocale();
+
+        $daftarAlbum = Galeri::query()
+            ->distinct()
+            ->orderBy('nama_album')
+            ->pluck('nama_album');
+
+        $paramAlbum = $request->query('album');
+        $albumTerpilih = is_string($paramAlbum) && $daftarAlbum->contains($paramAlbum)
+            ? $paramAlbum
+            : null;
+
+        $daftarGaleri = Galeri::query()
+            ->when($albumTerpilih, fn ($q) => $q->where('nama_album', $albumTerpilih))
+            ->orderBy('urutan')
+            ->orderByDesc('tanggal_kegiatan')
+            ->get();
+
+        $dataLightbox = $daftarGaleri->map(fn (Galeri $item): array => [
+            'id' => $item->id,
+            'judul' => $item->teksBilingual('judul', $locale) ?? '',
+            'keterangan' => $item->teksBilingual('keterangan', $locale) ?? '',
+            'album' => $item->nama_album,
+            'tanggal' => $item->tanggal_kegiatan?->format('d M Y') ?? '',
+            'gambar_url' => $this->media->url($item->gambar_path),
+        ])->values();
+
+        return view('halaman.galeri', [
+            'daftarAlbum' => $daftarAlbum,
+            'albumTerpilih' => $albumTerpilih,
+            'daftarGaleri' => $daftarGaleri,
+            'dataLightbox' => $dataLightbox,
+            'media' => $this->media,
+        ]);
     }
 
     public function pendaftaran(): View
     {
-        return $this->kerangka(
-            __('publik.navigasi.pendaftaran'),
-            app()->getLocale() === 'id'
-                ? 'Panduan alur pendaftaran dan manfaat keanggotaan mahasiswa IEEE.'
-                : 'Membership registration guide and benefits for IEEE student members.'
-        );
+        $locale = app()->getLocale();
+
+        return view('halaman.pendaftaran', [
+            'daftarManfaat' => DataOrganisasi::manfaatKeanggotaan($locale),
+            'daftarAlur' => DataOrganisasi::alurPendaftaran($locale),
+            'daftarFaq' => DataOrganisasi::faqPendaftaran($locale),
+        ]);
     }
 
-    private function kerangka(string $judul, string $ringkasan): View
+    private function formatKalenderAcara(Collection $daftarAcara, string $locale): Collection
     {
-        return view('halaman.kerangka', [
-            'judulHalaman' => $judul,
-            'labelSeksi' => strtoupper($judul),
-            'ringkasan' => $ringkasan,
-        ]);
+        return $daftarAcara->map(function (Acara $acara) use ($locale): array {
+            $jamMulai = $acara->waktu_mulai?->format('H:i');
+            $jamSelesai = $acara->waktu_selesai?->format('H:i');
+            $rentangJam = $jamMulai ? ($jamSelesai ? "{$jamMulai} – {$jamSelesai} WIB" : "{$jamMulai} WIB") : '';
+
+            return [
+                'id' => $acara->id,
+                'slug' => $acara->slug,
+                'tanggal' => $acara->waktu_mulai?->format('Y-m-d'),
+                'judul' => $acara->teksBilingual('judul', $locale) ?? '',
+                'kategori' => strtoupper($acara->kategori),
+                'tipe_lokasi' => strtoupper($acara->tipe_lokasi),
+                'jam' => $rentangJam,
+                'lokasi' => $acara->lokasi_detail ?? '',
+                'url_detail' => route("{$locale}.acara.detail", ['slug' => $acara->slug]),
+                'tautan_pendaftaran' => $acara->tautan_pendaftaran,
+            ];
+        })->values();
     }
 }
