@@ -171,6 +171,16 @@ class KepengurusanAdminController extends Controller
             ->with('sukses', 'Anggota pengurus berhasil ditambahkan.');
     }
 
+    public function editPengurus(Pengurus $pengurus): View
+    {
+        return view('admin.kepengurusan.edit-pengurus', [
+            'pengurus' => $pengurus,
+            'daftarPeriode' => PeriodeKepengurusan::query()->orderBy('urutan')->get(),
+            'daftarDepartemen' => Departemen::query()->orderBy('urutan')->get(),
+            'media' => $this->media,
+        ]);
+    }
+
     public function perbaruiPengurus(Request $request, Pengurus $pengurus): RedirectResponse
     {
         $data = $this->validasiPengurus($request);

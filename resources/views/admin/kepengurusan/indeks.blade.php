@@ -4,14 +4,14 @@
         <div class="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-hairline-light)] pb-3">
             <h2 class="font-display text-2xl text-[var(--color-deep-navy)]">Periode Kepengurusan</h2>
 
-            <form method="POST" action="{{ route('admin.kepengurusan.periode.simpan') }}" class="flex flex-wrap items-center gap-2">
+            <form method="POST" action="{{ route('admin.kepengurusan.periode.simpan') }}" class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                 @csrf
                 <input
                     type="text"
                     name="nama_periode"
                     placeholder="Contoh: 2027/2028"
                     required
-                    class="border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-1.5 font-mono text-xs"
+                    class="w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-1.5 font-mono text-xs sm:w-auto"
                 >
                 <button
                     type="submit"
@@ -208,11 +208,20 @@
                                 <td class="px-4 py-3 font-mono text-xs text-[var(--color-ink-muted)]">{{ $pengurus->jabatan }}</td>
                                 <td class="px-4 py-3 text-xs text-[var(--color-ink-muted)]">{{ $pengurus->departemen?->nama_en ?? '—' }}</td>
                                 <td class="px-4 py-3 text-right font-mono text-xs">
-                                    <form method="POST" action="{{ route('admin.kepengurusan.pengurus.hapus', $pengurus) }}" onsubmit="return confirm('Hapus pengurus ini?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="text-[var(--color-status-error)] hover:underline">Hapus</button>
-                                    </form>
+                                    <div class="inline-flex items-center gap-4">
+                                        <a
+                                            href="{{ route('admin.kepengurusan.pengurus.edit', $pengurus) }}"
+                                            data-edit-pengurus="{{ $pengurus->id }}"
+                                            class="text-[var(--color-steel-blue)] hover:underline"
+                                        >
+                                            Edit
+                                        </a>
+                                        <form method="POST" action="{{ route('admin.kepengurusan.pengurus.hapus', $pengurus) }}" onsubmit="return confirm('Hapus pengurus ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="text-[var(--color-status-error)] hover:underline">Hapus</button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @empty
@@ -241,12 +250,12 @@
                         </div>
                         <x-tombol-terjemah />
                         <div class="grid gap-4 md:grid-cols-2">
-                            <input type="text" name="nama_id" data-terjemah-id="nama" value="{{ $dept->nama_id }}" placeholder="Nama (ID)" class="border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
-                            <input type="text" name="nama_en" data-terjemah-en="nama" value="{{ $dept->nama_en }}" placeholder="Nama (EN)" class="border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
+                            <input type="text" name="nama_id" data-terjemah-id="nama" value="{{ $dept->nama_id }}" placeholder="Nama (ID)" class="w-full min-w-0 border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
+                            <input type="text" name="nama_en" data-terjemah-en="nama" value="{{ $dept->nama_en }}" placeholder="Nama (EN)" class="w-full min-w-0 border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
                         </div>
                         <div class="grid gap-4 md:grid-cols-2">
-                            <textarea name="deskripsi_id" data-terjemah-id="deskripsi" rows="2" class="border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">{{ $dept->deskripsi_id }}</textarea>
-                            <textarea name="deskripsi_en" data-terjemah-en="deskripsi" rows="2" class="border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">{{ $dept->deskripsi_en }}</textarea>
+                            <textarea name="deskripsi_id" data-terjemah-id="deskripsi" rows="2" class="w-full min-w-0 border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">{{ $dept->deskripsi_id }}</textarea>
+                            <textarea name="deskripsi_en" data-terjemah-en="deskripsi" rows="2" class="w-full min-w-0 border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">{{ $dept->deskripsi_en }}</textarea>
                         </div>
                     </form>
                 @endforeach

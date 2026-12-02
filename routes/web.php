@@ -70,6 +70,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::put('/departemen/{departemen}', [KepengurusanAdminController::class, 'perbaruiDepartemen'])->name('departemen.perbarui');
             Route::put('/relasi', [KepengurusanAdminController::class, 'perbaruiRelasi'])->name('relasi.perbarui');
             Route::post('/pengurus', [KepengurusanAdminController::class, 'simpanPengurus'])->name('pengurus.simpan');
+            Route::get('/pengurus/{pengurus}/edit', [KepengurusanAdminController::class, 'editPengurus'])->name('pengurus.edit');
             Route::put('/pengurus/{pengurus}', [KepengurusanAdminController::class, 'perbaruiPengurus'])->name('pengurus.perbarui');
             Route::delete('/pengurus/{pengurus}', [KepengurusanAdminController::class, 'hapusPengurus'])->name('pengurus.hapus');
         });

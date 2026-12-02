@@ -6,6 +6,7 @@ use App\Http\Middleware\CacheHalamanPublik;
 use App\Models\Acara;
 use App\Models\Departemen;
 use App\Models\Pengguna;
+use App\Models\Pengurus;
 use App\Models\PeriodeKepengurusan;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -169,5 +170,47 @@ class AdminCrudTest extends TestCase
 
         $this->assertTrue($periodeArsip->fresh()->is_aktif);
         $this->assertFalse($periodeAktif->fresh()->is_aktif);
+    }
+
+    public function test_admin_dapat_membuka_halaman_edit_dan_memperbarui_pengurus_beserta_foto(): void
+    {
+        Storage::fake('public');
+        $this->actingAs($this->admin);
+
+        $pengurus = Pengurus::firstOrFail();
+        $fotoLama = UploadedFile::fake()->image('lama.png', 200, 200);
+        $pathLama = $fotoLama->store('pengurus', 'public');
+        $pengurus->update(['foto_path' => $pathLama]);
+
+        $this->get("/admin/kepengurusan/pengurus/{$pengurus->id}/edit")
+            ->assertStatus(200)
+            ->assertSee($pengurus->nama);
+
+        config(['cache.publik_aktif' => true]);
+        $this->get('/id/tentang')->assertHeader('X-Public-Cache', 'MISS');
+        $this->get('/id/tentang')->assertHeader('X-Public-Cache', 'HIT');
+
+        $fotoBaru = UploadedFile::fake()->image('baru.png', 200, 200);
+
+        $this->put("/admin/kepengurusan/pengurus/{$pengurus->id}", [
+            'periode_id' => $pengurus->periode_id,
+            'departemen_id' => $pengurus->departemen_id,
+            'nama' => 'Dr. Nama Pengurus Diperbarui',
+            'jabatan' => $pengurus->jabatan,
+            'label_jabatan_id' => $pengurus->label_jabatan_id,
+            'label_jabatan_en' => $pengurus->label_jabatan_en,
+            'urutan' => $pengurus->urutan,
+            'foto' => $fotoBaru,
+        ])->assertRedirect("/admin/kepengurusan?periode_id={$pengurus->periode_id}");
+
+        $pengurusSegar = $pengurus->fresh();
+        $this->assertSame('Dr. Nama Pengurus Diperbarui', $pengurusSegar->nama);
+        $this->assertNotSame($pathLama, $pengurusSegar->foto_path);
+        Storage::disk('public')->assertMissing($pathLama);
+        Storage::disk('public')->assertExists($pengurusSegar->foto_path);
+
+        $this->get('/id/tentang')->assertHeader('X-Public-Cache', 'MISS');
+        CacheHalamanPublik::bersihkanSemua();
+        config(['cache.publik_aktif' => false]);
     }
 }

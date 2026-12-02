@@ -34,16 +34,16 @@
     </div>
 
     <div class="mt-10 grid gap-8 lg:grid-cols-2">
-        <section class="border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6">
+        <section class="min-w-0 border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6">
             <div class="mb-4 flex items-center justify-between border-b border-[var(--color-hairline-light)] pb-3">
                 <h2 class="font-display text-2xl text-[var(--color-deep-navy)]">Acara Terbaru</h2>
                 <a href="{{ route('admin.acara.index') }}" class="font-mono text-xs uppercase text-[var(--color-steel-blue)]">Kelola</a>
             </div>
             <div class="divide-y divide-[var(--color-hairline-light)]">
                 @foreach ($acaraTerbaru as $acara)
-                    <div class="flex items-center justify-between gap-4 py-3 text-sm">
-                        <span class="truncate font-medium text-[var(--color-deep-navy)]">{{ $acara->teksBilingual('judul', 'id') }}</span>
-                        <span class="flex items-center gap-2 font-mono text-[11px] uppercase text-[var(--color-ink-muted)]">
+                    <div class="flex min-w-0 items-center justify-between gap-4 py-3 text-sm">
+                        <span class="min-w-0 flex-1 truncate font-medium text-[var(--color-deep-navy)]">{{ $acara->teksBilingual('judul', 'id') }}</span>
+                        <span class="flex shrink-0 items-center gap-2 font-mono text-[11px] uppercase text-[var(--color-ink-muted)]">
                             <span class="h-1.5 w-1.5 {{ $acara->status === 'terbit' ? 'bg-[var(--color-status-success)]' : 'bg-[var(--color-muted-gold)]' }}"></span>
                             {{ $acara->status }}
                         </span>
@@ -52,16 +52,16 @@
             </div>
         </section>
 
-        <section class="border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6">
+        <section class="min-w-0 border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6">
             <div class="mb-4 flex items-center justify-between border-b border-[var(--color-hairline-light)] pb-3">
                 <h2 class="font-display text-2xl text-[var(--color-deep-navy)]">Berita Terbaru</h2>
                 <a href="{{ route('admin.berita.index') }}" class="font-mono text-xs uppercase text-[var(--color-steel-blue)]">Kelola</a>
             </div>
             <div class="divide-y divide-[var(--color-hairline-light)]">
                 @foreach ($beritaTerbaru as $berita)
-                    <div class="flex items-center justify-between gap-4 py-3 text-sm">
-                        <span class="truncate font-medium text-[var(--color-deep-navy)]">{{ $berita->teksBilingual('judul', 'id') }}</span>
-                        <span class="flex items-center gap-2 font-mono text-[11px] uppercase text-[var(--color-ink-muted)]">
+                    <div class="flex min-w-0 items-center justify-between gap-4 py-3 text-sm">
+                        <span class="min-w-0 flex-1 truncate font-medium text-[var(--color-deep-navy)]">{{ $berita->teksBilingual('judul', 'id') }}</span>
+                        <span class="flex shrink-0 items-center gap-2 font-mono text-[11px] uppercase text-[var(--color-ink-muted)]">
                             <span class="h-1.5 w-1.5 {{ $berita->status === 'terbit' ? 'bg-[var(--color-status-success)]' : 'bg-[var(--color-muted-gold)]' }}"></span>
                             {{ $berita->status }}
                         </span>

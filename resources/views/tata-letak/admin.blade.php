@@ -26,9 +26,9 @@
 </head>
 <body
     x-data="{ sidebarTerbuka: false }"
-    class="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)]"
+    class="min-h-screen overflow-x-hidden bg-[var(--color-paper)] text-[var(--color-ink)]"
 >
-    <div class="flex min-h-screen">
+    <div class="flex min-h-screen w-full overflow-x-hidden">
         {{-- Backdrop Sidebar Mobile --}}
         <div
             x-show="sidebarTerbuka"
@@ -97,18 +97,19 @@
         </aside>
 
         {{-- Area Konten Utama --}}
-        <div class="flex min-w-0 flex-1 flex-col">
-            <header class="flex h-16 items-center justify-between border-b border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-5 sm:px-8">
-                <div class="flex items-center gap-4">
+        <div class="flex min-w-0 flex-1 flex-col overflow-x-hidden">
+            <header class="flex h-16 items-center justify-between border-b border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-4 sm:px-8">
+                <div class="flex min-w-0 items-center gap-3">
                     <button
                         type="button"
                         @click="sidebarTerbuka = true"
+                        data-tombol-menu-admin
                         aria-label="Buka menu admin"
-                        class="border border-[var(--color-hairline-light)] px-3 py-1.5 font-mono text-xs text-[var(--color-deep-navy)] lg:hidden"
+                        class="shrink-0 border border-[var(--color-hairline-light)] px-3 py-1.5 font-mono text-xs text-[var(--color-deep-navy)] lg:hidden"
                     >
                         Menu
                     </button>
-                    <h1 class="font-display text-2xl text-[var(--color-deep-navy)]">{{ $judul }}</h1>
+                    <h1 class="truncate font-display text-xl text-[var(--color-deep-navy)] sm:text-2xl">{{ $judul }}</h1>
                 </div>
 
                 <span class="hidden font-mono text-xs text-[var(--color-ink-muted)] sm:inline">
@@ -116,7 +117,7 @@
                 </span>
             </header>
 
-            <main class="flex-1 p-5 sm:p-8">
+            <main class="min-w-0 flex-1 overflow-x-hidden p-4 sm:p-8">
                 @if (session('sukses'))
                     <div class="mb-6 flex items-center gap-3 border border-[var(--color-status-success)]/40 bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-status-success)]">
                         <span class="h-1.5 w-1.5 bg-[var(--color-status-success)]"></span>
