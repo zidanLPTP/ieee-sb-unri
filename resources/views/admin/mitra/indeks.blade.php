@@ -21,7 +21,7 @@
                 @forelse ($daftarMitra as $mitra)
                     <tr>
                         <td class="px-4 py-3 font-medium text-[var(--color-deep-navy)]">{{ $mitra->nama }}</td>
-                        <td class="px-4 py-3 font-mono text-xs text-[var(--color-ink-muted)]">{{ $mitra->tautan_website ?? '—' }}</td>
+                        <td class="px-4 py-3 font-mono text-xs text-[var(--color-ink-muted)]">{{ $mitra->tautan_website ?? '-' }}</td>
                         <td class="px-4 py-3 font-mono text-xs">{{ $mitra->urutan }}</td>
                         <td class="px-4 py-3 font-mono text-xs uppercase">
                             <span class="inline-flex items-center gap-2">

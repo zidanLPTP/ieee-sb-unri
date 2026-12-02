@@ -22,6 +22,6 @@
         {{ $slot }}
     </main>
 
-    <x-kaki-halaman :has-scrollspy="! empty($seksiScrollspy)" />
+    <x-kaki-halaman />
 </body>
 </html>

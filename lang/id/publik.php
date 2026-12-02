@@ -67,9 +67,9 @@ return [
     ],
     'tentang' => [
         'pemilih_periode' => 'Periode Kepengurusan',
-        'tingkat_1' => 'Tingkat 01 — Branch Counselor',
-        'tingkat_2' => 'Tingkat 02 — Branch Director',
-        'tingkat_3' => 'Tingkat 03 & 04 — Vice Director & Kepala Departemen',
+        'tingkat_1' => 'Tingkat 01: Branch Counselor',
+        'tingkat_2' => 'Tingkat 02: Branch Director',
+        'tingkat_3' => 'Tingkat 03 & 04: Vice Director & Kepala Departemen',
         'departemen_naungan' => 'Departemen di Bawah Koordinasi',
         'belum_ada_pengurus' => 'Data pengurus untuk periode ini belum ditambahkan.',
     ],

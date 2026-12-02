@@ -53,7 +53,7 @@
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Departemen (jika Kepala Departemen)</label>
                 <select name="departemen_id" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
-                    <option value="">— Tidak ada —</option>
+                    <option value="">- Tidak ada -</option>
                     @foreach ($daftarDepartemen as $dept)
                         <option value="{{ $dept->id }}" @selected((int) old('departemen_id', $pengurus->departemen_id) === $dept->id)>
                             {{ $dept->nama_en }}

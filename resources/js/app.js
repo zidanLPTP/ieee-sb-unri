@@ -293,18 +293,78 @@ document.addEventListener('DOMContentLoaded', () => {
 function inisialisasiScrollspy() {
     const daftarSeksi = Array.from(document.querySelectorAll('section[data-scrollspy-id]'));
     const navKanan = document.querySelector('[data-scrollspy-nav]');
+    const backdrop = document.querySelector('[data-scrollspy-backdrop]');
+    const navIdle = document.querySelector('[data-scrollspy-idle]');
+    const navProporsional = document.querySelector('[data-scrollspy-proporsional]');
+    const ticksIdle = document.querySelector('[data-ticks-idle]');
+    const ticksHover = document.querySelector('[data-ticks-hover]');
+    const viewportBand = document.querySelector('[data-viewport-band]');
+    const kursorGaris = document.querySelector('[data-kursor-garis]');
     const penggarisKanan = document.querySelector('[data-penggaris-kanan]');
     const progressTick = document.querySelector('[data-scroll-progress-tick]');
     const progressLabel = document.querySelector('[data-scroll-progress-label]');
     const daftarTautan = Array.from(document.querySelectorAll('[data-scrollspy-target]'));
+    const daftarTautanProp = Array.from(document.querySelectorAll('[data-scrollspy-prop-target]'));
 
     if (!daftarSeksi.length || !navKanan) {
         return;
     }
 
+    const aturModeHover = (aktif) => {
+        navKanan.dataset.hover = aktif ? 'true' : 'false';
+
+        if (navIdle) navIdle.classList.toggle('hidden', aktif);
+        if (navProporsional) navProporsional.classList.toggle('hidden', !aktif);
+        if (ticksIdle) ticksIdle.classList.toggle('hidden', aktif);
+        if (ticksHover) ticksHover.classList.toggle('hidden', !aktif);
+        if (viewportBand) viewportBand.classList.toggle('hidden', !aktif);
+        if (kursorGaris && !aktif) kursorGaris.classList.add('hidden');
+
+        if (aktif) {
+            posisikanLabelProporsional();
+        }
+    };
+
+    const posisikanLabelProporsional = () => {
+        if (!navProporsional || !daftarTautanProp.length) return;
+        const tinggiTotal = Math.max(1, document.documentElement.scrollHeight);
+        const tinggiPanel = navProporsional.getBoundingClientRect().height || (window.innerHeight - 64);
+        const jarakMinPersen = (24 / Math.max(1, tinggiPanel)) * 100;
+
+        let posisiSebelumnya = -10;
+        daftarTautanProp.forEach((tautan) => {
+            const target = document.getElementById(tautan.dataset.scrollspyPropTarget);
+            if (!target) return;
+
+            const topAsli = target.getBoundingClientRect().top + window.scrollY;
+            let persen = Math.min(94, Math.max(6, (topAsli / tinggiTotal) * 100));
+
+            if (persen - posisiSebelumnya < jarakMinPersen) {
+                persen = Math.min(96, posisiSebelumnya + jarakMinPersen);
+            }
+            posisiSebelumnya = persen;
+            tautan.style.top = `${persen.toFixed(1)}%`;
+        });
+    };
+
+    navKanan.addEventListener('mouseenter', () => aturModeHover(true));
+    navKanan.addEventListener('mouseleave', () => aturModeHover(false));
+    navKanan.addEventListener('mousemove', (e) => {
+        if (!kursorGaris || navKanan.dataset.hover !== 'true') return;
+        const rect = navKanan.getBoundingClientRect();
+        const y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+        kursorGaris.style.top = `${y}px`;
+        kursorGaris.classList.remove('hidden');
+    });
+
     const aturSeksiAktif = (idAktif, temaAktif) => {
         navKanan.dataset.temaAktif = temaAktif || 'terang';
         const temaGelap = temaAktif === 'gelap';
+
+        if (backdrop) {
+            backdrop.classList.toggle('bg-[#151442]/55', temaGelap);
+            backdrop.classList.toggle('bg-[#F8F7F4]/70', !temaGelap);
+        }
 
         if (penggarisKanan) {
             penggarisKanan.classList.toggle('border-[var(--color-hairline-dark)]', temaGelap);
@@ -325,6 +385,18 @@ function inisialisasiScrollspy() {
             progressLabel.classList.toggle('text-[var(--color-steel-blue)]', !temaGelap);
         }
 
+        if (viewportBand) {
+            viewportBand.classList.toggle('border-[var(--color-golden-yellow)]/50', temaGelap);
+            viewportBand.classList.toggle('bg-[var(--color-golden-yellow)]/10', temaGelap);
+            viewportBand.classList.toggle('border-[var(--color-steel-blue)]/50', !temaGelap);
+            viewportBand.classList.toggle('bg-[var(--color-steel-blue)]/10', !temaGelap);
+        }
+
+        if (kursorGaris) {
+            kursorGaris.classList.toggle('bg-[var(--color-golden-yellow)]/75', temaGelap);
+            kursorGaris.classList.toggle('bg-[var(--color-steel-blue)]/75', !temaGelap);
+        }
+
         daftarTautan.forEach((tautan) => {
             const cocok = tautan.dataset.scrollspyTarget === idAktif;
             const garis = tautan.querySelector('[data-scrollspy-line]');
@@ -332,9 +404,9 @@ function inisialisasiScrollspy() {
             tautan.setAttribute('aria-current', cocok ? 'true' : 'false');
 
             tautan.classList.remove(
-                'text-xs',
+                'text-sm',
                 'text-[11px]',
-                'font-semibold',
+                'font-bold',
                 'font-normal',
                 'text-[var(--color-midnight-blue)]',
                 'text-[var(--color-golden-yellow)]',
@@ -345,7 +417,7 @@ function inisialisasiScrollspy() {
             );
 
             if (cocok) {
-                tautan.classList.add('text-xs', 'font-semibold', 'opacity-100');
+                tautan.classList.add('text-sm', 'font-bold', 'opacity-100');
                 tautan.classList.add(temaGelap ? 'text-[var(--color-golden-yellow)]' : 'text-[var(--color-midnight-blue)]');
                 if (garis) {
                     garis.classList.remove('w-2.5', 'opacity-40');
@@ -358,6 +430,28 @@ function inisialisasiScrollspy() {
                     garis.classList.remove('w-5', 'opacity-100');
                     garis.classList.add('w-2.5', 'opacity-40');
                 }
+            }
+        });
+
+        daftarTautanProp.forEach((tautan) => {
+            const cocok = tautan.dataset.scrollspyPropTarget === idAktif;
+            tautan.setAttribute('aria-current', cocok ? 'true' : 'false');
+            tautan.classList.remove(
+                'font-bold',
+                'opacity-100',
+                'opacity-60',
+                'text-[var(--color-golden-yellow)]',
+                'text-[var(--color-midnight-blue)]',
+                'text-[var(--color-muted-on-dark)]',
+                'text-[var(--color-ink-muted)]',
+            );
+
+            if (cocok) {
+                tautan.classList.add('font-bold', 'opacity-100');
+                tautan.classList.add(temaGelap ? 'text-[var(--color-golden-yellow)]' : 'text-[var(--color-midnight-blue)]');
+            } else {
+                tautan.classList.add('opacity-60');
+                tautan.classList.add(temaGelap ? 'text-[var(--color-muted-on-dark)]' : 'text-[var(--color-ink-muted)]');
             }
         });
     };
@@ -410,10 +504,10 @@ function inisialisasiScrollspy() {
     // Set state awal sesuai seksi pertama
     perbaruiDariPosisi();
 
-    daftarTautan.forEach((tautan) => {
+    [...daftarTautan, ...daftarTautanProp].forEach((tautan) => {
         tautan.addEventListener('click', (e) => {
             e.preventDefault();
-            const idTarget = tautan.dataset.scrollspyTarget;
+            const idTarget = tautan.dataset.scrollspyTarget || tautan.dataset.scrollspyPropTarget;
             const elemenTarget = document.getElementById(idTarget);
             if (!elemenTarget) return;
 
@@ -434,17 +528,26 @@ function inisialisasiScrollspy() {
 function inisialisasiProgresGulir() {
     const indikator = document.querySelector('[data-scroll-progress-indicator]');
     const labelPersen = document.querySelector('[data-scroll-progress-label]');
+    const viewportBand = document.querySelector('[data-viewport-band]');
     if (!indikator) return;
 
     const perbarui = () => {
-        const tinggiGulir = document.documentElement.scrollHeight - window.innerHeight;
+        const tinggiTotal = Math.max(1, document.documentElement.scrollHeight);
+        const tinggiGulir = tinggiTotal - window.innerHeight;
         const rasio = tinggiGulir > 0 ? Math.min(1, Math.max(0, window.scrollY / tinggiGulir)) : 0;
         const persen = Math.round(rasio * 100);
         const posisiTop = Math.min(96, Math.max(4, Math.round(rasio * 92) + 4));
 
         indikator.style.top = `${posisiTop}%`;
         if (labelPersen) {
-            labelPersen.textContent = `${String(persen).padStart(2, '0')}%`;
+            labelPersen.textContent = `${String(persen).padStart(3, '0')}%`;
+        }
+
+        if (viewportBand) {
+            const topBand = (window.scrollY / tinggiTotal) * 100;
+            const tinggiBand = Math.max(5, (window.innerHeight / tinggiTotal) * 100);
+            viewportBand.style.top = `${topBand.toFixed(1)}%`;
+            viewportBand.style.height = `${tinggiBand.toFixed(1)}%`;
         }
     };
 

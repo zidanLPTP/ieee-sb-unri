@@ -13,7 +13,7 @@
 @endphp
 
 <x-tata-letak::publik
-    :judul="__('publik.nama_organisasi') . ' — ' . __('publik.navigasi.beranda')"
+    :judul="__('publik.navigasi.beranda') . ' | ' . __('publik.nama_organisasi')"
     :deskripsi="__('publik.slogan')"
     :seksi-scrollspy="$seksiScrollspy"
 >
@@ -40,7 +40,7 @@
             <circle cx="820" cy="360" r="3" fill="#FCC518" fill-opacity="0.45" />
         </svg>
 
-        <div class="relative z-10 mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28 xl:pr-56">
+        <div class="relative z-10 mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
             <div class="grid items-center gap-12 lg:grid-cols-12">
                 <div class="lg:col-span-7">
                     <p class="mb-5 font-mono text-xs tracking-[0.12em] uppercase text-[var(--color-golden-yellow)]">
@@ -89,7 +89,7 @@
         data-tema="terang"
         class="seksi-reveal border-b border-[var(--color-hairline-light)] bg-[var(--color-paper)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Wadah Kolaborasi Teknik di Pekanbaru' : 'Engineering Collaboration Hub in Pekanbaru'"
                 :konteks="$localeAktif === 'id' ? 'Mengenal peran IEEE Student Branch di Fakultas Teknik Universitas Riau.' : 'Exploring the role of IEEE Student Branch at Universitas Riau.'"
@@ -136,7 +136,7 @@
         data-tema="gelap"
         class="seksi-reveal border-b border-[var(--color-hairline-dark)] bg-[var(--color-deep-navy)] text-[var(--color-paper-on-dark)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Visi, Misi & Lima Pilar Utama' : 'Vision, Missions & Five Core Pillars'"
                 :konteks="$localeAktif === 'id' ? 'Arah gerak organisasi dalam membangun kompetensi dan keberlanjutan program.' : 'Strategic direction guiding member growth and sustainable programs.'"
@@ -197,7 +197,7 @@
         data-tema="terang"
         class="seksi-reveal border-b border-[var(--color-hairline-light)] bg-[var(--color-surface)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Enam Departemen Penggerak' : 'Six Core Departments'"
                 :konteks="$localeAktif === 'id' ? 'Unit kerja yang menggerakkan administrasi, kemitraan, media, hingga riset teknis.' : 'Operational teams driving administration, partnerships, media, and technical growth.'"
@@ -232,7 +232,7 @@
         data-tema="terang"
         class="seksi-reveal border-b border-[var(--color-hairline-light)] bg-[var(--color-paper)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Mitra Kolaborasi & Industri' : 'Industry & Institutional Partners'"
                 :konteks="$localeAktif === 'id' ? 'Institusi dan perusahaan yang mendukung program kerja mahasiswa.' : 'Institutions and companies supporting student engineering initiatives.'"
@@ -290,7 +290,7 @@
         data-tema="terang"
         class="seksi-reveal border-b border-[var(--color-hairline-light)] bg-[var(--color-surface)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 judul="@ieee.sb.unri"
                 :konteks="$localeAktif === 'id' ? 'Kabar ringkas dan dokumentasi visual dari kanal Instagram resmi.' : 'Visual updates and highlights from our official Instagram channel.'"
@@ -353,7 +353,7 @@
         data-tema="gelap"
         class="seksi-reveal border-b border-[var(--color-hairline-dark)] bg-[var(--color-midnight-blue)] text-[var(--color-paper-on-dark)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Berita & Liputan Terbaru' : 'Latest News & Stories'"
                 :konteks="$localeAktif === 'id' ? 'Catatan kegiatan, kolaborasi riset, dan pengumuman resmi cabang.' : 'Activity recaps, research collaborations, and official branch updates.'"
@@ -441,7 +441,7 @@
         data-tema="terang"
         class="seksi-reveal bg-[var(--color-paper)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Kalender Acara Mendatang' : 'Upcoming Event Calendar'"
                 :konteks="$localeAktif === 'id' ? 'Pilih tanggal bertanda untuk melihat jadwal dan tautan pendaftaran acara.' : 'Select a highlighted date to inspect schedule details and registration links.'"

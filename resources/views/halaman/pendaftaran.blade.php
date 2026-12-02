@@ -10,7 +10,7 @@
 @endphp
 
 <x-tata-letak::publik
-    :judul="__('publik.navigasi.pendaftaran') . ' — ' . __('publik.singkatan')"
+    :judul="__('publik.navigasi.pendaftaran') . ' | ' . __('publik.singkatan')"
     :seksi-scrollspy="$seksiScrollspy"
 >
     {{-- Seksi 01: Hero Pengantar (Deep Navy / Gelap) --}}
@@ -20,7 +20,7 @@
         data-tema="gelap"
         class="border-b border-[var(--color-hairline-dark)] bg-[var(--color-midnight-blue)] text-[var(--color-paper-on-dark)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <p class="mb-5 font-mono text-xs tracking-[0.12em] uppercase text-[var(--color-golden-yellow)]">
                 {{ __('publik.afiliasi') }}
             </p>
@@ -44,7 +44,7 @@
         data-tema="terang"
         class="seksi-reveal border-b border-[var(--color-hairline-light)] bg-[var(--color-paper)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Manfaat Keanggotaan Mahasiswa' : 'Student Membership Benefits'"
                 :konteks="$localeAktif === 'id' ? 'Nilai tambah yang diperoleh mahasiswa ketika bergabung dengan IEEE.' : 'Key benefits available to IEEE student members.'"
@@ -71,7 +71,7 @@
         data-tema="gelap"
         class="seksi-reveal border-b border-[var(--color-hairline-dark)] bg-[var(--color-deep-navy)] text-[var(--color-paper-on-dark)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Empat Langkah Pendaftaran' : 'Four Steps to Register'"
                 :konteks="$localeAktif === 'id' ? 'Alur pendaftaran akun resmi IEEE hingga konfirmasi ke sekretariat.' : 'Step-by-step registration from IEEE portal signup to branch confirmation.'"
@@ -104,7 +104,7 @@
         data-tema="terang"
         class="seksi-reveal border-b border-[var(--color-hairline-light)] bg-[var(--color-surface)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Pertanyaan yang Sering Diajukan' : 'Frequently Asked Questions'"
                 :konteks="$localeAktif === 'id' ? 'Informasi ringkas seputar syarat, biaya, dan keaktifan anggota.' : 'Quick answers on eligibility, fees, and member participation.'"
@@ -155,7 +155,7 @@
         data-tema="gelap"
         class="seksi-reveal bg-[var(--color-midnight-blue)] text-[var(--color-paper-on-dark)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Siap Mendaftar Keanggotaan IEEE?' : 'Ready to Apply for IEEE Membership?'"
                 :konteks="$localeAktif === 'id' ? 'Lanjutkan proses melalui portal resmi IEEE pusat.' : 'Complete your application via the official IEEE headquarters portal.'"

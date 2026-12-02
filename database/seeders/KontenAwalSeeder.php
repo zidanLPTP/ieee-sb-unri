@@ -135,8 +135,8 @@ class KontenAwalSeeder extends Seeder
                 ['judul_id' => $item['judul_id'], 'nama_album' => $item['nama_album']],
                 [
                     'judul_en' => $item['judul_en'],
-                    'keterangan_id' => $item['judul_id'].' — dokumentasi kegiatan IEEE SB UNRI.',
-                    'keterangan_en' => $item['judul_en'].' — IEEE SB UNRI activity documentation.',
+                    'keterangan_id' => $item['judul_id'].': dokumentasi kegiatan IEEE SB UNRI.',
+                    'keterangan_en' => $item['judul_en'].': IEEE SB UNRI activity documentation.',
                     'tanggal_kegiatan' => $item['tanggal_kegiatan'],
                     'gambar_path' => null,
                     'urutan' => $item['urutan'],

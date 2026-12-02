@@ -1,4 +1,4 @@
-# Data Resmi & Placeholder Awal — IEEE Student Branch UNRI
+# Data Resmi & Placeholder Awal: IEEE Student Branch UNRI
 
 Seluruh teks Bahasa Indonesia dan Bahasa Inggris pada dokumen ini telah dirapikan dan disesuaikan agar terdengar alami, lugas, dan profesional (prinsip `humanizer`). Data pengurus, acara, berita, galeri, mitra, dan Instagram menggunakan **placeholder terstruktur** yang nantinya mudah diganti langsung melalui Admin Panel atau pembaruan seeder.
 
@@ -89,14 +89,14 @@ Seluruh teks Bahasa Indonesia dan Bahasa Inggris pada dokumen ini telah dirapika
 ### 4.1 Periode & Struktur Kepengurusan (Placeholder)
 - **Periode Aktif:** `2026/2027` (disertai 1 contoh periode arsip `2025/2026` untuk menguji fitur filter multi-periode).
 - **Hierarki Periode `2026/2027`:**
-  - `counselor_1`: **[Placeholder] Nama Counselor I** — *Branch Counselor I*
-  - `counselor_2`: **[Placeholder] Nama Counselor II** — *Branch Counselor II*
-  - `director`: **[Placeholder] Nama Director** — *Branch Director*
-  - `vice_director_1`: **[Placeholder] Nama Vice Director I** — *Vice Director I*
+  - `counselor_1`: **[Placeholder] Nama Counselor I** (*Branch Counselor I*)
+  - `counselor_2`: **[Placeholder] Nama Counselor II** (*Branch Counselor II*)
+  - `director`: **[Placeholder] Nama Director** (*Branch Director*)
+  - `vice_director_1`: **[Placeholder] Nama Vice Director I** (*Vice Director I*)
     - Relasi default (dapat diubah di Admin Panel): *Education*, *Membership & Internal Relations*
-  - `vice_director_2`: **[Placeholder] Nama Vice Director II** — *Vice Director II*
+  - `vice_director_2`: **[Placeholder] Nama Vice Director II** (*Vice Director II*)
     - Relasi default (dapat diubah di Admin Panel): *Public Relations & Partnership*, *Information & Creative Media*
-  - `vice_director_3`: **[Placeholder] Nama Vice Director III** — *Vice Director III*
+  - `vice_director_3`: **[Placeholder] Nama Vice Director III** (*Vice Director III*)
     - Relasi default (dapat diubah di Admin Panel): *Secretariat*, *Business Affairs*
   - `kepala_departemen` (6 entri placeholder): Masing-masing 1 Kepala Departemen untuk 6 departemen di atas dengan placeholder foto `3:4`.
 

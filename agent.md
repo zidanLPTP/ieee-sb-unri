@@ -1,4 +1,4 @@
-# Panduan Kerja Agent — Website IEEE Student Branch UNRI
+# Panduan Kerja Agent: Website IEEE Student Branch UNRI
 
 Dokumen ini menjadi kontrak kerja tunggal bagi seluruh sesi pengembangan website resmi **IEEE Student Branch Universitas Riau (`ieeesb.unri.ac.id`)** di Google Antigravity. Seluruh keputusan teknis, desain, dan penulisan wajib merujuk pada `spec.md`, `styleguide.md`, dan `data.md`.
 
@@ -55,6 +55,7 @@ Gunakan skill yang relevan secara aktif sesuai fase pekerjaan. **Abaikan** selur
 - **LARANGAN BADGE / PILL:** Dilarang menggunakan elemen *badge* atau *pill tag* (kotak bulat berwarna di atas judul, kartu berita, kategori acara, atau label status). Ganti dengan tipografi monospace, garis tipis (*hairline*), penomoran indeks (`01`, `02`), atau teks meta berjarak.
 - **Wajib Ada di Halaman Publik:** *Left Vertical Ruler*, *Right Fixed Scrollspy Navigation* (*Intersection Observer* + kontras adaptif), *Smooth Scroll*, dan *Scroll Progress Indicator*.
 - **Kontras Warna:** Dilarang menaruh teks *Golden Yellow* (`#FCC518`) di atas latar putih/terang. Gunakan *Muted Gold* (`#AB8447`) atau *Deep Navy* (`#26274E`) untuk teks di latar terang.
+- **LARANGAN EM-DASH (`U+2014`):** Dilarang menggunakan karakter em-dash (`U+2014`) di seluruh judul halaman, antarmuka, kode, komentar, dan konten website. Gunakan tanda pipa (`|`), titik dua (`:`), koma (`,`), titik (`.`), atau tanda hubung biasa (`-`).
 
 ---
 
@@ -74,8 +75,8 @@ Agent dilarang mengklaim pekerjaan selesai tanpa bukti eksekusi nyata (`verifica
 - `<nama-skill>`: <bagian spesifik yang dibantu oleh skill ini>
 
 ### 3. Daftar File Dibuat / Diubah
-- `[BARU]` `path/file` — tujuan singkat
-- `[UBAH]` `path/file` — perubahan singkat
+- `[BARU]` `path/file`: tujuan singkat
+- `[UBAH]` `path/file`: perubahan singkat
 
 ### 4. Bukti Verifikasi Nyata (Output Perintah)
 - Lampirkan perintah yang benar-benar dijalankan (misal `php artisan test`, `npm run build`, `php -v`, hasil Playwright) beserta ringkasan output asli (jumlah lulus/gagal, peringatan jika ada).

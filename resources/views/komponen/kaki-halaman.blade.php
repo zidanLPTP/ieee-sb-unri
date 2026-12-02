@@ -1,17 +1,12 @@
-@props([
-    'hasScrollspy' => false,
-])
-
 @php
     $localeAktif = app()->getLocale();
-    $kelasSafeRail = $hasScrollspy ? 'xl:pr-56' : '';
 @endphp
 
 <footer
     data-kaki-halaman
     class="border-t border-[var(--color-hairline-dark)] bg-[var(--color-midnight-blue)] text-[var(--color-paper-on-dark)]"
 >
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 {{ $kelasSafeRail }}">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10">
         {{-- Grid Arsitektural 1px Menyambung Antar Kolom --}}
         <div class="grid border-x border-[var(--color-hairline-dark)] lg:grid-cols-12 lg:divide-x lg:divide-[var(--color-hairline-dark)]">
             {{-- Kolom Identitas & Sekretariat --}}

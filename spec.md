@@ -1,4 +1,4 @@
-# Spesifikasi Teknis & Fungsional — Website IEEE Student Branch UNRI
+# Spesifikasi Teknis & Fungsional: Website IEEE Student Branch UNRI
 
 ## 1. Ringkasan Produk
 Website resmi **IEEE Student Branch Universitas Riau (`ieeesb.unri.ac.id`)** berfungsi sebagai pusat informasi organisasi, publikasi kegiatan (*events*), berita (*news*), dokumentasi (*gallery*), profil kepengurusan lintas periode, serta pintu informasi pendaftaran anggota sebelum mengarah ke portal resmi IEEE pusat.

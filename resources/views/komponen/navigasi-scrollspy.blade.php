@@ -2,17 +2,29 @@
     'seksi' => [],
 ])
 
-{{-- Panel Kanan Terpadu: Daftar Scrollspy + Penggaris Vertikal Kanan + Indikator Persentase Live --}}
+{{-- Panel Kanan Melayang (Floating Overlay): State Idle Frosted Blur & State Hover Penggaris 0-100 --}}
 <aside
     data-scrollspy-nav
+    data-hover="false"
     data-tema-aktif="gelap"
     aria-label="{{ __('publik.scrollspy.judul_panel') }}"
-    class="pointer-events-none fixed top-16 right-0 bottom-0 z-30 hidden items-stretch xl:flex"
+    class="group/indeks fixed top-16 right-0 bottom-0 z-30 hidden select-none xl:flex"
 >
-    {{-- Daftar Scrollspy di sebelah kiri penggaris --}}
+    {{-- Lapisan Frosted Blur Adaptif yang Memudar Lembut ke Arah Kiri --}}
+    <div
+        data-scrollspy-backdrop
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-y-0 right-0 -left-16 bg-[#151442]/50 backdrop-blur-md transition-all duration-300"
+        style="-webkit-mask-image: linear-gradient(to left, black 62%, transparent 100%); mask-image: linear-gradient(to left, black 62%, transparent 100%);"
+    ></div>
+
+    {{-- State Idle: Daftar Seksi Ringkas Rata Kanan --}}
     @if (! empty($seksi))
-        <div class="pointer-events-auto flex w-40 flex-col justify-start pt-10 pr-4">
-            <nav class="space-y-3">
+        <nav
+            data-scrollspy-idle
+            class="relative z-10 flex w-44 flex-col justify-start pt-10 pr-4 transition-opacity duration-200"
+        >
+            <div class="space-y-3">
                 @foreach ($seksi as $item)
                     <a
                         href="#{{ $item['id'] }}"
@@ -27,36 +39,77 @@
                         ></span>
                     </a>
                 @endforeach
-            </nav>
-        </div>
+            </div>
+        </nav>
+
+        {{-- State Hover: Daftar Seksi Proporsional Sepanjang Tinggi Penggaris --}}
+        <nav
+            data-scrollspy-proporsional
+            class="pointer-events-none relative z-10 hidden w-48 py-6 pr-3"
+        >
+            @foreach ($seksi as $item)
+                <a
+                    href="#{{ $item['id'] }}"
+                    data-scrollspy-prop-target="{{ $item['id'] }}"
+                    aria-current="false"
+                    class="pointer-events-auto absolute right-3 flex -translate-y-1/2 items-center justify-end gap-2 text-right text-[11px] leading-none tracking-wide text-[var(--color-muted-on-dark)] opacity-60 transition-colors duration-200 hover:opacity-100"
+                    style="top: 0%"
+                >
+                    <span class="whitespace-nowrap">{{ $item['label'] }}</span>
+                    <span class="h-px w-3 bg-current opacity-50"></span>
+                </a>
+            @endforeach
+        </nav>
     @endif
 
-    {{-- Penggaris Vertikal Kanan (0 s.d. 100) + Indikator Persentase Live --}}
+    {{-- Jalur Penggaris Vertikal Kanan --}}
     <div
         data-penggaris-kanan
-        class="relative flex w-14 flex-col justify-between border-l border-[var(--color-hairline-dark)] py-6 transition-colors duration-300"
+        class="relative z-10 flex w-14 flex-col justify-between border-l border-[var(--color-hairline-dark)] py-6 text-[var(--color-muted-on-dark)] transition-colors duration-300"
     >
-        @for ($i = 0; $i <= 20; $i++)
-            @php
-                $isMajor = $i % 2 === 0;
-                $angka = $i * 5;
-            @endphp
-            <div class="relative flex h-3 w-full items-center justify-start">
-                @if ($isMajor)
-                    <span class="h-px w-3 bg-current opacity-35"></span>
-                    <span class="ml-1.5 font-mono text-[9px] tracking-wider opacity-45 select-none">
-                        {{ $angka }}
+        {{-- Ticks Ringkas Mode Idle (Kelipatan 10) --}}
+        <div data-ticks-idle class="flex h-full flex-col justify-between">
+            @for ($i = 0; $i <= 10; $i++)
+                <div class="relative flex h-3 w-full items-center justify-start">
+                    <span class="h-px w-2.5 bg-current opacity-35"></span>
+                    <span class="ml-1.5 font-mono text-[9px] tracking-wider opacity-45">
+                        {{ $i * 10 }}
                     </span>
-                @else
-                    <span class="h-px w-1.5 bg-current opacity-20"></span>
-                @endif
-            </div>
-        @endfor
+                </div>
+            @endfor
+        </div>
 
-        {{-- Garis Penunjuk + Angka Persentase Live (00% - 100%) --}}
+        {{-- Ticks Rapat Mode Hover (0 sampai 100, Major Tick Setiap Kelipatan 5) --}}
+        <div data-ticks-hover class="hidden h-full flex-col justify-between">
+            @for ($i = 0; $i <= 100; $i++)
+                @php
+                    $isMajor = $i % 5 === 0;
+                @endphp
+                <div class="relative flex h-[2px] w-full items-center justify-start">
+                    @if ($isMajor)
+                        <span class="h-px w-3.5 bg-current opacity-50"></span>
+                        <span class="ml-1.5 font-mono text-[8px] leading-none tracking-wider opacity-65">
+                            {{ $i }}
+                        </span>
+                    @else
+                        <span class="h-px w-1.5 bg-current opacity-20"></span>
+                    @endif
+                </div>
+            @endfor
+        </div>
+
+        {{-- Sorotan Band Posisi Viewport Aktif (Mode Hover) --}}
+        <div
+            data-viewport-band
+            aria-hidden="true"
+            class="pointer-events-none absolute right-0 left-0 hidden border-y border-[var(--color-golden-yellow)]/50 bg-[var(--color-golden-yellow)]/10"
+            style="top: 0%; height: 15%;"
+        ></div>
+
+        {{-- Garis Penunjuk + Angka Persentase Live (000% - 100%) --}}
         <div
             data-scroll-progress-indicator
-            class="absolute right-0 left-0 flex -translate-y-1/2 items-center transition-[top] duration-75"
+            class="pointer-events-none absolute right-0 left-0 flex -translate-y-1/2 items-center transition-[top] duration-75"
             style="top: 0%"
         >
             <span class="h-[2px] w-4 bg-[var(--color-golden-yellow)] transition-colors duration-300" data-scroll-progress-tick></span>
@@ -64,8 +117,16 @@
                 data-scroll-progress-label
                 class="ml-1 bg-[var(--color-midnight-blue)] px-1 font-mono text-[10px] font-semibold tracking-wider text-[var(--color-golden-yellow)] transition-colors duration-300"
             >
-                00%
+                000%
             </span>
         </div>
     </div>
+
+    {{-- Garis Horizontal Kursor Hover --}}
+    <div
+        data-kursor-garis
+        aria-hidden="true"
+        class="pointer-events-none absolute right-0 left-0 z-20 hidden h-px bg-[var(--color-golden-yellow)]/75"
+        style="top: 0px"
+    ></div>
 </aside>

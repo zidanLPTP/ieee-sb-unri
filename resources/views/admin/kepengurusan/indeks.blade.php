@@ -148,7 +148,7 @@
                     <div>
                         <label class="block font-mono text-[11px] uppercase text-[var(--color-deep-navy)]">Departemen (jika Kepala Dept)</label>
                         <select name="departemen_id" class="mt-1 w-full border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
-                            <option value="">— Tidak ada —</option>
+                            <option value="">- Tidak ada -</option>
                             @foreach ($daftarDepartemen as $dept)
                                 <option value="{{ $dept->id }}">{{ $dept->nama_en }}</option>
                             @endforeach
@@ -206,7 +206,7 @@
                             <tr>
                                 <td class="px-4 py-3 font-medium text-[var(--color-deep-navy)]">{{ $pengurus->nama }}</td>
                                 <td class="px-4 py-3 font-mono text-xs text-[var(--color-ink-muted)]">{{ $pengurus->jabatan }}</td>
-                                <td class="px-4 py-3 text-xs text-[var(--color-ink-muted)]">{{ $pengurus->departemen?->nama_en ?? '—' }}</td>
+                                <td class="px-4 py-3 text-xs text-[var(--color-ink-muted)]">{{ $pengurus->departemen?->nama_en ?? '-' }}</td>
                                 <td class="px-4 py-3 text-right font-mono text-xs">
                                     <div class="inline-flex items-center gap-4">
                                         <a

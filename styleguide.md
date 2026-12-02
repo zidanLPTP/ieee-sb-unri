@@ -1,4 +1,4 @@
-# Panduan Gaya Visual & Design System — IEEE SB UNRI
+# Panduan Gaya Visual & Design System: IEEE SB UNRI
 
 ## 1. Karakter Visual: Hybrid Deep Navy & Clean Editorial
 Gaya visual terinspirasi dari struktur editorial modern (`getartcraft.com`) yang diadaptasi menjadi karakter khas **IEEE Student Branch Universitas Riau**: presisi rekayasa (*engineering precision*), tenang, berwibawa, namun tetap dekat dengan energi kolaborasi mahasiswa teknik.
@@ -49,9 +49,12 @@ Gaya visual terinspirasi dari struktur editorial modern (`getartcraft.com`) yang
 
 Kombinasi 3 keluarga huruf yang menciptakan kesan studio rekayasa teknologi kelas atas (dimuat efisien via Vite / self-hosted WOFF2):
 
-1. **Display / Judul Editorial:** `Space Grotesk` (berat `500`, `600`, `700`, *tight tracking* `-0.03em` pada judul besar) — memberi karakter tegas studio rekayasa modern, dipakai pada H1 Hero dan judul seksi besar.
-2. **UI & Teks Isi:** `Plus Jakarta Sans` — sangat terbaca untuk teks panjang Bahasa Indonesia dan Inggris, bersih di desktop maupun mobile.
-3. **Indeks, Penggaris & Metadata Teknis:** `JetBrains Mono` — dipakai untuk angka penggaris kanan, persentase live gulir, nomor urut (`01`–`06` pada item), tanggal acara, periode kepengurusan, dan label kategori polos (**pengganti badge**).
+1. **Display / Judul Editorial:** `Space Grotesk` (berat `500`, `600`, `700`, *tight tracking* `-0.03em` pada judul besar) untuk memberi karakter tegas studio rekayasa modern, dipakai pada H1 Hero dan judul seksi besar.
+2. **UI & Teks Isi:** `Plus Jakarta Sans` yang sangat terbaca untuk teks panjang Bahasa Indonesia dan Inggris, bersih di desktop maupun mobile.
+3. **Indeks, Penggaris & Metadata Teknis:** `JetBrains Mono` yang dipakai untuk angka penggaris kanan, persentase live gulir, nomor urut (`01`–`06` pada item), tanggal acara, periode kepengurusan, dan label kategori polos (**pengganti badge**).
+
+### Aturan Penulisan Karakter
+- **Larangan Em-Dash (`U+2014`):** Dilarang menggunakan karakter em-dash (`U+2014`) pada seluruh judul, teks antarmuka, maupun konten. Gunakan tanda pipa (`|`), titik dua (`:`), koma (`,`), titik (`.`), atau tanda hubung biasa (`-`).
 
 ### Skala Tipografi (Fluid Responsive)
 - **Display Hero (`H1`):** `clamp(2.5rem, 5.5vw, 5.25rem)`, `line-height: 1.02`, `letter-spacing: -0.03em`, `font-weight: 700`

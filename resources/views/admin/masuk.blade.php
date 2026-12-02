@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Masuk Admin — IEEE SB UNRI</title>
+    <title>Masuk Admin | IEEE SB UNRI</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="flex min-h-screen items-center justify-center bg-[var(--color-midnight-blue)] p-5 text-[var(--color-paper-on-dark)]">

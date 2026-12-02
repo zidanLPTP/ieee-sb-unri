@@ -4,9 +4,9 @@
     $posterUrl = $media->url($acara->poster_path);
 @endphp
 
-<x-tata-letak::publik :judul="$judulAcara . ' — ' . __('publik.singkatan')">
+<x-tata-letak::publik :judul="$judulAcara . ' | ' . __('publik.singkatan')">
     <article class="bg-[var(--color-paper)]">
-        <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+        <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
             <div class="mb-8">
                 <a
                     href="{{ route("{$localeAktif}.acara.indeks") }}"

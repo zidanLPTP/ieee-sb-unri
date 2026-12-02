@@ -8,7 +8,7 @@
 @endphp
 
 <x-tata-letak::publik
-    :judul="__('publik.navigasi.tentang') . ' — ' . __('publik.singkatan')"
+    :judul="__('publik.navigasi.tentang') . ' | ' . __('publik.singkatan')"
     :deskripsi="$visi"
     :seksi-scrollspy="$seksiScrollspy"
 >
@@ -19,7 +19,7 @@
         data-tema="gelap"
         class="border-b border-[var(--color-hairline-dark)] bg-[var(--color-midnight-blue)] text-[var(--color-paper-on-dark)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="__('publik.nama_organisasi')"
                 :konteks="__('publik.afiliasi')"
@@ -65,7 +65,7 @@
         data-tema="terang"
         class="seksi-reveal border-b border-[var(--color-hairline-light)] bg-[var(--color-paper)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Visi, Misi & Pilar Utama' : 'Vision, Missions & Core Pillars'"
                 :konteks="$localeAktif === 'id' ? 'Landasan kerja organisasi mahasiswa teknik Universitas Riau.' : 'Guiding principles for student engineering programs at Universitas Riau.'"
@@ -131,7 +131,7 @@
         data-tema="terang"
         class="seksi-reveal bg-[var(--color-surface)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Struktur Kepengurusan' : 'Executive Board Hierarchy'"
                 :konteks="$localeAktif === 'id' ? 'Susunan pengurus lintas periode dan koordinasi departemen.' : 'Multi-term leadership structure and department coordination.'"
@@ -139,7 +139,7 @@
                 tata-letak="sejajar"
             />
 
-            {{-- Pemilih Periode (Underline Tabs Editorial — Tanpa Badge/Pill) --}}
+            {{-- Pemilih Periode (Underline Tabs Editorial: Tanpa Badge/Pill) --}}
             <div class="mb-14 border-b border-[var(--color-hairline-light)]">
                 <p class="mb-3 font-mono text-[11px] tracking-[0.08em] uppercase text-[var(--color-ink-muted)]">
                     {{ __('publik.tentang.pemilih_periode') }}

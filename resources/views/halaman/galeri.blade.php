@@ -2,7 +2,7 @@
     $localeAktif = app()->getLocale();
 @endphp
 
-<x-tata-letak::publik :judul="__('publik.navigasi.galeri') . ' — ' . __('publik.singkatan')">
+<x-tata-letak::publik :judul="__('publik.navigasi.galeri') . ' | ' . __('publik.singkatan')">
     <section
         x-data="galeriLightbox(@js($dataLightbox))"
         @keydown.escape.window="if (terbuka) tutup()"
@@ -11,7 +11,7 @@
         data-galeri-lightbox
         class="bg-[var(--color-paper)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Dokumentasi Kegiatan' : 'Activity Photo Archive'"
                 :konteks="$localeAktif === 'id' ? 'Arsip foto kegiatan resmi yang dapat disaring berdasarkan album.' : 'Official activity photo archive filterable by album.'"

@@ -67,9 +67,9 @@ return [
     ],
     'tentang' => [
         'pemilih_periode' => 'Leadership Term',
-        'tingkat_1' => 'Level 01 — Branch Counselor',
-        'tingkat_2' => 'Level 02 — Branch Director',
-        'tingkat_3' => 'Level 03 & 04 — Vice Directors & Department Heads',
+        'tingkat_1' => 'Level 01: Branch Counselor',
+        'tingkat_2' => 'Level 02: Branch Director',
+        'tingkat_3' => 'Level 03 & 04: Vice Directors & Department Heads',
         'departemen_naungan' => 'Supervised Departments',
         'belum_ada_pengurus' => 'No officer records have been added for this term yet.',
     ],

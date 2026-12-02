@@ -8,7 +8,7 @@
 @endphp
 
 <x-tata-letak::publik
-    :judul="__('publik.navigasi.acara') . ' — ' . __('publik.singkatan')"
+    :judul="__('publik.navigasi.acara') . ' | ' . __('publik.singkatan')"
     :seksi-scrollspy="$seksiScrollspy"
 >
     {{-- Seksi 01: Daftar Acara Mendatang & Filter Kategori --}}
@@ -18,7 +18,7 @@
         data-tema="terang"
         class="border-b border-[var(--color-hairline-light)] bg-[var(--color-paper)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="__('publik.acara.mendatang')"
                 :konteks="$localeAktif === 'id' ? 'Lokakarya teknis, seminar, dan kompetisi yang sedang atau akan berlangsung.' : 'Upcoming technical workshops, seminars, and student competitions.'"
@@ -130,7 +130,7 @@
         data-tema="terang"
         class="seksi-reveal border-b border-[var(--color-hairline-light)] bg-[var(--color-surface)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Kalender Kegiatan' : 'Activity Calendar'"
                 :konteks="$localeAktif === 'id' ? 'Telusuri jadwal acara berdasarkan tanggal pelaksanaan.' : 'Browse scheduled branch events by date.'"
@@ -148,7 +148,7 @@
         data-tema="terang"
         class="seksi-reveal bg-[var(--color-paper)]"
     >
-        <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 xl:pr-56">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="__('publik.acara.arsip')"
                 :konteks="$localeAktif === 'id' ? 'Rekam jejak kegiatan yang telah terselenggara.' : 'Archive of completed branch activities.'"

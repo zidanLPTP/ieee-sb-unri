@@ -1,5 +1,5 @@
 @props([
-    'judul' => 'Admin Panel — IEEE SB UNRI',
+    'judul' => 'Admin Panel | IEEE SB UNRI',
 ])
 
 @php
