@@ -26,7 +26,7 @@ class AdminCrudTest extends TestCase
 
         $this->withoutVite();
         $this->seed(DatabaseSeeder::class);
-        $this->admin = Pengguna::where('email', 'admin@ieeesb.unri.ac.id')->firstOrFail();
+        $this->admin = Pengguna::where('email', '4dm1nIEEE@ieeesb.unri.ac.id')->firstOrFail();
     }
 
     public function test_admin_dapat_membuat_acara_dengan_gambar_valid_dan_menolak_file_palsu(): void

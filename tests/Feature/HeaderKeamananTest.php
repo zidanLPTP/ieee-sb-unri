@@ -34,7 +34,7 @@ class HeaderKeamananTest extends TestCase
     {
         config(['cache.publik_aktif' => true]);
 
-        $admin = Pengguna::where('email', 'admin@ieeesb.unri.ac.id')->firstOrFail();
+        $admin = Pengguna::where('email', '4dm1nIEEE@ieeesb.unri.ac.id')->firstOrFail();
 
         $respons = $this->actingAs($admin)->get('/admin');
 

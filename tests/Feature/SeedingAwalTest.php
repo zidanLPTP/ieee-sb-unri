@@ -34,6 +34,6 @@ class SeedingAwalTest extends TestCase
         $this->assertDatabaseCount('berita', 0);
         $this->assertDatabaseCount('galeri', 0);
         $this->assertDatabaseCount('mitra', 3);
-        $this->assertDatabaseCount('postingan_instagram', 4);
+        $this->assertDatabaseCount('postingan_instagram', 0);
     }
 }

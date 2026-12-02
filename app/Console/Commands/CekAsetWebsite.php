@@ -24,6 +24,7 @@ class CekAsetWebsite extends Command
             ['Logo IEEE SB UNRI (Gelap)', 'public/images/merek/logo-ieeesb-gelap.svg', 'SVG / PNG', 'Tinggi ~48px'],
             ['Logo IEEE Indonesia Section', 'public/images/merek/logo-ieee-indonesia.svg', 'SVG / PNG', 'Proporsional'],
             ['Logo Universitas Riau', 'public/images/merek/logo-unri.png', 'PNG / SVG', '1:1 (512x512px)'],
+            ['Logo IEEE', 'public/images/merek/ieee-logo.jpg', 'JPG / PNG', 'Proporsional'],
             ['Favicon SVG Utama', 'public/favicon.svg', 'SVG', 'Vektor 1:1'],
             ['Favicon Cadangan ICO', 'public/favicon.ico', 'ICO / PNG', '1:1 (48x48px)'],
             ['OpenGraph Cover', 'public/images/merek/og-cover.webp', 'WebP / JPG', '16:9 (1200x630px)'],

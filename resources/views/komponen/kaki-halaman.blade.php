@@ -34,6 +34,12 @@
                         loading="lazy"
                         class="h-10 w-auto object-contain"
                     >
+                    <img
+                        src="{{ asset('images/merek/ieee-logo.jpg') }}"
+                        alt="IEEE"
+                        loading="lazy"
+                        class="h-9 w-auto object-contain"
+                    >
                 </div>
 
                 <div class="mt-5 border-t border-[var(--color-hairline-dark)] pt-5">

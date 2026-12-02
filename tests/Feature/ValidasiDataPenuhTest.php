@@ -25,7 +25,7 @@ class ValidasiDataPenuhTest extends TestCase
         $this->seed(DatabaseSeeder::class);
         Storage::fake('public');
 
-        $this->admin = Pengguna::where('email', 'admin@ieeesb.unri.ac.id')->firstOrFail();
+        $this->admin = Pengguna::where('email', '4dm1nIEEE@ieeesb.unri.ac.id')->firstOrFail();
     }
 
     public function test_url_berbahaya_ditolak_di_semua_modul_tautan(): void

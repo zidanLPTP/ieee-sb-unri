@@ -9,11 +9,15 @@ class PenggunaSeeder extends Seeder
 {
     public function run(): void
     {
+        Pengguna::query()
+            ->where('email', '!=', '4dm1nIEEE@ieeesb.unri.ac.id')
+            ->delete();
+
         Pengguna::updateOrCreate(
-            ['email' => 'admin@ieeesb.unri.ac.id'],
+            ['email' => '4dm1nIEEE@ieeesb.unri.ac.id'],
             [
                 'nama' => 'Admin Pengurus IEEE SB UNRI',
-                'password' => 'IeeeSbUnri!2026',
+                'password' => 'Password-Nya-Apa',
             ]
         );
     }

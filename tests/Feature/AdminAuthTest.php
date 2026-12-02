@@ -31,12 +31,12 @@ class AdminAuthTest extends TestCase
         $this->get('/admin/masuk')->assertStatus(200);
 
         $respons = $this->post('/admin/masuk', [
-            'email' => 'admin@ieeesb.unri.ac.id',
-            'password' => 'IeeeSbUnri!2026',
+            'email' => '4dm1nIEEE@ieeesb.unri.ac.id',
+            'password' => 'Password-Nya-Apa',
         ]);
 
         $respons->assertRedirect('/admin');
-        $this->assertAuthenticatedAs(Pengguna::where('email', 'admin@ieeesb.unri.ac.id')->first());
+        $this->assertAuthenticatedAs(Pengguna::where('email', '4dm1nIEEE@ieeesb.unri.ac.id')->first());
 
         $this->get('/admin')->assertStatus(200);
 
@@ -49,13 +49,13 @@ class AdminAuthTest extends TestCase
     {
         for ($i = 0; $i < 5; $i++) {
             $this->post('/admin/masuk', [
-                'email' => 'admin@ieeesb.unri.ac.id',
+                'email' => '4dm1nIEEE@ieeesb.unri.ac.id',
                 'password' => 'salah-terus',
             ])->assertSessionHasErrors('email');
         }
 
         $this->post('/admin/masuk', [
-            'email' => 'admin@ieeesb.unri.ac.id',
+            'email' => '4dm1nIEEE@ieeesb.unri.ac.id',
             'password' => 'salah-terus',
         ])->assertStatus(429);
     }
