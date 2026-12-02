@@ -31,6 +31,16 @@ class HalamanAcaraTest extends TestCase
         ]);
 
         Acara::create([
+            'slug' => 'ieee-tech-talk-embedded-systems-iot-smart-campus',
+            'judul_id' => 'IEEE Tech Talk: Embedded Systems & IoT untuk Smart Campus',
+            'judul_en' => 'IEEE Tech Talk: Embedded Systems & IoT for Smart Campus',
+            'kategori' => 'Workshop',
+            'waktu_mulai' => now()->addDays(5),
+            'tipe_lokasi' => 'offline',
+            'status' => 'terbit',
+        ]);
+
+        Acara::create([
             'slug' => 'acara-arsip-lampau',
             'judul_id' => 'Acara Arsip Tahun Lalu',
             'kategori' => 'Seminar',
@@ -69,6 +79,16 @@ class HalamanAcaraTest extends TestCase
         $this->get('/id/acara/tidak-ditemukan-sama-sekali')->assertStatus(404);
 
         $slugTerbit = 'ieee-tech-talk-embedded-systems-iot-smart-campus';
+        Acara::create([
+            'slug' => $slugTerbit,
+            'judul_id' => 'IEEE Tech Talk: Embedded Systems & IoT untuk Smart Campus',
+            'judul_en' => 'IEEE Tech Talk: Embedded Systems & IoT for Smart Campus',
+            'kategori' => 'Workshop',
+            'waktu_mulai' => now()->addDays(5),
+            'tipe_lokasi' => 'offline',
+            'status' => 'terbit',
+        ]);
+
         $respons = $this->get("/id/acara/{$slugTerbit}");
         $respons->assertStatus(200);
         $respons->assertSee('IEEE Tech Talk: Embedded Systems');

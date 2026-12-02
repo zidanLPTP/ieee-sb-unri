@@ -27,7 +27,7 @@
             >
             <span class="flex flex-col leading-tight">
                 <span class="font-display text-sm font-bold tracking-tight text-[var(--color-midnight-blue)]">
-                    {{ __('publik.singkatan') }}
+                    IEEE SB
                 </span>
                 <span class="font-mono text-[10px] tracking-[0.06em] uppercase text-[var(--color-ink-muted)]">
                     Universitas Riau

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Acara;
+use App\Models\Berita;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -43,6 +45,25 @@ class RoutingBilingualTest extends TestCase
 
     public function test_seluruh_rute_publik_id_dan_en_merender_tanpa_error(): void
     {
+        Acara::create([
+            'slug' => 'ieee-tech-talk-embedded-systems-iot-smart-campus',
+            'judul_id' => 'IEEE Tech Talk: Embedded Systems & IoT untuk Smart Campus',
+            'judul_en' => 'IEEE Tech Talk: Embedded Systems & IoT for Smart Campus',
+            'kategori' => 'Workshop',
+            'waktu_mulai' => now()->addDays(5),
+            'tipe_lokasi' => 'offline',
+            'status' => 'terbit',
+        ]);
+
+        Berita::create([
+            'slug' => 'pelantikan-pengurus-ieee-sb-unri-periode-2026-2027',
+            'judul_id' => 'Pelantikan Pengurus IEEE SB UNRI Periode 2026/2027',
+            'judul_en' => '2026/2027 IEEE SB UNRI Board Inauguration',
+            'penulis' => 'Tim Redaksi',
+            'diterbitkan_pada' => now()->subDays(1),
+            'status' => 'terbit',
+        ]);
+
         $daftarUrl = [
             '/id/tentang',
             '/en/about',
@@ -71,6 +92,14 @@ class RoutingBilingualTest extends TestCase
         $this->get('/en/about')->assertSee(route('id.tentang'), false);
         $this->get('/id/acara')->assertSee(route('en.acara.indeks'), false);
         $slugBerita = 'pelantikan-pengurus-ieee-sb-unri-periode-2026-2027';
+        Berita::create([
+            'slug' => $slugBerita,
+            'judul_id' => 'Pelantikan Pengurus IEEE SB UNRI Periode 2026/2027',
+            'judul_en' => '2026/2027 IEEE SB UNRI Board Inauguration',
+            'penulis' => 'Tim Redaksi',
+            'diterbitkan_pada' => now()->subDays(1),
+            'status' => 'terbit',
+        ]);
         $this->get("/id/berita/{$slugBerita}")->assertSee(route('en.berita.detail', ['slug' => $slugBerita]), false);
     }
 }

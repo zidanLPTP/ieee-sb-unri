@@ -70,11 +70,30 @@ class HalamanBerandaTest extends TestCase
             'is_aktif' => false,
         ]);
 
+        Berita::create([
+            'slug' => 'berita-terbit-beranda-uji',
+            'judul_id' => 'Berita Terbit Beranda Uji',
+            'judul_en' => 'Published Home Test News',
+            'penulis' => 'Media Team',
+            'diterbitkan_pada' => now(),
+            'status' => 'terbit',
+        ]);
+
+        Acara::create([
+            'slug' => 'acara-terbit-beranda-uji',
+            'judul_id' => 'Acara Terbit Beranda Uji',
+            'judul_en' => 'Published Home Test Event',
+            'kategori' => 'Workshop',
+            'waktu_mulai' => now()->addDays(2),
+            'tipe_lokasi' => 'offline',
+            'status' => 'terbit',
+        ]);
+
         $respons = $this->get('/id');
         $respons->assertStatus(200);
 
-        $respons->assertSee('Pelantikan Pengurus IEEE SB UNRI Periode 2026/2027');
-        $respons->assertSee('IEEE Tech Talk: Embedded Systems');
+        $respons->assertSee('Berita Terbit Beranda Uji');
+        $respons->assertSee('Acara Terbit Beranda Uji');
         $respons->assertSee('PT Pertamina Hulu Rokan (PHR)');
         $respons->assertSee('PT Riau Andalan Pulp & Paper (RAPP)');
         $respons->assertSee('Rohde & Schwarz');

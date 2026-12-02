@@ -30,9 +30,9 @@ class SeedingAwalTest extends TestCase
 
         // Periode aktif 2026/2027: 2 Counselor + 1 Director + 3 Vice Director + 6 Kepala Departemen + 21 Anggota = 33 pengurus
         $this->assertDatabaseCount('pengurus', 33);
-        $this->assertDatabaseCount('acara', 4);
-        $this->assertDatabaseCount('berita', 3);
-        $this->assertDatabaseCount('galeri', 6);
+        $this->assertDatabaseCount('acara', 0);
+        $this->assertDatabaseCount('berita', 0);
+        $this->assertDatabaseCount('galeri', 0);
         $this->assertDatabaseCount('mitra', 3);
         $this->assertDatabaseCount('postingan_instagram', 4);
     }

@@ -28,6 +28,17 @@ class HalamanBeritaTest extends TestCase
             'status' => 'draf',
         ]);
 
+        Berita::create([
+            'slug' => 'pelantikan-pengurus-ieee-sb-unri-periode-2026-2027',
+            'judul_id' => 'Pelantikan Pengurus IEEE SB UNRI Periode 2026/2027',
+            'judul_en' => '2026/2027 IEEE SB UNRI Board Inauguration',
+            'ringkasan_id' => 'Ringkasan pelantikan.',
+            'isi_id' => 'Isi pelantikan.',
+            'penulis' => 'Tim Redaksi',
+            'diterbitkan_pada' => now()->subDays(1),
+            'status' => 'terbit',
+        ]);
+
         for ($i = 1; $i <= 8; $i++) {
             Berita::create([
                 'slug' => "berita-tambahan-{$i}",
@@ -62,6 +73,17 @@ class HalamanBeritaTest extends TestCase
         $this->get('/id/berita/tidak-ada')->assertStatus(404);
 
         $slugTerbit = 'pelantikan-pengurus-ieee-sb-unri-periode-2026-2027';
+        Berita::create([
+            'slug' => $slugTerbit,
+            'judul_id' => 'Pelantikan Pengurus IEEE SB UNRI Periode 2026/2027',
+            'judul_en' => '2026/2027 IEEE SB UNRI Board Inauguration',
+            'ringkasan_id' => 'Ringkasan pelantikan.',
+            'isi_id' => 'Isi pelantikan.',
+            'penulis' => 'Tim Redaksi',
+            'diterbitkan_pada' => now()->subDays(1),
+            'status' => 'terbit',
+        ]);
+
         $respons = $this->get("/id/berita/{$slugTerbit}");
         $respons->assertStatus(200);
         $respons->assertSee('Pelantikan Pengurus IEEE SB UNRI Periode 2026/2027');
