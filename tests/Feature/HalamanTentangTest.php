@@ -43,23 +43,23 @@ class HalamanTentangTest extends TestCase
 
     public function test_perpindahan_periode_arsip_dan_fallback_parameter_tidak_valid(): void
     {
-        $periodeArsip = PeriodeKepengurusan::where('nama_periode', '2025/2026')->firstOrFail();
+        $periodeBerikutnya = PeriodeKepengurusan::where('nama_periode', '2026/2027')->firstOrFail();
 
         Pengurus::create([
-            'periode_id' => $periodeArsip->id,
-            'nama' => 'Dr. Arsip Counselor',
+            'periode_id' => $periodeBerikutnya->id,
+            'nama' => 'Dr. Next Counselor',
             'jabatan' => 'counselor_1',
             'label_jabatan_id' => 'Branch Counselor I',
             'label_jabatan_en' => 'Branch Counselor I',
             'urutan' => 1,
         ]);
 
-        $responsArsip = $this->get('/id/tentang?periode=2025-2026');
-        $responsArsip->assertStatus(200);
-        $responsArsip->assertSee('Dr. Arsip Counselor');
-        $responsArsip->assertDontSee('Rangga Byian Tri Putra');
+        $responsBerikutnya = $this->get('/id/tentang?periode=2026-2027');
+        $responsBerikutnya->assertStatus(200);
+        $responsBerikutnya->assertSee('Dr. Next Counselor');
+        $responsBerikutnya->assertDontSee('Rangga Byian Tri Putra');
 
-        // Parameter tidak valid harus aman dan fallback ke periode aktif 2026/2027
+        // Parameter tidak valid harus aman dan fallback ke periode aktif 2025/2026
         $responsInvalid = $this->get('/id/tentang?periode=tidak-valid-999');
         $responsInvalid->assertStatus(200);
         $responsInvalid->assertSee('Rangga Byian Tri Putra');

@@ -132,7 +132,7 @@ class AdminCrudTest extends TestCase
     {
         $this->actingAs($this->admin);
 
-        $periodeAktif = PeriodeKepengurusan::where('nama_periode', '2026/2027')->firstOrFail();
+        $periodeAktif = PeriodeKepengurusan::where('nama_periode', '2025/2026')->firstOrFail();
         $deptEducation = Departemen::where('kode', 'education')->firstOrFail();
 
         // Pindahkan relasi departemen Education ke vice_director_3
@@ -149,8 +149,8 @@ class AdminCrudTest extends TestCase
             'jabatan_vice_director' => 'vice_director_3',
         ]);
 
-        // Tambah pengurus baru pada periode arsip 2025/2026 dan aktifkan periode tersebut
-        $periodeArsip = PeriodeKepengurusan::where('nama_periode', '2025/2026')->firstOrFail();
+        // Tambah pengurus baru pada periode berikutnya 2026/2027 dan aktifkan periode tersebut
+        $periodeArsip = PeriodeKepengurusan::where('nama_periode', '2026/2027')->firstOrFail();
 
         $this->post('/admin/kepengurusan/pengurus', [
             'periode_id' => $periodeArsip->id,
@@ -219,7 +219,7 @@ class AdminCrudTest extends TestCase
     {
         $this->actingAs($this->admin);
 
-        $periodeAktif = PeriodeKepengurusan::where('nama_periode', '2026/2027')->firstOrFail();
+        $periodeAktif = PeriodeKepengurusan::where('nama_periode', '2025/2026')->firstOrFail();
         $deptEducation = Departemen::where('kode', 'education')->firstOrFail();
 
         // Menambah Director kedua pada periode yang sama harus ditolak

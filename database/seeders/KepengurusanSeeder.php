@@ -13,12 +13,12 @@ class KepengurusanSeeder extends Seeder
     public function run(): void
     {
         $periodeAktif = PeriodeKepengurusan::updateOrCreate(
-            ['nama_periode' => '2026/2027'],
+            ['nama_periode' => '2025/2026'],
             ['is_aktif' => true, 'urutan' => 1]
         );
 
         PeriodeKepengurusan::updateOrCreate(
-            ['nama_periode' => '2025/2026'],
+            ['nama_periode' => '2026/2027'],
             ['is_aktif' => false, 'urutan' => 2]
         );
 
