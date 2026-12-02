@@ -61,6 +61,7 @@
             id="koleksi-foto"
             data-scrollspy-id="koleksi-foto"
             data-tema="terang"
+            data-reveal
             class="bg-[var(--color-paper)]"
         >
             <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:pb-24">

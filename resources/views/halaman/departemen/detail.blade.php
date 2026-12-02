@@ -75,6 +75,7 @@
         id="deskripsi"
         data-scrollspy-id="deskripsi"
         data-tema="terang"
+        data-reveal
         class="border-b border-[var(--color-hairline-light)] bg-[var(--color-paper)] text-[var(--color-ink)]"
     >
         <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
@@ -98,6 +99,7 @@
         id="tim-departemen"
         data-scrollspy-id="tim-departemen"
         data-tema="terang"
+        data-reveal
         class="bg-[var(--color-surface)] text-[var(--color-ink)]"
     >
         <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">

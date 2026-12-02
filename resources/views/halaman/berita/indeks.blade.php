@@ -87,6 +87,7 @@
             id="daftar-artikel"
             data-scrollspy-id="daftar-artikel"
             data-tema="terang"
+            data-reveal
             class="bg-[var(--color-surface)]"
         >
             <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">

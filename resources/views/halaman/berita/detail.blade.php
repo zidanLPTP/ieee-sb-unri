@@ -44,7 +44,7 @@
             </div>
 
             @if ($rekomendasi->isNotEmpty())
-                <section class="mt-20 border-t border-[var(--color-hairline-light)] pt-12">
+                <section data-reveal class="mt-20 border-t border-[var(--color-hairline-light)] pt-12">
                     <h2 class="mb-8 font-mono text-xs tracking-[0.1em] uppercase text-[var(--color-muted-gold)]">
                         {{ __('publik.berita.rekomendasi') }}
                     </h2>

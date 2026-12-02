@@ -98,6 +98,8 @@ Kombinasi 3 keluarga huruf yang menciptakan kesan studio rekayasa teknologi kela
 
 ## 6. Motion & Mikro-Interaksi
 
-- **Smooth Scroll:** Lenis (ringan, dimatikan otomatis jika pengguna mengaktifkan `prefers-reduced-motion: reduce`).
-- **Reveal Masuk:** Animasi *editorial reveal* halus (`translateY(18px)` + `opacity: 0 → 1`, durasi `550ms`–`700ms`, easing `cubic-bezier(0.22, 1, 0.36, 1)`). Jangan berlebihan sampai memperlambat bacaan.
+- **Smooth Scroll & GSAP ScrollTrigger:** Lenis disinkronkan dengan `GSAP ScrollTrigger` untuk pengalaman gulir 60fps. Seluruh animasi dimatikan otomatis jika pengguna mengaktifkan `prefers-reduced-motion: reduce` (elemen langsung tampil tajam tanpa blur atau gerak).
+- **Scroll Blur-to-Sharp Reveal (`[data-reveal]` & `.seksi-reveal`):** Hero Banner di atas lipatan layar selalu tampil tajam sejak muat pertama. Konten di bawah lipatan layar dimulai pada `filter: blur(10px); opacity: 0.15; transform: translateY(20px)` lalu bertransisi dua arah menjadi tajam (`blur(0px)`, `opacity: 1`, `translateY(0)`) secara *scrub* begitu masuk viewport (`top 94%` ke `top 72%`).
+- **Indeks Halaman Kanan Split Atas-Bawah & Transisi Karakter Melengkung:** Pada mode idle, seksi yang sudah dilewati dan seksi aktif bertumpuk di kanan atas, seksi tersisa bertumpuk di kanan bawah, dan judul seksi berikutnya berpindah menyusuri jalur vertikal kanan sambil memecah per karakter melengkung menuju kelompok atas. Saat di-hover, panel berubah menjadi peta penggaris penuh `0` s.d. `100` dengan *frosted blur* tipis.
+- **Scroll-Driven Card Stacking (Enam Departemen):** Kartu departemen pada Beranda menggunakan `position: sticky` bertingkat dipadukan dengan `GSAP ScrollTrigger` (`scale` dan kedalaman halus) tanpa badge/pill, tetap nyaman dibaca di mobile dan seluruh kartu dapat diklik ke halaman detail departemen.
 - **Interaksi Hover:** Pergeseran garis bawah tautan (*editorial underline*), *subtle zoom* gambar (`scale(1.03)` dalam `overflow-hidden`), dan transisi warna bersih tanpa efek *bounce* kartun.

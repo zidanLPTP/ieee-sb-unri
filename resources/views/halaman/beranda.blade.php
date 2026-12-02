@@ -190,42 +190,58 @@
         </div>
     </section>
 
-    {{-- Seksi 4: Enam Departemen (Grid 1px Menyambung 3x2) --}}
+    {{-- Seksi 4: Enam Departemen Penggerak (Scroll-Driven Card Stacking) --}}
     <section
         id="departemen"
         data-scrollspy-id="departemen"
         data-tema="terang"
-        class="seksi-reveal border-b border-[var(--color-hairline-light)] bg-[var(--color-surface)]"
+        class="border-b border-[var(--color-hairline-light)] bg-[var(--color-surface)]"
     >
         <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
-            <x-kepala-seksi
-                :judul="$localeAktif === 'id' ? 'Enam Departemen Penggerak' : 'Six Core Departments'"
-                :konteks="$localeAktif === 'id' ? 'Unit kerja yang menggerakkan administrasi, kemitraan, media, hingga riset teknis.' : 'Operational teams driving administration, partnerships, media, and technical growth.'"
-                tema="terang"
-                tata-letak="sejajar"
-            />
+            <div data-reveal>
+                <x-kepala-seksi
+                    :judul="$localeAktif === 'id' ? 'Enam Departemen Penggerak' : 'Six Core Departments'"
+                    :konteks="$localeAktif === 'id' ? 'Unit kerja yang menggerakkan administrasi, kemitraan, media, hingga riset teknis.' : 'Operational teams driving administration, partnerships, media, and technical growth.'"
+                    tema="terang"
+                    tata-letak="sejajar"
+                />
+            </div>
 
-            <div class="grid gap-px border border-[var(--color-hairline-light)] bg-[var(--color-hairline-light)] md:grid-cols-2 lg:grid-cols-3">
+            <div data-departemen-stack class="space-y-6 pb-8">
                 @foreach ($daftarDepartemen as $index => $departemen)
                     <a
                         href="{{ route("{$localeAktif}.departemen.detail", ['kode' => $departemen->kode]) }}"
-                        class="group flex flex-col justify-between bg-[var(--color-surface)] p-6 transition hover:bg-[var(--color-paper)] sm:p-8"
+                        data-departemen-card
+                        style="top: calc(84px + {{ $index * 16 }}px); z-index: {{ $index + 1 }};"
+                        class="group sticky block min-h-[210px] rounded-none border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6 shadow-[0_-8px_24px_rgba(21,20,66,0.04)] transition-colors hover:border-[var(--color-deep-navy)] hover:bg-[var(--color-paper)] sm:min-h-[240px] sm:p-10"
                     >
-                        <div>
-                            <div class="mb-3 flex items-center justify-between gap-4">
-                                <p class="font-mono text-xs tracking-[0.08em] text-[var(--color-muted-gold)]">
-                                    {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
+                        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+                            <div class="max-w-2xl">
+                                <div class="mb-4 flex items-center gap-4 font-mono text-xs tracking-[0.08em] uppercase">
+                                    <span class="text-[var(--color-muted-gold)]">
+                                        {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
+                                    </span>
+                                    <span class="h-px w-6 bg-[var(--color-hairline-light)]"></span>
+                                    <span class="text-[var(--color-ink-muted)]">
+                                        {{ strtoupper($departemen->kode) }}
+                                    </span>
+                                </div>
+
+                                <h3 class="font-display text-2xl font-bold tracking-tight text-[var(--color-deep-navy)] transition-colors group-hover:text-[var(--color-steel-blue)] sm:text-3xl">
+                                    {{ $departemen->teksBilingual('nama', $localeAktif) }}
+                                </h3>
+
+                                <p class="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--color-ink-muted)] sm:text-base">
+                                    {{ $departemen->teksBilingual('deskripsi', $localeAktif) }}
                                 </p>
-                                <span class="font-mono text-[11px] tracking-[0.06em] uppercase text-[var(--color-ink-muted)] transition group-hover:text-[var(--color-deep-navy)]">
-                                    &rarr;
+                            </div>
+
+                            <div class="shrink-0 border-t border-[var(--color-hairline-light)] pt-4 lg:border-t-0 lg:pt-0">
+                                <span class="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.08em] uppercase text-[var(--color-deep-navy)] transition-colors group-hover:text-[var(--color-steel-blue)]">
+                                    <span>{{ $localeAktif === 'id' ? 'Lihat Detail Departemen' : 'Explore Department' }}</span>
+                                    <span aria-hidden="true">&rarr;</span>
                                 </span>
                             </div>
-                            <h3 class="subjudul-editorial text-[var(--color-deep-navy)] transition group-hover:text-[var(--color-cerulean-blue)]">
-                                {{ $departemen->teksBilingual('nama', $localeAktif) }}
-                            </h3>
-                            <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]">
-                                {{ $departemen->teksBilingual('deskripsi', $localeAktif) }}
-                            </p>
                         </div>
                     </a>
                 @endforeach

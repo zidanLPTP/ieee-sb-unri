@@ -19,27 +19,65 @@
         style="-webkit-mask-image: linear-gradient(to left, black 68%, transparent 100%); mask-image: linear-gradient(to left, black 68%, transparent 100%);"
     ></div>
 
-    {{-- State Idle: Daftar Seksi Ringkas Rata Kanan --}}
+    {{-- State Idle: Split Atas-Bawah + Jalur Transisi Karakter Melengkung --}}
     @if (! empty($seksi))
         <nav
             data-scrollspy-idle
-            class="relative z-10 flex w-44 flex-col justify-start pt-10 pr-4 transition-opacity duration-200"
+            class="relative z-10 flex h-full w-48 flex-col justify-between py-6 pr-4 transition-opacity duration-200"
         >
-            <div class="space-y-3">
-                @foreach ($seksi as $item)
-                    <a
-                        href="#{{ $item['id'] }}"
-                        data-scrollspy-target="{{ $item['id'] }}"
-                        aria-current="false"
-                        class="group flex items-center justify-end gap-2 text-right text-[11px] leading-tight tracking-wide text-[var(--color-muted-on-dark)] opacity-55 transition-all duration-200 hover:opacity-100"
-                        style="text-shadow: 0 1px 6px rgba(21, 20, 66, 0.45);"
-                    >
-                        <span class="truncate">{{ $item['label'] }}</span>
-                        <span
-                            data-scrollspy-line
-                            class="h-px w-2.5 shrink-0 bg-current opacity-40 transition-all duration-200 group-hover:w-4"
-                        ></span>
-                    </a>
+            {{-- Kelompok Atas: Seksi Terscroll & Aktif --}}
+            <div data-scrollspy-top class="space-y-2.5">
+                @foreach ($seksi as $index => $item)
+                    @if ($index === 0)
+                        <a
+                            href="#{{ $item['id'] }}"
+                            data-scrollspy-target="{{ $item['id'] }}"
+                            data-scrollspy-index="{{ $index }}"
+                            data-scrollspy-label="{{ $item['label'] }}"
+                            aria-current="true"
+                            class="group flex items-center justify-end gap-2 text-right text-sm font-bold leading-tight tracking-wide opacity-100 transition-all duration-200"
+                        >
+                            <span class="truncate">{{ $item['label'] }}</span>
+                            <span
+                                data-scrollspy-line
+                                class="h-px w-5 shrink-0 bg-current opacity-100 transition-all duration-200"
+                            ></span>
+                        </a>
+                    @endif
+                @endforeach
+            </div>
+
+            {{-- Jalur Transisi Vertikal-Melengkung Per Karakter --}}
+            <div
+                data-scrollspy-transisi
+                aria-hidden="true"
+                class="pointer-events-none relative my-auto flex min-h-[110px] items-center justify-end overflow-visible"
+            >
+                <div
+                    data-scrollspy-transisi-label
+                    class="flex items-center justify-end font-mono text-[11px] font-semibold tracking-[0.06em] uppercase opacity-0"
+                ></div>
+            </div>
+
+            {{-- Kelompok Bawah: Seksi Belum Terscroll --}}
+            <div data-scrollspy-bottom class="space-y-2.5">
+                @foreach ($seksi as $index => $item)
+                    @if ($index > 0)
+                        <a
+                            href="#{{ $item['id'] }}"
+                            data-scrollspy-target="{{ $item['id'] }}"
+                            data-scrollspy-index="{{ $index }}"
+                            data-scrollspy-label="{{ $item['label'] }}"
+                            aria-current="false"
+                            class="group flex items-center justify-end gap-2 text-right text-[11px] leading-tight tracking-wide opacity-50 transition-all duration-200 hover:opacity-100"
+                        >
+                            <span class="truncate">{{ $item['label'] }}</span>
+                            <span
+                                data-scrollspy-line
+                                class="h-px w-2.5 shrink-0 bg-current opacity-40 transition-all duration-200 group-hover:w-4"
+                            ></span>
+                        </a>
+                    @endif
                 @endforeach
             </div>
         </nav>
