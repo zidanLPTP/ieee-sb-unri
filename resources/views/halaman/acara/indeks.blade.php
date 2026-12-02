@@ -128,9 +128,9 @@
         id="kalender-acara"
         data-scrollspy-id="kalender-acara"
         data-tema="terang"
-        class="seksi-reveal border-b border-[var(--color-hairline-light)] bg-[var(--color-surface)]"
+        class="border-b border-[var(--color-hairline-light)] bg-[var(--color-surface)]"
     >
-        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+        <div data-reveal-konten class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Kalender Kegiatan' : 'Activity Calendar'"
                 :konteks="$localeAktif === 'id' ? 'Telusuri jadwal acara berdasarkan tanggal pelaksanaan.' : 'Browse scheduled branch events by date.'"
@@ -146,9 +146,9 @@
         id="arsip-acara"
         data-scrollspy-id="arsip-acara"
         data-tema="terang"
-        class="seksi-reveal bg-[var(--color-paper)]"
+        class="bg-[var(--color-paper)]"
     >
-        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+        <div data-reveal-konten class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="__('publik.acara.arsip')"
                 :konteks="$localeAktif === 'id' ? 'Rekam jejak kegiatan yang telah terselenggara.' : 'Archive of completed branch activities.'"

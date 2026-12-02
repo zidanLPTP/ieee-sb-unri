@@ -29,6 +29,12 @@ class CekAsetWebsite extends Command
             ['OpenGraph Cover', 'public/images/merek/og-cover.webp', 'WebP / JPG', '16:9 (1200x630px)'],
             ['Foto Hero Beranda', 'public/images/beranda/hero-utama.webp', 'WebP', '4:3 (1600x1200px)'],
             ['Foto Sekretariat FT UNRI', 'public/images/beranda/sekretariat.webp', 'WebP', '3:4 (900x1200px)'],
+            ['Ilustrasi Dept: Membership & Internal Relations', 'public/images/departemen/membership-internal-relations.svg', 'SVG', 'Vektor 4:3'],
+            ['Ilustrasi Dept: Public Relations & Partnership', 'public/images/departemen/public-relations-partnership.svg', 'SVG', 'Vektor 4:3'],
+            ['Ilustrasi Dept: Secretariat', 'public/images/departemen/secretariat.svg', 'SVG', 'Vektor 4:3'],
+            ['Ilustrasi Dept: Information & Creative Media', 'public/images/departemen/information-creative-media.svg', 'SVG', 'Vektor 4:3'],
+            ['Ilustrasi Dept: Business Affairs', 'public/images/departemen/business-affairs.svg', 'SVG', 'Vektor 4:3'],
+            ['Ilustrasi Dept: Education', 'public/images/departemen/education.svg', 'SVG', 'Vektor 4:3'],
         ];
 
         $barisStatis = array_map(function (array $aset): array {

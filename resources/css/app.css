@@ -112,15 +112,13 @@
     }
 }
 
-.seksi-reveal,
-[data-reveal] {
-    filter: blur(10px);
+[data-reveal-konten] {
+    filter: blur(8px);
     opacity: 0.15;
-    transform: translateY(20px);
+    transform: translateY(14px);
 }
 
-.seksi-reveal.terlihat,
-[data-reveal='tajam'] {
+[data-reveal-konten='tajam'] {
     filter: blur(0px);
     opacity: 1;
     transform: translateY(0);
@@ -131,8 +129,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .seksi-reveal,
-    [data-reveal] {
+    [data-reveal-konten] {
         filter: none !important;
         opacity: 1 !important;
         transform: none !important;

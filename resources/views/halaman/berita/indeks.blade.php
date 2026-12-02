@@ -87,10 +87,9 @@
             id="daftar-artikel"
             data-scrollspy-id="daftar-artikel"
             data-tema="terang"
-            data-reveal
             class="bg-[var(--color-surface)]"
         >
-            <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
+            <div data-reveal-konten class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
                 <div class="grid gap-px border border-[var(--color-hairline-light)] bg-[var(--color-hairline-light)] md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($sisaBerita as $artikel)
                         @php

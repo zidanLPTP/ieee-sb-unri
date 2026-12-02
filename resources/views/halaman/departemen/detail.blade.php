@@ -39,32 +39,42 @@
                 </a>
             </div>
 
-            <div class="grid items-end gap-10 lg:grid-cols-12">
-                <div class="lg:col-span-8">
+            <div class="grid items-center gap-10 lg:grid-cols-12">
+                <div class="lg:col-span-7">
                     <p class="mb-4 font-mono text-xs tracking-[0.12em] uppercase text-[var(--color-bright-gold)]">
                         {{ strtoupper($departemen->kode) }}
                     </p>
                     <h1 class="judul-hero text-[var(--color-paper-on-dark)]">
                         {{ $namaDepartemen }}
                     </h1>
+
+                    <div class="mt-8 border-t border-[var(--color-hairline-dark)] pt-5">
+                        <p class="font-mono text-[11px] tracking-[0.08em] uppercase text-[var(--color-ink-on-dark-muted)]">
+                            {{ __('publik.departemen.vice_pembina') }}
+                        </p>
+                        @if ($viceDirectorPembina)
+                            <p class="mt-1.5 font-display text-lg font-semibold text-[var(--color-paper-on-dark)]">
+                                {{ $viceDirectorPembina->nama }}
+                            </p>
+                            <p class="mt-1 font-mono text-xs text-[var(--color-bright-gold)]">
+                                {{ $viceDirectorPembina->teksBilingual('label_jabatan', $localeAktif) }}
+                            </p>
+                        @else
+                            <p class="mt-1.5 text-sm text-[var(--color-ink-on-dark-muted)]">
+                                {{ strtoupper(str_replace('_', ' ', (string) $departemen->vice_director_pembina)) }}
+                            </p>
+                        @endif
+                    </div>
                 </div>
 
-                <div class="border-t border-[var(--color-hairline-dark)] pt-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-                    <p class="font-mono text-[11px] tracking-[0.08em] uppercase text-[var(--color-ink-on-dark-muted)]">
-                        {{ __('publik.departemen.vice_pembina') }}
-                    </p>
-                    @if ($viceDirectorPembina)
-                        <p class="mt-2 font-display text-lg font-semibold text-[var(--color-paper-on-dark)]">
-                            {{ $viceDirectorPembina->nama }}
-                        </p>
-                        <p class="mt-1 font-mono text-xs text-[var(--color-bright-gold)]">
-                            {{ $viceDirectorPembina->teksBilingual('label_jabatan', $localeAktif) }}
-                        </p>
-                    @else
-                        <p class="mt-2 text-sm text-[var(--color-ink-on-dark-muted)]">
-                            {{ strtoupper(str_replace('_', ' ', (string) $departemen->vice_director_pembina)) }}
-                        </p>
-                    @endif
+                <div class="lg:col-span-5">
+                    <div class="border border-[var(--color-hairline-dark)] bg-[var(--color-paper)] p-5 sm:p-6">
+                        <img
+                            src="{{ asset("images/departemen/{$departemen->kode}.svg") }}"
+                            alt="{{ $namaDepartemen }}"
+                            class="mx-auto h-48 w-full object-contain sm:h-56"
+                        >
+                    </div>
                 </div>
             </div>
         </div>
@@ -75,10 +85,9 @@
         id="deskripsi"
         data-scrollspy-id="deskripsi"
         data-tema="terang"
-        data-reveal
         class="border-b border-[var(--color-hairline-light)] bg-[var(--color-paper)] text-[var(--color-ink)]"
     >
-        <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
+        <div data-reveal-konten class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
             <div class="grid gap-10 lg:grid-cols-12">
                 <div class="lg:col-span-4">
                     <h2 class="judul-seksi text-[var(--color-deep-navy)]">
@@ -99,10 +108,9 @@
         id="tim-departemen"
         data-scrollspy-id="tim-departemen"
         data-tema="terang"
-        data-reveal
         class="bg-[var(--color-surface)] text-[var(--color-ink)]"
     >
-        <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
+        <div data-reveal-konten class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
             <div class="mb-10 flex flex-col justify-between gap-6 border-b border-[var(--color-hairline-light)] pb-6 lg:flex-row lg:items-end">
                 <div>
                     <p class="mb-2 font-mono text-xs tracking-[0.08em] uppercase text-[var(--color-muted-gold)]">

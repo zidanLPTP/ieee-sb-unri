@@ -87,9 +87,9 @@
         id="tentang"
         data-scrollspy-id="tentang"
         data-tema="terang"
-        class="seksi-reveal border-b border-[var(--color-hairline-light)] bg-[var(--color-paper)]"
+        class="border-b border-[var(--color-hairline-light)] bg-[var(--color-paper)]"
     >
-        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+        <div data-reveal-konten class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Wadah Kolaborasi Teknik di Pekanbaru' : 'Engineering Collaboration Hub in Pekanbaru'"
                 :konteks="$localeAktif === 'id' ? 'Mengenal peran IEEE Student Branch di Fakultas Teknik Universitas Riau.' : 'Exploring the role of IEEE Student Branch at Universitas Riau.'"
@@ -134,9 +134,9 @@
         id="visi-misi"
         data-scrollspy-id="visi-misi"
         data-tema="gelap"
-        class="seksi-reveal border-b border-[var(--color-hairline-dark)] bg-[var(--color-deep-navy)] text-[var(--color-paper-on-dark)]"
+        class="border-b border-[var(--color-hairline-dark)] bg-[var(--color-deep-navy)] text-[var(--color-paper-on-dark)]"
     >
-        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+        <div data-reveal-konten class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Visi, Misi & Lima Pilar Utama' : 'Vision, Missions & Five Core Pillars'"
                 :konteks="$localeAktif === 'id' ? 'Arah gerak organisasi dalam membangun kompetensi dan keberlanjutan program.' : 'Strategic direction guiding member growth and sustainable programs.'"
@@ -198,7 +198,7 @@
         class="border-b border-[var(--color-hairline-light)] bg-[var(--color-surface)]"
     >
         <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
-            <div data-reveal>
+            <div data-reveal-konten>
                 <x-kepala-seksi
                     :judul="$localeAktif === 'id' ? 'Enam Departemen Penggerak' : 'Six Core Departments'"
                     :konteks="$localeAktif === 'id' ? 'Unit kerja yang menggerakkan administrasi, kemitraan, media, hingga riset teknis.' : 'Operational teams driving administration, partnerships, media, and technical growth.'"
@@ -213,10 +213,10 @@
                         href="{{ route("{$localeAktif}.departemen.detail", ['kode' => $departemen->kode]) }}"
                         data-departemen-card
                         style="top: calc(84px + {{ $index * 16 }}px); z-index: {{ $index + 1 }};"
-                        class="group sticky block min-h-[210px] rounded-none border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6 shadow-[0_-8px_24px_rgba(21,20,66,0.04)] transition-colors hover:border-[var(--color-deep-navy)] hover:bg-[var(--color-paper)] sm:min-h-[240px] sm:p-10"
+                        class="group sticky block rounded-none border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6 shadow-[0_-8px_24px_rgba(21,20,66,0.04)] transition-colors hover:border-[var(--color-deep-navy)] hover:bg-[var(--color-paper)] sm:p-8 lg:p-10"
                     >
-                        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-                            <div class="max-w-2xl">
+                        <div class="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
+                            <div data-reveal-konten class="lg:col-span-7">
                                 <div class="mb-4 flex items-center gap-4 font-mono text-xs tracking-[0.08em] uppercase">
                                     <span class="text-[var(--color-muted-gold)]">
                                         {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
@@ -236,11 +236,22 @@
                                 </p>
                             </div>
 
-                            <div class="shrink-0 border-t border-[var(--color-hairline-light)] pt-4 lg:border-t-0 lg:pt-0">
-                                <span class="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.08em] uppercase text-[var(--color-deep-navy)] transition-colors group-hover:text-[var(--color-steel-blue)]">
-                                    <span>{{ $localeAktif === 'id' ? 'Lihat Detail Departemen' : 'Explore Department' }}</span>
-                                    <span aria-hidden="true">&rarr;</span>
-                                </span>
+                            <div data-reveal-konten class="flex flex-col justify-between gap-4 lg:col-span-5">
+                                <div class="border border-[var(--color-hairline-light)] bg-[var(--color-paper)] p-4 sm:p-5">
+                                    <img
+                                        src="{{ asset("images/departemen/{$departemen->kode}.svg") }}"
+                                        alt="{{ $departemen->teksBilingual('nama', $localeAktif) }}"
+                                        loading="lazy"
+                                        class="mx-auto h-36 w-full object-contain sm:h-44"
+                                    >
+                                </div>
+
+                                <div class="flex items-center justify-end border-t border-[var(--color-hairline-light)] pt-3">
+                                    <span class="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.08em] uppercase text-[var(--color-deep-navy)] transition-colors group-hover:text-[var(--color-steel-blue)]">
+                                        <span>{{ $localeAktif === 'id' ? 'Lihat Detail Departemen' : 'Explore Department' }}</span>
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </a>
@@ -254,9 +265,9 @@
         id="mitra"
         data-scrollspy-id="mitra"
         data-tema="terang"
-        class="seksi-reveal border-b border-[var(--color-hairline-light)] bg-[var(--color-paper)]"
+        class="border-b border-[var(--color-hairline-light)] bg-[var(--color-paper)]"
     >
-        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+        <div data-reveal-konten class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Mitra Kolaborasi & Industri' : 'Industry & Institutional Partners'"
                 :konteks="$localeAktif === 'id' ? 'Institusi dan perusahaan yang mendukung program kerja mahasiswa.' : 'Institutions and companies supporting student engineering initiatives.'"
@@ -312,9 +323,9 @@
         id="instagram"
         data-scrollspy-id="instagram"
         data-tema="terang"
-        class="seksi-reveal border-b border-[var(--color-hairline-light)] bg-[var(--color-surface)]"
+        class="border-b border-[var(--color-hairline-light)] bg-[var(--color-surface)]"
     >
-        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+        <div data-reveal-konten class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 judul="@ieee.sb.unri"
                 :konteks="$localeAktif === 'id' ? 'Kabar ringkas dan dokumentasi visual dari kanal Instagram resmi.' : 'Visual updates and highlights from our official Instagram channel.'"
@@ -375,9 +386,9 @@
         id="berita"
         data-scrollspy-id="berita"
         data-tema="gelap"
-        class="seksi-reveal border-b border-[var(--color-hairline-dark)] bg-[var(--color-midnight-blue)] text-[var(--color-paper-on-dark)]"
+        class="border-b border-[var(--color-hairline-dark)] bg-[var(--color-midnight-blue)] text-[var(--color-paper-on-dark)]"
     >
-        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+        <div data-reveal-konten class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Berita & Liputan Terbaru' : 'Latest News & Stories'"
                 :konteks="$localeAktif === 'id' ? 'Catatan kegiatan, kolaborasi riset, dan pengumuman resmi cabang.' : 'Activity recaps, research collaborations, and official branch updates.'"
@@ -463,9 +474,9 @@
         id="acara"
         data-scrollspy-id="acara"
         data-tema="terang"
-        class="seksi-reveal bg-[var(--color-paper)]"
+        class="bg-[var(--color-paper)]"
     >
-        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+        <div data-reveal-konten class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Kalender Acara Mendatang' : 'Upcoming Event Calendar'"
                 :konteks="$localeAktif === 'id' ? 'Pilih tanggal bertanda untuk melihat jadwal dan tautan pendaftaran acara.' : 'Select a highlighted date to inspect schedule details and registration links.'"

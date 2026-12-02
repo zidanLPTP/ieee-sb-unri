@@ -63,9 +63,9 @@
         id="visi-misi"
         data-scrollspy-id="visi-misi"
         data-tema="terang"
-        class="seksi-reveal border-b border-[var(--color-hairline-light)] bg-[var(--color-paper)]"
+        class="border-b border-[var(--color-hairline-light)] bg-[var(--color-paper)]"
     >
-        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+        <div data-reveal-konten class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Visi, Misi & Pilar Utama' : 'Vision, Missions & Core Pillars'"
                 :konteks="$localeAktif === 'id' ? 'Landasan kerja organisasi mahasiswa teknik Universitas Riau.' : 'Guiding principles for student engineering programs at Universitas Riau.'"
@@ -129,9 +129,9 @@
         id="kepengurusan"
         data-scrollspy-id="kepengurusan"
         data-tema="terang"
-        class="seksi-reveal bg-[var(--color-surface)]"
+        class="bg-[var(--color-surface)]"
     >
-        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+        <div data-reveal-konten class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
             <x-kepala-seksi
                 :judul="$localeAktif === 'id' ? 'Struktur Kepengurusan' : 'Executive Board Hierarchy'"
                 :konteks="$localeAktif === 'id' ? 'Susunan pengurus lintas periode dan koordinasi departemen.' : 'Multi-term leadership structure and department coordination.'"

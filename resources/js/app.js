@@ -383,9 +383,9 @@ function inisialisasiScrollspy() {
     const grupBawah = document.querySelector('[data-scrollspy-bottom]');
     const wadahTransisi = document.querySelector('[data-scrollspy-transisi-label]');
     let indeksAktifTerakhir = -1;
-    let teksTransisiTerakhir = '';
+    let posisiYTerakhir = 0;
 
-    const perbaruiTransisiMelengkung = (indeksAktif, titikBaca) => {
+    const perbaruiTransisiSideways = (indeksAktif, titikBaca) => {
         if (!wadahTransisi || kurangiGerak || indeksAktif < 0 || indeksAktif >= daftarSeksi.length - 1) {
             if (wadahTransisi) wadahTransisi.style.opacity = '0';
             return;
@@ -398,43 +398,29 @@ function inisialisasiScrollspy() {
         const rentang = Math.max(1, akhir - awal);
         const rasioSeksi = Math.min(1, Math.max(0, (titikBaca - awal) / rentang));
 
-        // Aktifkan transisi pada 42% terakhir sebelum memasuki seksi berikutnya
-        if (rasioSeksi < 0.58) {
+        // Tampilkan sideways text pada rentang transisi antar seksi
+        if (rasioSeksi < 0.35) {
             wadahTransisi.style.opacity = '0';
             return;
         }
 
-        const t = Math.min(1, Math.max(0, (rasioSeksi - 0.58) / 0.42));
+        const t = Math.min(1, Math.max(0, (rasioSeksi - 0.35) / 0.65));
         const tautanBerikut = daftarTautan.find(
             (el) => el.dataset.scrollspyTarget === seksiBerikutnya.dataset.scrollspyId,
         );
         const labelBerikut = tautanBerikut?.dataset.scrollspyLabel || seksiBerikutnya.dataset.scrollspyId || '';
 
-        if (teksTransisiTerakhir !== labelBerikut) {
-            teksTransisiTerakhir = labelBerikut;
-            wadahTransisi.innerHTML = '';
-            Array.from(labelBerikut).forEach((karakter) => {
-                const span = document.createElement('span');
-                span.dataset.scrollspyChar = 'true';
-                span.textContent = karakter === ' ' ? '\u00A0' : karakter;
-                span.style.display = 'inline-block';
-                wadahTransisi.appendChild(span);
-            });
+        if (wadahTransisi.textContent !== labelBerikut) {
+            wadahTransisi.textContent = labelBerikut;
         }
 
         const temaGelap = navKanan.dataset.temaAktif === 'gelap';
+        const targetY = (0.5 - t) * 56;
+        posisiYTerakhir += (targetY - posisiYTerakhir) * 0.35;
+
         wadahTransisi.style.opacity = String((Math.sin(t * Math.PI) * 0.92).toFixed(3));
         wadahTransisi.style.color = temaGelap ? 'var(--color-golden-yellow)' : 'var(--color-midnight-blue)';
-
-        const daftarChar = wadahTransisi.querySelectorAll('[data-scrollspy-char]');
-        const totalChar = Math.max(1, daftarChar.length);
-        daftarChar.forEach((span, idx) => {
-            const fase = Math.min(1, Math.max(0, t * 1.25 - (idx / totalChar) * 0.25));
-            const sudut = (1 - fase) * 90;
-            const geserY = (1 - fase) * 26 + Math.sin(fase * Math.PI) * -10;
-            const geserX = Math.sin((1 - fase) * (Math.PI / 2)) * 12;
-            span.style.transform = `translate3d(${geserX.toFixed(1)}px, ${geserY.toFixed(1)}px, 0) rotate(${sudut.toFixed(1)}deg)`;
-        });
+        wadahTransisi.style.transform = `translate3d(0, ${posisiYTerakhir.toFixed(1)}px, 0) rotate(180deg)`;
     };
 
     const aturSeksiAktif = (idAktif, temaAktif, titikBaca = window.scrollY) => {
@@ -457,7 +443,7 @@ function inisialisasiScrollspy() {
             });
         }
 
-        perbaruiTransisiMelengkung(indeksAktif, titikBaca);
+        perbaruiTransisiSideways(indeksAktif, titikBaca);
 
         if (backdrop) {
             backdrop.classList.toggle('bg-[#151442]/45', temaGelap);
@@ -661,7 +647,7 @@ function inisialisasiProgresGulir() {
 }
 
 function inisialisasiRevealEditorial() {
-    const elemen = Array.from(document.querySelectorAll('.seksi-reveal, [data-reveal]'));
+    const elemen = Array.from(document.querySelectorAll('[data-reveal-konten]'));
     if (!elemen.length) return;
 
     const tampilkanTajam = (el) => {
@@ -671,10 +657,7 @@ function inisialisasiRevealEditorial() {
             y: 0,
             clearProps: 'will-change',
         });
-        el.classList.add('terlihat');
-        if (el.hasAttribute('data-reveal')) {
-            el.setAttribute('data-reveal', 'tajam');
-        }
+        el.setAttribute('data-reveal-konten', 'tajam');
     };
 
     if (kurangiGerak) {
@@ -693,7 +676,7 @@ function inisialisasiRevealEditorial() {
 
         gsap.fromTo(
             el,
-            { filter: 'blur(10px)', opacity: 0.15, y: 20 },
+            { filter: 'blur(8px)', opacity: 0.15, y: 14 },
             {
                 filter: 'blur(0px)',
                 opacity: 1,
@@ -701,12 +684,12 @@ function inisialisasiRevealEditorial() {
                 ease: 'none',
                 scrollTrigger: {
                     trigger: el,
-                    start: 'top 94%',
-                    end: 'top 72%',
+                    start: 'top 92%',
+                    end: 'top 76%',
                     scrub: 0.35,
                     onLeave: () => {
                         el.style.willChange = 'auto';
-                        el.classList.add('terlihat');
+                        el.setAttribute('data-reveal-konten', 'tajam');
                     },
                     onEnterBack: () => {
                         el.style.willChange = 'filter, opacity, transform';

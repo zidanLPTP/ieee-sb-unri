@@ -47,15 +47,17 @@
                 @endforeach
             </div>
 
-            {{-- Jalur Transisi Vertikal-Melengkung Per Karakter --}}
+            {{-- Jalur Transisi Rotated Sideways Text --}}
             <div
                 data-scrollspy-transisi
                 aria-hidden="true"
-                class="pointer-events-none relative my-auto flex min-h-[110px] items-center justify-end overflow-visible"
+                class="pointer-events-none relative my-auto flex min-h-[140px] items-center justify-end overflow-visible"
             >
                 <div
                     data-scrollspy-transisi-label
-                    class="flex items-center justify-end font-mono text-[11px] font-semibold tracking-[0.06em] uppercase opacity-0"
+                    data-sideways-text="true"
+                    class="whitespace-nowrap font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-0 transition-colors duration-200"
+                    style="writing-mode: vertical-rl; transform: rotate(180deg);"
                 ></div>
             </div>
 

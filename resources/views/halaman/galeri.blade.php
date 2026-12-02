@@ -61,10 +61,9 @@
             id="koleksi-foto"
             data-scrollspy-id="koleksi-foto"
             data-tema="terang"
-            data-reveal
             class="bg-[var(--color-paper)]"
         >
-            <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:pb-24">
+            <div data-reveal-konten class="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:pb-24">
                 @if ($daftarGaleri->isEmpty())
                     <div class="border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-8">
                         <p class="text-sm text-[var(--color-ink-muted)]">{{ __('publik.galeri.belum_ada') }}</p>
