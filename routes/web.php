@@ -20,6 +20,7 @@ Route::prefix('id')
     ->group(function () {
         Route::get('/', [HalamanPublikController::class, 'beranda'])->name('beranda');
         Route::get('/tentang', [HalamanPublikController::class, 'tentang'])->name('tentang');
+        Route::get('/departemen/{kode}', [HalamanPublikController::class, 'departemenDetail'])->name('departemen.detail');
         Route::get('/acara', [HalamanPublikController::class, 'acaraIndeks'])->name('acara.indeks');
         Route::get('/acara/{slug}', [HalamanPublikController::class, 'acaraDetail'])->name('acara.detail');
         Route::get('/berita', [HalamanPublikController::class, 'beritaIndeks'])->name('berita.indeks');
@@ -34,6 +35,7 @@ Route::prefix('en')
     ->group(function () {
         Route::get('/', [HalamanPublikController::class, 'beranda'])->name('beranda');
         Route::get('/about', [HalamanPublikController::class, 'tentang'])->name('tentang');
+        Route::get('/departments/{kode}', [HalamanPublikController::class, 'departemenDetail'])->name('departemen.detail');
         Route::get('/events', [HalamanPublikController::class, 'acaraIndeks'])->name('acara.indeks');
         Route::get('/events/{slug}', [HalamanPublikController::class, 'acaraDetail'])->name('acara.detail');
         Route::get('/news', [HalamanPublikController::class, 'beritaIndeks'])->name('berita.indeks');

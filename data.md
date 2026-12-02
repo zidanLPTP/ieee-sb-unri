@@ -18,9 +18,9 @@ Seluruh teks Bahasa Indonesia dan Bahasa Inggris pada dokumen ini telah dirapika
 - **Instagram:** `https://www.instagram.com/ieee.sb.unri` (`@ieee.sb.unri`)
 - **LinkedIn:** `https://www.linkedin.com/company/ieee-student-branch-universitas-riau/`
 - **Alamat Sekretariat (EN):**
-  3rd Floor, Dean's Office Faculty of Engineering, Building of Prof. Dr. Eng. Ir. Azridjal Aziz, S.T., M.T., IPU., Asean Eng., Universitas Riau, Bina Widya Campus, Simpang Baru, Panam, Pekanbaru.
+  3rd Floor, Dean's Office Faculty of Engineering, Universitas Riau, Bina Widya Campus, Simpang Baru, Panam, Pekanbaru.
 - **Alamat Sekretariat (ID):**
-  Lantai 3, Gedung Dekanat Fakultas Teknik (Gedung Prof. Dr. Eng. Ir. Azridjal Aziz, S.T., M.T., IPU., Asean Eng.), Universitas Riau, Kampus Bina Widya, Simpang Baru, Panam, Pekanbaru.
+  Lantai 3, Gedung Dekanat Fakultas Teknik, Universitas Riau, Kampus Bina Widya, Simpang Baru, Panam, Pekanbaru.
 
 ---
 

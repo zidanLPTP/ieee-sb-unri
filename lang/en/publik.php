@@ -42,6 +42,11 @@ return [
             'pengantar' => 'Overview & Albums',
             'koleksi' => 'Photo Archive',
         ],
+        'departemen' => [
+            'ringkasan' => 'Department Profile',
+            'deskripsi' => 'Scope & Period',
+            'tim' => 'Head & Staff',
+        ],
     ],
     'status' => [
         'terbit' => 'Published',
@@ -114,9 +119,18 @@ return [
         'seksi_cta' => 'Join IEEE',
         'cta_ieee' => 'Register on Official IEEE Portal',
     ],
+    'departemen' => [
+        'vice_pembina' => 'Supervised By',
+        'kepala' => 'Department Head',
+        'anggota' => 'Department Members & Staff',
+        'belum_ada_kepala' => 'No department head assigned for this term.',
+        'belum_ada_anggota' => 'No staff members recorded for this term yet.',
+        'kembali_beranda' => 'Back to Home',
+        'lihat_tentang' => 'View Full Hierarchy',
+    ],
     'kaki' => [
         'sekretariat_label' => 'Secretariat',
-        'sekretariat_alamat' => '3rd Floor, Dean\'s Office Faculty of Engineering, Building of Prof. Dr. Eng. Ir. Azridjal Aziz, S.T., M.T., IPU., Asean Eng., Universitas Riau, Bina Widya Campus, Simpang Baru, Panam, Pekanbaru.',
+        'sekretariat_alamat' => '3rd Floor, Dean\'s Office Faculty of Engineering, Universitas Riau, Bina Widya Campus, Simpang Baru, Panam, Pekanbaru.',
         'tautan_cepat' => 'Navigation',
         'kontak_label' => 'Official Contact',
         'hak_cipta' => 'All rights reserved.',

@@ -78,7 +78,16 @@
 
         <div class="flex flex-col justify-between gap-4 border-x border-t border-[var(--color-hairline-dark)] px-6 py-5 font-mono text-xs text-[var(--color-muted-on-dark)] sm:flex-row sm:items-center sm:px-8">
             <span>&copy; {{ date('Y') }} {{ __('publik.singkatan') }}. {{ __('publik.kaki.hak_cipta') }}</span>
-            <span>ieeesb.unri.ac.id</span>
+            <div class="flex flex-wrap items-center gap-4">
+                <span>ieeesb.unri.ac.id</span>
+                <a
+                    href="{{ route('admin.dashboard') }}"
+                    data-akses-admin
+                    class="border border-[var(--color-hairline-dark)] px-3 py-1.5 font-mono text-[11px] tracking-[0.08em] uppercase text-[var(--color-paper-on-dark)] transition-colors hover:border-[var(--color-golden-yellow)] hover:text-[var(--color-golden-yellow)]"
+                >
+                    Panel Admin
+                </a>
+            </div>
         </div>
     </div>
 </footer>

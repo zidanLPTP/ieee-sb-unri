@@ -225,9 +225,13 @@
                                                 @foreach ($kelompok['departemen'] as $sub)
                                                     <div class="space-y-3">
                                                         @if ($sub['departemen'])
-                                                            <p class="font-mono text-xs font-semibold text-[var(--color-deep-navy)]">
-                                                                {{ $sub['departemen']->teksBilingual('nama', $localeAktif) }}
-                                                            </p>
+                                                            <a
+                                                                href="{{ route("{$localeAktif}.departemen.detail", ['kode' => $sub['departemen']->kode]) }}"
+                                                                class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[var(--color-deep-navy)] transition hover:text-[var(--color-cerulean-blue)]"
+                                                            >
+                                                                <span>{{ $sub['departemen']->teksBilingual('nama', $localeAktif) }}</span>
+                                                                <span aria-hidden="true">&rarr;</span>
+                                                            </a>
                                                         @endif
                                                         @if ($sub['kepala'])
                                                             <x-kartu-pengurus :pengurus="$sub['kepala']" :media="$media" />

@@ -8,6 +8,7 @@ use App\Models\Berita;
 use App\Models\Departemen;
 use App\Models\Galeri;
 use App\Models\Mitra;
+use App\Models\Pengurus;
 use App\Models\PeriodeKepengurusan;
 use App\Models\PostinganInstagram;
 use App\Support\DataOrganisasi;
@@ -52,17 +53,7 @@ class HalamanPublikController extends Controller
             ->orderBy('urutan')
             ->get();
 
-        $paramPeriode = $request->query('periode');
-        $periodeTerpilih = null;
-
-        if (is_string($paramPeriode) && preg_match('/^\d{4}[-_\/]\d{4}$/', $paramPeriode)) {
-            $namaNormal = str_replace(['-', '_'], '/', $paramPeriode);
-            $periodeTerpilih = $daftarPeriode->firstWhere('nama_periode', $namaNormal);
-        }
-
-        if (! $periodeTerpilih) {
-            $periodeTerpilih = $daftarPeriode->firstWhere('is_aktif', true) ?? $daftarPeriode->first();
-        }
+        $periodeTerpilih = $this->resolvePeriodeTerpilih($daftarPeriode, $request->query('periode'));
 
         $pengurusPeriode = $periodeTerpilih?->pengurus ?? collect();
         $relasiPeriode = $periodeTerpilih?->relasiDepartemen ?? collect();
@@ -106,6 +97,50 @@ class HalamanPublikController extends Controller
             'counselors' => $counselors,
             'director' => $director,
             'viceDirectors' => $viceDirectors,
+            'media' => $this->media,
+        ]);
+    }
+
+    public function departemenDetail(Request $request, string $kode): View
+    {
+        $departemen = Departemen::query()->where('kode', $kode)->firstOrFail();
+
+        $daftarPeriode = PeriodeKepengurusan::query()->orderBy('urutan')->get();
+        $periodeTerpilih = $this->resolvePeriodeTerpilih($daftarPeriode, $request->query('periode'));
+
+        $kepalaDepartemen = null;
+        $daftarAnggota = collect();
+        $viceDirectorPembina = null;
+
+        if ($periodeTerpilih) {
+            $pengurusDept = Pengurus::query()
+                ->where('periode_id', $periodeTerpilih->id)
+                ->where('departemen_id', $departemen->id)
+                ->orderBy('urutan')
+                ->get();
+
+            $kepalaDepartemen = $pengurusDept->firstWhere('jabatan', 'kepala_departemen');
+            $daftarAnggota = $pengurusDept->where('jabatan', 'anggota')->values();
+
+            $relasi = $periodeTerpilih->relasiDepartemen()
+                ->where('departemen_id', $departemen->id)
+                ->first();
+
+            if ($relasi) {
+                $viceDirectorPembina = Pengurus::query()
+                    ->where('periode_id', $periodeTerpilih->id)
+                    ->where('jabatan', $relasi->jabatan_vice_director)
+                    ->first();
+            }
+        }
+
+        return view('halaman.departemen.detail', [
+            'departemen' => $departemen,
+            'daftarPeriode' => $daftarPeriode,
+            'periodeTerpilih' => $periodeTerpilih,
+            'kepalaDepartemen' => $kepalaDepartemen,
+            'daftarAnggota' => $daftarAnggota,
+            'viceDirectorPembina' => $viceDirectorPembina,
             'media' => $this->media,
         ]);
     }
@@ -239,6 +274,19 @@ class HalamanPublikController extends Controller
             'daftarAlur' => DataOrganisasi::alurPendaftaran($locale),
             'daftarFaq' => DataOrganisasi::faqPendaftaran($locale),
         ]);
+    }
+
+    private function resolvePeriodeTerpilih(Collection $daftarPeriode, mixed $paramPeriode): ?PeriodeKepengurusan
+    {
+        if (is_string($paramPeriode) && preg_match('/^\d{4}[-_\/]\d{4}$/', $paramPeriode)) {
+            $namaNormal = str_replace(['-', '_'], '/', $paramPeriode);
+            $cocok = $daftarPeriode->firstWhere('nama_periode', $namaNormal);
+            if ($cocok) {
+                return $cocok;
+            }
+        }
+
+        return $daftarPeriode->firstWhere('is_aktif', true) ?? $daftarPeriode->first();
     }
 
     private function formatKalenderAcara(Collection $daftarAcara, string $locale): Collection

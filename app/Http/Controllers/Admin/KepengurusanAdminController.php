@@ -14,6 +14,7 @@ use App\Traits\KelolaMediaDanSlug;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class KepengurusanAdminController extends Controller
@@ -160,6 +161,7 @@ class KepengurusanAdminController extends Controller
     public function simpanPengurus(Request $request): RedirectResponse
     {
         $data = $this->validasiPengurus($request);
+        $this->validasiKeunikanJabatan($data);
         $data['foto_path'] = $this->gantiGambar($this->media, $request->file('foto'), null, 'pengurus');
         $data['urutan'] = (int) ($data['urutan'] ?? 0);
 
@@ -184,6 +186,7 @@ class KepengurusanAdminController extends Controller
     public function perbaruiPengurus(Request $request, Pengurus $pengurus): RedirectResponse
     {
         $data = $this->validasiPengurus($request);
+        $this->validasiKeunikanJabatan($data, $pengurus->id);
         $data['foto_path'] = $this->gantiGambar($this->media, $request->file('foto'), $pengurus->foto_path, 'pengurus');
         $data['urutan'] = (int) ($data['urutan'] ?? 0);
 
@@ -216,12 +219,70 @@ class KepengurusanAdminController extends Controller
             'periode_id' => ['required', 'exists:periode_kepengurusan,id'],
             'departemen_id' => ['nullable', 'exists:departemen,id'],
             'nama' => ['required', 'string', 'max:255'],
-            'jabatan' => ['required', 'in:counselor_1,counselor_2,director,vice_director_1,vice_director_2,vice_director_3,kepala_departemen'],
+            'jabatan' => ['required', 'in:counselor_1,counselor_2,director,vice_director_1,vice_director_2,vice_director_3,kepala_departemen,anggota'],
             'label_jabatan_id' => ['nullable', 'string', 'max:255'],
             'label_jabatan_en' => ['nullable', 'string', 'max:255'],
             'linkedin_url' => ['nullable', 'url:http,https', 'max:255'],
             'urutan' => ['nullable', 'integer', 'min:0'],
             'foto' => ['nullable', new ValidasiGambarAman()],
         ]);
+    }
+
+    /**
+     * Pastikan jabatan pimpinan (maks. 1/periode) dan kepala departemen (maks. 1/periode/departemen) unik.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private function validasiKeunikanJabatan(array $data, ?int $abaikanId = null): void
+    {
+        $jabatan = (string) $data['jabatan'];
+        $periodeId = (int) $data['periode_id'];
+        $departemenId = ! empty($data['departemen_id']) ? (int) $data['departemen_id'] : null;
+
+        $jabatanTunggal = [
+            'counselor_1',
+            'counselor_2',
+            'director',
+            'vice_director_1',
+            'vice_director_2',
+            'vice_director_3',
+        ];
+
+        if (in_array($jabatan, $jabatanTunggal, true)) {
+            $sudahAda = Pengurus::query()
+                ->where('periode_id', $periodeId)
+                ->where('jabatan', $jabatan)
+                ->when($abaikanId !== null, fn ($q) => $q->where('id', '!=', $abaikanId))
+                ->exists();
+
+            if ($sudahAda) {
+                throw ValidationException::withMessages([
+                    'jabatan' => 'Jabatan pimpinan ini sudah terisi pada periode terpilih (maksimal 1 orang per periode).',
+                ]);
+            }
+
+            return;
+        }
+
+        if (in_array($jabatan, ['kepala_departemen', 'anggota'], true) && $departemenId === null) {
+            throw ValidationException::withMessages([
+                'departemen_id' => 'Departemen wajib dipilih untuk jabatan Kepala Departemen atau Anggota.',
+            ]);
+        }
+
+        if ($jabatan === 'kepala_departemen') {
+            $sudahAda = Pengurus::query()
+                ->where('periode_id', $periodeId)
+                ->where('jabatan', 'kepala_departemen')
+                ->where('departemen_id', $departemenId)
+                ->when($abaikanId !== null, fn ($q) => $q->where('id', '!=', $abaikanId))
+                ->exists();
+
+            if ($sudahAda) {
+                throw ValidationException::withMessages([
+                    'jabatan' => 'Kepala Departemen untuk departemen dan periode ini sudah terisi (maksimal 1 orang).',
+                ]);
+            }
+        }
     }
 }

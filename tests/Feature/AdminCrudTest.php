@@ -213,4 +213,49 @@ class AdminCrudTest extends TestCase
         CacheHalamanPublik::bersihkanSemua();
         config(['cache.publik_aktif' => false]);
     }
+
+    public function test_aturan_keunikan_jabatan_menolak_duplikasi_pimpinan_dan_mengizinkan_banyak_anggota(): void
+    {
+        $this->actingAs($this->admin);
+
+        $periodeAktif = PeriodeKepengurusan::where('nama_periode', '2026/2027')->firstOrFail();
+        $deptEducation = Departemen::where('kode', 'education')->firstOrFail();
+
+        // Menambah Director kedua pada periode yang sama harus ditolak
+        $this->post('/admin/kepengurusan/pengurus', [
+            'periode_id' => $periodeAktif->id,
+            'nama' => 'Director Duplikat',
+            'jabatan' => 'director',
+        ])->assertSessionHasErrors('jabatan');
+
+        // Menambah Kepala Departemen kedua pada departemen & periode yang sama harus ditolak
+        $this->post('/admin/kepengurusan/pengurus', [
+            'periode_id' => $periodeAktif->id,
+            'departemen_id' => $deptEducation->id,
+            'nama' => 'Kepala Duplikat',
+            'jabatan' => 'kepala_departemen',
+        ])->assertSessionHasErrors('jabatan');
+
+        // Menambah Anggota tanpa memilih departemen harus ditolak
+        $this->post('/admin/kepengurusan/pengurus', [
+            'periode_id' => $periodeAktif->id,
+            'nama' => 'Anggota Tanpa Dept',
+            'jabatan' => 'anggota',
+        ])->assertSessionHasErrors('departemen_id');
+
+        // Menambah banyak Anggota pada departemen yang sama harus berhasil
+        $this->post('/admin/kepengurusan/pengurus', [
+            'periode_id' => $periodeAktif->id,
+            'departemen_id' => $deptEducation->id,
+            'nama' => 'Anggota Baru Education',
+            'jabatan' => 'anggota',
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('pengurus', [
+            'periode_id' => $periodeAktif->id,
+            'departemen_id' => $deptEducation->id,
+            'nama' => 'Anggota Baru Education',
+            'jabatan' => 'anggota',
+        ]);
+    }
 }

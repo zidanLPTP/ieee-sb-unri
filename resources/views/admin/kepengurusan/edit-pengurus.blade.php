@@ -43,6 +43,7 @@
                         'vice_director_2' => 'Vice Director II',
                         'vice_director_3' => 'Vice Director III',
                         'kepala_departemen' => 'Kepala Departemen',
+                        'anggota' => 'Anggota / Staf Departemen',
                     ] as $kode => $label)
                         <option value="{{ $kode }}" @selected(old('jabatan', $pengurus->jabatan) === $kode)>
                             {{ $label }}
@@ -51,7 +52,7 @@
                 </select>
             </div>
             <div>
-                <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Departemen (jika Kepala Departemen)</label>
+                <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Departemen (jika Kepala / Anggota)</label>
                 <select name="departemen_id" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
                     <option value="">- Tidak ada -</option>
                     @foreach ($daftarDepartemen as $dept)

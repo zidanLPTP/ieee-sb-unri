@@ -1,6 +1,14 @@
-<x-tata-letak::admin judul="Manajemen Periode, Departemen, & Pengurus">
+@php
+    $seksiScrollspy = [
+        ['id' => 'periode', 'label' => 'Periode'],
+        ['id' => 'relasi-departemen', 'label' => 'Relasi Departemen'],
+        ['id' => 'daftar-pengurus', 'label' => 'Daftar Pengurus'],
+    ];
+@endphp
+
+<x-tata-letak::admin judul="Manajemen Periode, Departemen, & Pengurus" :seksi-scrollspy="$seksiScrollspy">
     {{-- 1. Daftar Periode Kepengurusan --}}
-    <section class="mb-8 border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6">
+    <section id="periode" data-scrollspy-id="periode" data-tema="terang" class="mb-8 border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-hairline-light)] pb-3">
             <h2 class="font-display text-2xl text-[var(--color-deep-navy)]">Periode Kepengurusan</h2>
 
@@ -63,7 +71,7 @@
 
     @if ($periodeTerpilih)
         {{-- 2. Relasi Fleksibel Vice Director -> Departemen --}}
-        <section class="mb-8 border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6">
+        <section id="relasi-departemen" data-scrollspy-id="relasi-departemen" data-tema="terang" class="mb-8 border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6">
             <h2 class="mb-1 font-display text-2xl text-[var(--color-deep-navy)]">
                 Relasi Vice Director &rarr; Departemen ({{ $periodeTerpilih->nama_periode }})
             </h2>
@@ -111,7 +119,7 @@
         </section>
 
         {{-- 3. Daftar & Tambah Pengurus Periode Terpilih --}}
-        <section class="mb-8 border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6">
+        <section id="daftar-pengurus" data-scrollspy-id="daftar-pengurus" data-tema="terang" class="mb-8 border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6">
             <h2 class="mb-4 font-display text-2xl text-[var(--color-deep-navy)]">
                 Anggota Pengurus ({{ $periodeTerpilih->nama_periode }})
             </h2>
@@ -143,10 +151,11 @@
                             <option value="vice_director_2">Vice Director II</option>
                             <option value="vice_director_3">Vice Director III</option>
                             <option value="kepala_departemen">Kepala Departemen</option>
+                            <option value="anggota">Anggota / Staf Departemen</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block font-mono text-[11px] uppercase text-[var(--color-deep-navy)]">Departemen (jika Kepala Dept)</label>
+                        <label class="block font-mono text-[11px] uppercase text-[var(--color-deep-navy)]">Departemen (jika Kepala / Anggota)</label>
                         <select name="departemen_id" class="mt-1 w-full border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
                             <option value="">- Tidak ada -</option>
                             @foreach ($daftarDepartemen as $dept)

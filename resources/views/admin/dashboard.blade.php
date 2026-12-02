@@ -1,10 +1,26 @@
-<x-tata-letak::admin judul="Dashboard">
-    <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6">
-        <div>
-            <p class="font-mono text-xs tracking-[0.08em] uppercase text-[var(--color-muted-gold)]">
+@php
+    $seksiScrollspy = [
+        ['id' => 'ringkasan', 'label' => 'Kontrol Studio'],
+        ['id' => 'statistik', 'label' => 'Statistik Modul'],
+        ['id' => 'aktivitas', 'label' => 'Aktivitas Terbaru'],
+    ];
+@endphp
+
+<x-tata-letak::admin judul="Dashboard" :seksi-scrollspy="$seksiScrollspy">
+    <section
+        id="ringkasan"
+        data-scrollspy-id="ringkasan"
+        data-tema="gelap"
+        class="mb-8 flex flex-wrap items-center justify-between gap-6 border border-[var(--color-hairline-dark)] bg-[var(--color-midnight-blue)] p-6 text-[var(--color-paper-on-dark)] sm:p-8"
+    >
+        <div class="max-w-2xl">
+            <p class="font-mono text-xs tracking-[0.1em] uppercase text-[var(--color-golden-yellow)]">
                 Kontrol Cache Publik (cPanel)
             </p>
-            <p class="mt-1 text-sm text-[var(--color-ink-muted)]">
+            <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--color-paper-on-dark)]">
+                Sinkronisasi Halaman Publik
+            </h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-[var(--color-muted-on-dark)]">
                 Cache otomatis dibersihkan setiap kali data disimpan. Gunakan tombol ini jika ingin menyegarkan cache secara manual.
             </p>
         </div>
@@ -14,30 +30,49 @@
             <button
                 type="submit"
                 data-tombol-segarkan-cache
-                class="border border-[var(--color-midnight-blue)] bg-[var(--color-midnight-blue)] px-5 py-2.5 font-mono text-xs font-semibold uppercase text-[var(--color-paper-on-dark)] transition-colors hover:bg-[var(--color-deep-navy)]"
+                class="border border-[var(--color-golden-yellow)] bg-[var(--color-golden-yellow)] px-5 py-3 font-mono text-xs font-semibold tracking-[0.08em] uppercase text-[var(--color-midnight-blue)] transition-colors hover:bg-[var(--color-bright-gold)]"
             >
                 Segarkan Cache Halaman Publik
             </button>
         </form>
-    </div>
+    </section>
 
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        @foreach ($ringkasan as $item)
+    <section
+        id="statistik"
+        data-scrollspy-id="statistik"
+        data-tema="terang"
+        class="grid gap-px border border-[var(--color-hairline-light)] bg-[var(--color-hairline-light)] sm:grid-cols-2 lg:grid-cols-4"
+    >
+        @foreach ($ringkasan as $index => $item)
             <a
                 href="{{ $item['rute'] }}"
-                class="border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-5 transition-colors hover:border-[var(--color-deep-navy)]"
+                class="group flex flex-col justify-between bg-[var(--color-surface)] p-6 transition-colors hover:bg-[var(--color-paper)]"
             >
-                <p class="font-mono text-xs uppercase text-[var(--color-ink-muted)]">{{ $item['label'] }}</p>
-                <p class="mt-2 font-display text-4xl text-[var(--color-deep-navy)]">{{ $item['jumlah'] }}</p>
+                <div class="flex items-center justify-between gap-2">
+                    <p class="font-mono text-xs tracking-[0.06em] uppercase text-[var(--color-ink-muted)]">
+                        {{ $item['label'] }}
+                    </p>
+                    <span class="font-mono text-[10px] text-[var(--color-muted-gold)]">
+                        0{{ $index + 1 }}
+                    </span>
+                </div>
+                <p class="mt-4 font-display text-4xl font-bold tracking-tight text-[var(--color-deep-navy)] transition-colors group-hover:text-[var(--color-cerulean-blue)]">
+                    {{ $item['jumlah'] }}
+                </p>
             </a>
         @endforeach
-    </div>
+    </section>
 
-    <div class="mt-10 grid gap-8 lg:grid-cols-2">
-        <section class="min-w-0 border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6">
+    <section
+        id="aktivitas"
+        data-scrollspy-id="aktivitas"
+        data-tema="terang"
+        class="mt-8 grid gap-px border border-[var(--color-hairline-light)] bg-[var(--color-hairline-light)] lg:grid-cols-2"
+    >
+        <div class="min-w-0 bg-[var(--color-surface)] p-6">
             <div class="mb-4 flex items-center justify-between border-b border-[var(--color-hairline-light)] pb-3">
-                <h2 class="font-display text-2xl text-[var(--color-deep-navy)]">Acara Terbaru</h2>
-                <a href="{{ route('admin.acara.index') }}" class="font-mono text-xs uppercase text-[var(--color-steel-blue)]">Kelola</a>
+                <h2 class="font-display text-xl font-bold text-[var(--color-deep-navy)]">Acara Terbaru</h2>
+                <a href="{{ route('admin.acara.index') }}" class="font-mono text-xs tracking-[0.06em] uppercase text-[var(--color-steel-blue)] hover:text-[var(--color-deep-navy)]">Kelola &rarr;</a>
             </div>
             <div class="divide-y divide-[var(--color-hairline-light)]">
                 @foreach ($acaraTerbaru as $acara)
@@ -50,12 +85,12 @@
                     </div>
                 @endforeach
             </div>
-        </section>
+        </div>
 
-        <section class="min-w-0 border border-[var(--color-hairline-light)] bg-[var(--color-surface)] p-6">
+        <div class="min-w-0 bg-[var(--color-surface)] p-6">
             <div class="mb-4 flex items-center justify-between border-b border-[var(--color-hairline-light)] pb-3">
-                <h2 class="font-display text-2xl text-[var(--color-deep-navy)]">Berita Terbaru</h2>
-                <a href="{{ route('admin.berita.index') }}" class="font-mono text-xs uppercase text-[var(--color-steel-blue)]">Kelola</a>
+                <h2 class="font-display text-xl font-bold text-[var(--color-deep-navy)]">Berita Terbaru</h2>
+                <a href="{{ route('admin.berita.index') }}" class="font-mono text-xs tracking-[0.06em] uppercase text-[var(--color-steel-blue)] hover:text-[var(--color-deep-navy)]">Kelola &rarr;</a>
             </div>
             <div class="divide-y divide-[var(--color-hairline-light)]">
                 @foreach ($beritaTerbaru as $berita)
@@ -68,6 +103,6 @@
                     </div>
                 @endforeach
             </div>
-        </section>
-    </div>
+        </div>
+    </section>
 </x-tata-letak::admin>

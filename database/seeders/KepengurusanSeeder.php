@@ -187,5 +187,50 @@ class KepengurusanSeeder extends Seeder
                 ]
             );
         }
+
+        $anggotaContoh = [
+            [
+                'departemen_id' => $modelDepartemen['education']->id,
+                'nama' => '[Placeholder] Anggota Education 01',
+                'jabatan' => 'anggota',
+                'label_jabatan_id' => 'Staf Departemen Education',
+                'label_jabatan_en' => 'Education Department Staff',
+                'urutan' => 20,
+            ],
+            [
+                'departemen_id' => $modelDepartemen['education']->id,
+                'nama' => '[Placeholder] Anggota Education 02',
+                'jabatan' => 'anggota',
+                'label_jabatan_id' => 'Staf Departemen Education',
+                'label_jabatan_en' => 'Education Department Staff',
+                'urutan' => 21,
+            ],
+            [
+                'departemen_id' => $modelDepartemen['information-creative-media']->id,
+                'nama' => '[Placeholder] Anggota Media 01',
+                'jabatan' => 'anggota',
+                'label_jabatan_id' => 'Staf Informasi & Media Kreatif',
+                'label_jabatan_en' => 'Information & Creative Media Staff',
+                'urutan' => 22,
+            ],
+        ];
+
+        foreach ($anggotaContoh as $anggota) {
+            Pengurus::updateOrCreate(
+                [
+                    'periode_id' => $periodeAktif->id,
+                    'jabatan' => $anggota['jabatan'],
+                    'departemen_id' => $anggota['departemen_id'],
+                    'nama' => $anggota['nama'],
+                ],
+                [
+                    'label_jabatan_id' => $anggota['label_jabatan_id'],
+                    'label_jabatan_en' => $anggota['label_jabatan_en'],
+                    'foto_path' => null,
+                    'linkedin_url' => null,
+                    'urutan' => $anggota['urutan'],
+                ]
+            );
+        }
     }
 }

@@ -207,19 +207,27 @@
 
             <div class="grid gap-px border border-[var(--color-hairline-light)] bg-[var(--color-hairline-light)] md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($daftarDepartemen as $index => $departemen)
-                    <article class="flex flex-col justify-between bg-[var(--color-surface)] p-6 sm:p-8">
+                    <a
+                        href="{{ route("{$localeAktif}.departemen.detail", ['kode' => $departemen->kode]) }}"
+                        class="group flex flex-col justify-between bg-[var(--color-surface)] p-6 transition hover:bg-[var(--color-paper)] sm:p-8"
+                    >
                         <div>
-                            <p class="mb-3 font-mono text-xs tracking-[0.08em] text-[var(--color-muted-gold)]">
-                                {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
-                            </p>
-                            <h3 class="subjudul-editorial text-[var(--color-deep-navy)]">
+                            <div class="mb-3 flex items-center justify-between gap-4">
+                                <p class="font-mono text-xs tracking-[0.08em] text-[var(--color-muted-gold)]">
+                                    {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
+                                </p>
+                                <span class="font-mono text-[11px] tracking-[0.06em] uppercase text-[var(--color-ink-muted)] transition group-hover:text-[var(--color-deep-navy)]">
+                                    &rarr;
+                                </span>
+                            </div>
+                            <h3 class="subjudul-editorial text-[var(--color-deep-navy)] transition group-hover:text-[var(--color-cerulean-blue)]">
                                 {{ $departemen->teksBilingual('nama', $localeAktif) }}
                             </h3>
                             <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]">
                                 {{ $departemen->teksBilingual('deskripsi', $localeAktif) }}
                             </p>
                         </div>
-                    </article>
+                    </a>
                 @endforeach
             </div>
         </div>

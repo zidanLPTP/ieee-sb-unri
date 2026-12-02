@@ -42,6 +42,11 @@ return [
             'pengantar' => 'Pengantar & Album',
             'koleksi' => 'Koleksi Foto',
         ],
+        'departemen' => [
+            'ringkasan' => 'Profil Departemen',
+            'deskripsi' => 'Ruang Lingkup',
+            'tim' => 'Ketua & Anggota',
+        ],
     ],
     'status' => [
         'terbit' => 'Terbit',
@@ -114,9 +119,18 @@ return [
         'seksi_cta' => 'Gabung Sekarang',
         'cta_ieee' => 'Daftar di Portal Resmi IEEE',
     ],
+    'departemen' => [
+        'vice_pembina' => 'Koordinasi Vice Director',
+        'kepala' => 'Kepala Departemen',
+        'anggota' => 'Anggota / Staf Departemen',
+        'belum_ada_kepala' => 'Belum ada Kepala Departemen pada periode ini.',
+        'belum_ada_anggota' => 'Belum ada anggota staf yang tercatat untuk periode ini.',
+        'kembali_beranda' => 'Kembali ke Beranda',
+        'lihat_tentang' => 'Lihat Struktur Lengkap',
+    ],
     'kaki' => [
         'sekretariat_label' => 'Sekretariat',
-        'sekretariat_alamat' => 'Lantai 3, Gedung Dekanat Fakultas Teknik (Gedung Prof. Dr. Eng. Ir. Azridjal Aziz, S.T., M.T., IPU., Asean Eng.), Universitas Riau, Kampus Bina Widya, Simpang Baru, Panam, Pekanbaru.',
+        'sekretariat_alamat' => 'Lantai 3, Gedung Dekanat Fakultas Teknik, Universitas Riau, Kampus Bina Widya, Simpang Baru, Panam, Pekanbaru.',
         'tautan_cepat' => 'Navigasi',
         'kontak_label' => 'Kontak Resmi',
         'hak_cipta' => 'Seluruh hak cipta dilindungi.',
