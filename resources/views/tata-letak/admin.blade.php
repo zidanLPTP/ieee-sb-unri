@@ -138,7 +138,7 @@
                 </div>
             </header>
 
-            <main class="min-w-0 flex-1 overflow-x-hidden {{ ! empty($seksiScrollspy) ? 'xl:pr-56' : '' }}">
+            <main class="min-w-0 flex-1 overflow-x-hidden">
                 <div data-kontainer-admin class="mx-auto w-full max-w-5xl px-6 py-6 lg:px-10 lg:py-8">
                     @if (session('sukses'))
                         <div class="mb-6 flex items-center gap-3 border border-[var(--color-status-success)]/40 bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-status-success)]">

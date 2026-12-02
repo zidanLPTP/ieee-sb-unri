@@ -9,7 +9,7 @@
     data-hover="false"
     data-tema-aktif="{{ $temaAwal }}"
     aria-label="{{ __('publik.scrollspy.judul_panel') }}"
-    class="fixed top-16 right-0 bottom-0 z-30 hidden select-none xl:flex"
+    class="pointer-events-none fixed top-16 right-0 bottom-0 z-30 hidden select-none xl:flex"
 >
     {{-- Lapisan Frosted Blur: Sepenuhnya Nonaktif (none/transparent) saat Idle, Aktif Lembut saat Hover --}}
     <div
@@ -23,7 +23,7 @@
     @if (! empty($seksi))
         <nav
             data-scrollspy-idle
-            class="relative z-10 h-full w-52 overflow-visible pr-4 transition-opacity duration-200"
+            class="pointer-events-none relative z-10 h-full w-52 overflow-visible pr-4 transition-opacity duration-200"
         >
             @foreach ($seksi as $index => $item)
                 <a
@@ -33,7 +33,7 @@
                     data-scrollspy-label="{{ $item['label'] }}"
                     aria-current="{{ $index === 0 ? 'true' : 'false' }}"
                     style="top: 0px; right: 16px; transform-origin: right center;"
-                    class="group absolute flex items-center justify-end gap-2 whitespace-nowrap text-right leading-tight tracking-wide transition-colors duration-200 hover:opacity-100 {{ $index === 0 ? 'text-sm font-bold opacity-100' : 'text-[11px] font-normal opacity-50' }}"
+                    class="pointer-events-auto group absolute flex items-center justify-end gap-2 whitespace-nowrap text-right leading-tight tracking-wide transition-colors duration-200 hover:opacity-100 {{ $index === 0 ? 'text-sm font-bold opacity-100' : 'text-[11px] font-normal opacity-50' }}"
                 >
                     <span>{{ $item['label'] }}</span>
                     <span
