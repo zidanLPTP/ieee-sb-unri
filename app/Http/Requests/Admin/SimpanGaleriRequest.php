@@ -21,7 +21,7 @@ class SimpanGaleriRequest extends BaseAdminRequest
             'judul_en' => ['nullable', 'string', 'max:180'],
             'keterangan_id' => ['nullable', 'string', 'max:1000'],
             'keterangan_en' => ['nullable', 'string', 'max:1000'],
-            'nama_album' => ['required', 'string', 'max:100'],
+            'nama_album' => ['required', 'string', 'in:acara,organisasi,komunitas,dokumentasi,momen-acak'],
             'tanggal_kegiatan' => ['required', 'date'],
             'urutan' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'gambar' => $gambarRules,
@@ -43,8 +43,8 @@ class SimpanGaleriRequest extends BaseAdminRequest
     public function messages(): array
     {
         return [
-            'nama_album.required' => 'Nama album galeri wajib diisi.',
-            'nama_album.max' => 'Nama album maksimal 100 karakter.',
+            'nama_album.required' => 'Kategori album galeri wajib dipilih.',
+            'nama_album.in' => 'Kategori album galeri harus salah satu dari Acara, Organisasi, Komunitas, Dokumentasi, atau Momen Acak.',
             'tanggal_kegiatan.required' => 'Tanggal kegiatan wajib diisi.',
             'tanggal_kegiatan.date' => 'Format tanggal kegiatan tidak valid.',
             'urutan.integer' => 'Urutan tampil harus berupa angka bulat.',

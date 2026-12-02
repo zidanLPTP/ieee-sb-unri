@@ -85,7 +85,7 @@
                     data-akses-admin
                     class="border border-[var(--color-hairline-dark)] px-3 py-1.5 font-mono text-[11px] tracking-[0.08em] uppercase text-[var(--color-paper-on-dark)] transition-colors hover:border-[var(--color-golden-yellow)] hover:text-[var(--color-golden-yellow)]"
                 >
-                    Panel Admin
+                    {{ __('publik.kaki.panel_admin') }}
                 </a>
             </div>
         </div>

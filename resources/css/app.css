@@ -113,9 +113,9 @@
 }
 
 [data-reveal-konten] {
-    filter: blur(8px);
-    opacity: 0.15;
-    transform: translateY(14px);
+    filter: blur(12px);
+    opacity: 0.1;
+    transform: translateY(24px);
 }
 
 [data-reveal-konten='tajam'] {

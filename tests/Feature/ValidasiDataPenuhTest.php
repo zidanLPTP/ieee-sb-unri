@@ -147,7 +147,7 @@ class ValidasiDataPenuhTest extends TestCase
         $this->post('/admin/galeri', [
             'judul_id' => '',
             'judul_en' => '',
-            'nama_album' => 'Album Uji',
+            'nama_album' => 'acara',
             'tanggal_kegiatan' => now()->toDateString(),
             'gambar' => UploadedFile::fake()->image('uji.png', 300, 300),
         ])->assertSessionHasErrors(['judul_id']);

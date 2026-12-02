@@ -134,5 +134,6 @@ return [
         'tautan_cepat' => 'Navigasi',
         'kontak_label' => 'Kontak Resmi',
         'hak_cipta' => 'Seluruh hak cipta dilindungi.',
+        'panel_admin' => 'Panel Admin',
     ],
 ];

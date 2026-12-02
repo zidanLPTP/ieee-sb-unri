@@ -63,7 +63,7 @@
                         </div>
                     </dl>
 
-                    <div class="mt-8 max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-ink)]">
+                    <div data-reveal-konten class="mt-8 max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-ink)]">
                         {!! nl2br(e($acara->teksBilingual('deskripsi', $localeAktif) ?? '')) !!}
                     </div>
 

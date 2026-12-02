@@ -98,7 +98,7 @@ class AdminCrudTest extends TestCase
         // Galeri
         $this->post('/admin/galeri', [
             'judul_id' => 'Foto Dokumentasi Baru',
-            'nama_album' => 'Workshop Teknis',
+            'nama_album' => 'acara',
             'tanggal_kegiatan' => now()->toDateString(),
             'urutan' => 10,
             'gambar' => UploadedFile::fake()->image('galeri.png', 400, 300),

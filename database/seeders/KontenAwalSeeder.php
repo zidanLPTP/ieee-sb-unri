@@ -122,12 +122,12 @@ class KontenAwalSeeder extends Seeder
         }
 
         $daftarGaleri = [
-            ['judul_id' => 'Pelantikan Pengurus 2026/2027', 'judul_en' => '2026/2027 Board Inauguration', 'nama_album' => 'Pelantikan', 'tanggal_kegiatan' => $sekarang->copy()->subDays(10)->toDateString(), 'urutan' => 1],
-            ['judul_id' => 'Foto Bersama Counselor dan Pengurus', 'judul_en' => 'Group Photo with Counselors', 'nama_album' => 'Pelantikan', 'tanggal_kegiatan' => $sekarang->copy()->subDays(10)->toDateString(), 'urutan' => 2],
-            ['judul_id' => 'Sesi Praktik Lokakarya IoT', 'judul_en' => 'IoT Workshop Hands-on Session', 'nama_album' => 'Workshop Teknis', 'tanggal_kegiatan' => $sekarang->copy()->subDays(7)->toDateString(), 'urutan' => 3],
-            ['judul_id' => 'Diskusi Kelompok Pemrosesan Citra', 'judul_en' => 'Image Processing Group Discussion', 'nama_album' => 'Workshop Teknis', 'tanggal_kegiatan' => $sekarang->copy()->subDays(2)->toDateString(), 'urutan' => 4],
-            ['judul_id' => 'Kunjungan Fasilitas Mitra Industri', 'judul_en' => 'Industry Partner Facility Visit', 'nama_album' => 'Kunjungan Industri', 'tanggal_kegiatan' => $sekarang->copy()->subDays(14)->toDateString(), 'urutan' => 5],
-            ['judul_id' => 'Pemaparan Proyek Mahasiswa Teknik', 'judul_en' => 'Engineering Student Project Showcase', 'nama_album' => 'Kunjungan Industri', 'tanggal_kegiatan' => $sekarang->copy()->subDays(14)->toDateString(), 'urutan' => 6],
+            ['judul_id' => 'Pelantikan Pengurus 2026/2027', 'judul_en' => '2026/2027 Board Inauguration', 'nama_album' => 'organisasi', 'tanggal_kegiatan' => $sekarang->copy()->subDays(10)->toDateString(), 'urutan' => 1],
+            ['judul_id' => 'Foto Bersama Counselor dan Pengurus', 'judul_en' => 'Group Photo with Counselors', 'nama_album' => 'organisasi', 'tanggal_kegiatan' => $sekarang->copy()->subDays(10)->toDateString(), 'urutan' => 2],
+            ['judul_id' => 'Sesi Praktik Lokakarya IoT', 'judul_en' => 'IoT Workshop Hands-on Session', 'nama_album' => 'acara', 'tanggal_kegiatan' => $sekarang->copy()->subDays(7)->toDateString(), 'urutan' => 3],
+            ['judul_id' => 'Diskusi Kelompok Pemrosesan Citra', 'judul_en' => 'Image Processing Group Discussion', 'nama_album' => 'komunitas', 'tanggal_kegiatan' => $sekarang->copy()->subDays(2)->toDateString(), 'urutan' => 4],
+            ['judul_id' => 'Kunjungan Fasilitas Mitra Industri', 'judul_en' => 'Industry Partner Facility Visit', 'nama_album' => 'dokumentasi', 'tanggal_kegiatan' => $sekarang->copy()->subDays(14)->toDateString(), 'urutan' => 5],
+            ['judul_id' => 'Momen Kebersamaan Tim Studio', 'judul_en' => 'Studio Team Candid Moments', 'nama_album' => 'momen-acak', 'tanggal_kegiatan' => $sekarang->copy()->subDays(14)->toDateString(), 'urutan' => 6],
         ];
 
         foreach ($daftarGaleri as $item) {

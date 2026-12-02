@@ -40,7 +40,7 @@
                             href="{{ route("{$localeAktif}.acara.indeks", ['kategori' => $kategori]) }}"
                             class="-mb-px border-b-2 pb-3 font-mono text-xs tracking-[0.08em] uppercase transition-colors {{ $kategoriTerpilih === $kategori ? 'border-[var(--color-midnight-blue)] font-semibold text-[var(--color-midnight-blue)]' : 'border-transparent text-[var(--color-ink-muted)] hover:text-[var(--color-deep-navy)]' }}"
                         >
-                            {{ $kategori }}
+                            {{ \App\Support\DataOrganisasi::labelKategoriAcara($kategori, $localeAktif) }}
                         </a>
                     @endforeach
                 </nav>

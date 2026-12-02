@@ -34,7 +34,7 @@
 
                 {{-- Filter Album Underline Tabs (Tanpa Badge/Pill) --}}
                 <div class="border-b border-[var(--color-hairline-light)]">
-                    <nav aria-label="Filter Album Galeri" class="flex flex-wrap gap-6 sm:gap-8">
+                    <nav aria-label="{{ $localeAktif === 'en' ? 'Gallery Album Filter' : 'Filter Album Galeri' }}" class="flex flex-wrap gap-6 sm:gap-8">
                         <a
                             href="{{ route("{$localeAktif}.galeri") }}"
                             data-album-tab="semua"
@@ -48,7 +48,7 @@
                                 data-album-tab="{{ $album }}"
                                 class="-mb-px border-b-2 pb-3 font-mono text-xs tracking-[0.08em] uppercase transition-colors {{ $albumTerpilih === $album ? 'border-[var(--color-midnight-blue)] font-semibold text-[var(--color-midnight-blue)]' : 'border-transparent text-[var(--color-ink-muted)] hover:text-[var(--color-deep-navy)]' }}"
                             >
-                                {{ $album }}
+                                {{ \App\Support\DataOrganisasi::labelKategoriGaleri($album, $localeAktif) }}
                             </a>
                         @endforeach
                     </nav>
@@ -91,15 +91,15 @@
                                     @else
                                         <x-placeholder-visual
                                             rasio="4/3"
-                                            :label="strtoupper($foto->nama_album)"
+                                            :label="strtoupper(\App\Support\DataOrganisasi::labelKategoriGaleri($foto->nama_album, $localeAktif))"
                                             tema="terang"
                                         />
                                     @endif
                                 </div>
 
-                                <div class="mt-4 w-full">
+                                <div data-reveal-konten class="mt-4 w-full">
                                     <p class="font-mono text-[10px] tracking-[0.08em] uppercase text-[var(--color-muted-gold)]">
-                                        {{ $foto->nama_album }} &middot; {{ $foto->tanggal_kegiatan?->format('d M Y') }}
+                                        {{ \App\Support\DataOrganisasi::labelKategoriGaleri($foto->nama_album, $localeAktif) }} &middot; {{ $foto->tanggal_kegiatan?->format('d M Y') }}
                                     </p>
                                     <h3 class="mt-1.5 font-display text-xl font-semibold text-[var(--color-deep-navy)]">
                                         {{ $foto->teksBilingual('judul', $localeAktif) }}

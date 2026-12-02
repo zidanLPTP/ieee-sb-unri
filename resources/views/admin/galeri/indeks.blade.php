@@ -19,10 +19,10 @@
                     @if ($url)
                         <img src="{{ $url }}" alt="{{ $foto->teksBilingual('judul', 'id') }}" class="aspect-video w-full object-cover">
                     @else
-                        <x-placeholder-visual rasio="16/9" :label="$foto->nama_album" tema="terang" />
+                        <x-placeholder-visual rasio="16/9" :label="\App\Support\DataOrganisasi::labelKategoriGaleri($foto->nama_album, 'id')" tema="terang" />
                     @endif
                     <p class="mt-3 font-mono text-[11px] uppercase text-[var(--color-muted-gold)]">
-                        {{ $foto->nama_album }} &middot; {{ $foto->tanggal_kegiatan?->format('d M Y') }}
+                        {{ \App\Support\DataOrganisasi::labelKategoriGaleri($foto->nama_album, 'id') }} &middot; {{ $foto->tanggal_kegiatan?->format('d M Y') }}
                     </p>
                     <h2 class="mt-1 font-display text-xl text-[var(--color-deep-navy)]">{{ $foto->teksBilingual('judul', 'id') }}</h2>
                 </div>

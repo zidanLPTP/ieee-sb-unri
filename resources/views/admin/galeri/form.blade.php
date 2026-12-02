@@ -27,8 +27,14 @@
 
         <div class="grid gap-6 md:grid-cols-3">
             <div>
-                <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Nama Album</label>
-                <input type="text" name="nama_album" maxlength="100" value="{{ old('nama_album', $galeri->nama_album) }}" required class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Kategori Album</label>
+                <select name="nama_album" required class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                    @foreach (\App\Support\DataOrganisasi::kategoriGaleri() as $kode => $label)
+                        <option value="{{ $kode }}" @selected(old('nama_album', $galeri->nama_album) === $kode)>
+                            {{ $label['id'] }} / {{ $label['en'] }}
+                        </option>
+                    @endforeach
+                </select>
                 <x-error-kolom kolom="nama_album" />
             </div>
             <div>

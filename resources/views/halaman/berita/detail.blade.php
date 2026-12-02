@@ -39,7 +39,7 @@
                 @endif
             </div>
 
-            <div class="mt-10 max-w-[65ch] space-y-5 text-base leading-relaxed text-[var(--color-ink)]">
+            <div data-reveal-konten class="mt-10 max-w-[65ch] space-y-5 text-base leading-relaxed text-[var(--color-ink)]">
                 {!! nl2br(e($berita->teksBilingual('isi', $localeAktif) ?? '')) !!}
             </div>
 
@@ -48,7 +48,7 @@
                     <h2 class="mb-8 font-mono text-xs tracking-[0.1em] uppercase text-[var(--color-muted-gold)]">
                         {{ __('publik.berita.rekomendasi') }}
                     </h2>
-                    <div class="grid gap-8 md:grid-cols-3">
+                    <div data-reveal-konten class="grid gap-8 md:grid-cols-3">
                         @foreach ($rekomendasi as $item)
                             <article class="border-t border-[var(--color-hairline-light)] pt-4">
                                 <p class="font-mono text-[11px] text-[var(--color-ink-muted)]">

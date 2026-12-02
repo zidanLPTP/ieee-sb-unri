@@ -19,69 +19,29 @@
         style="-webkit-mask-image: linear-gradient(to left, black 68%, transparent 100%); mask-image: linear-gradient(to left, black 68%, transparent 100%);"
     ></div>
 
-    {{-- State Idle: Split Atas-Bawah + Jalur Transisi Karakter Melengkung --}}
+    {{-- State Idle: 1 Elemen Kontinu per Seksi (Horizontal Bawah -> Vertikal -> Horizontal Atas) --}}
     @if (! empty($seksi))
         <nav
             data-scrollspy-idle
-            class="relative z-10 flex h-full w-48 flex-col justify-between py-6 pr-4 transition-opacity duration-200"
+            class="relative z-10 h-full w-52 overflow-visible pr-4 transition-opacity duration-200"
         >
-            {{-- Kelompok Atas: Seksi Terscroll & Aktif --}}
-            <div data-scrollspy-top class="space-y-2.5">
-                @foreach ($seksi as $index => $item)
-                    @if ($index === 0)
-                        <a
-                            href="#{{ $item['id'] }}"
-                            data-scrollspy-target="{{ $item['id'] }}"
-                            data-scrollspy-index="{{ $index }}"
-                            data-scrollspy-label="{{ $item['label'] }}"
-                            aria-current="true"
-                            class="group flex items-center justify-end gap-2 text-right text-sm font-bold leading-tight tracking-wide opacity-100 transition-all duration-200"
-                        >
-                            <span class="truncate">{{ $item['label'] }}</span>
-                            <span
-                                data-scrollspy-line
-                                class="h-px w-5 shrink-0 bg-current opacity-100 transition-all duration-200"
-                            ></span>
-                        </a>
-                    @endif
-                @endforeach
-            </div>
-
-            {{-- Jalur Transisi Rotated Sideways Text --}}
-            <div
-                data-scrollspy-transisi
-                aria-hidden="true"
-                class="pointer-events-none relative my-auto flex min-h-[140px] items-center justify-end overflow-visible"
-            >
-                <div
-                    data-scrollspy-transisi-label
-                    data-sideways-text="true"
-                    class="whitespace-nowrap font-mono text-[11px] font-semibold tracking-[0.12em] uppercase opacity-0 transition-colors duration-200"
-                    style="writing-mode: vertical-rl; transform: rotate(180deg);"
-                ></div>
-            </div>
-
-            {{-- Kelompok Bawah: Seksi Belum Terscroll --}}
-            <div data-scrollspy-bottom class="space-y-2.5">
-                @foreach ($seksi as $index => $item)
-                    @if ($index > 0)
-                        <a
-                            href="#{{ $item['id'] }}"
-                            data-scrollspy-target="{{ $item['id'] }}"
-                            data-scrollspy-index="{{ $index }}"
-                            data-scrollspy-label="{{ $item['label'] }}"
-                            aria-current="false"
-                            class="group flex items-center justify-end gap-2 text-right text-[11px] leading-tight tracking-wide opacity-50 transition-all duration-200 hover:opacity-100"
-                        >
-                            <span class="truncate">{{ $item['label'] }}</span>
-                            <span
-                                data-scrollspy-line
-                                class="h-px w-2.5 shrink-0 bg-current opacity-40 transition-all duration-200 group-hover:w-4"
-                            ></span>
-                        </a>
-                    @endif
-                @endforeach
-            </div>
+            @foreach ($seksi as $index => $item)
+                <a
+                    href="#{{ $item['id'] }}"
+                    data-scrollspy-target="{{ $item['id'] }}"
+                    data-scrollspy-index="{{ $index }}"
+                    data-scrollspy-label="{{ $item['label'] }}"
+                    aria-current="{{ $index === 0 ? 'true' : 'false' }}"
+                    style="top: 0px; right: 16px; transform-origin: right center;"
+                    class="group absolute flex items-center justify-end gap-2 whitespace-nowrap text-right leading-tight tracking-wide transition-colors duration-200 hover:opacity-100 {{ $index === 0 ? 'text-sm font-bold opacity-100' : 'text-[11px] font-normal opacity-50' }}"
+                >
+                    <span>{{ $item['label'] }}</span>
+                    <span
+                        data-scrollspy-line
+                        class="h-px shrink-0 bg-current transition-all duration-200 {{ $index === 0 ? 'w-5 opacity-100' : 'w-2.5 opacity-40 group-hover:w-4' }}"
+                    ></span>
+                </a>
+            @endforeach
         </nav>
 
         {{-- State Hover: Daftar Seksi Proporsional Sepanjang Tinggi Rel Kanan --}}

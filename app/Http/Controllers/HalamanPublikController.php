@@ -251,7 +251,7 @@ class HalamanPublikController extends Controller
             'id' => $item->id,
             'judul' => $item->teksBilingual('judul', $locale) ?? '',
             'keterangan' => $item->teksBilingual('keterangan', $locale) ?? '',
-            'album' => $item->nama_album,
+            'album' => DataOrganisasi::labelKategoriGaleri($item->nama_album, $locale),
             'tanggal' => $item->tanggal_kegiatan?->format('d M Y') ?? '',
             'gambar_url' => $this->media->url($item->gambar_path),
         ])->values();

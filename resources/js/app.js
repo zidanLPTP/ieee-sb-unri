@@ -379,71 +379,48 @@ function inisialisasiScrollspy() {
         kursorGaris.classList.remove('hidden');
     });
 
-    const grupAtas = document.querySelector('[data-scrollspy-top]');
-    const grupBawah = document.querySelector('[data-scrollspy-bottom]');
-    const wadahTransisi = document.querySelector('[data-scrollspy-transisi-label]');
-    let indeksAktifTerakhir = -1;
-    let posisiYTerakhir = 0;
+    const perbaruiPosisiItemKontinu = () => {
+        if (!navIdle || !daftarTautan.length) return;
+        const tinggiPanel = navIdle.getBoundingClientRect().height || (window.innerHeight - 64);
+        const total = daftarTautan.length;
+        const tinggiDokumen = document.documentElement.scrollHeight;
+        const batasBawah = window.scrollY + window.innerHeight >= tinggiDokumen - 24;
+        const winH = window.innerHeight;
 
-    const perbaruiTransisiSideways = (indeksAktif, titikBaca) => {
-        if (!wadahTransisi || kurangiGerak || indeksAktif < 0 || indeksAktif >= daftarSeksi.length - 1) {
-            if (wadahTransisi) wadahTransisi.style.opacity = '0';
-            return;
-        }
+        daftarTautan.forEach((tautan, idx) => {
+            const topY = 24 + idx * 24;
+            const bottomY = Math.max(topY + 48, tinggiPanel - 28 - (total - 1 - idx) * 24);
 
-        const seksiSekarang = daftarSeksi[indeksAktif];
-        const seksiBerikutnya = daftarSeksi[indeksAktif + 1];
-        const awal = seksiSekarang.getBoundingClientRect().top + window.scrollY;
-        const akhir = seksiBerikutnya.getBoundingClientRect().top + window.scrollY;
-        const rentang = Math.max(1, akhir - awal);
-        const rasioSeksi = Math.min(1, Math.max(0, (titikBaca - awal) / rentang));
+            let progres = 0;
+            if (idx === 0 || batasBawah || kurangiGerak) {
+                progres = idx === 0 || batasBawah ? 1 : 0;
+            } else {
+                const seksi = daftarSeksi[idx];
+                if (seksi) {
+                    const seksiTop = seksi.getBoundingClientRect().top + window.scrollY;
+                    const mulai = seksiTop - winH * 0.55;
+                    const selesai = seksiTop - winH * 0.18;
+                    const rentang = Math.max(1, selesai - mulai);
+                    progres = Math.min(1, Math.max(0, (window.scrollY - mulai) / rentang));
+                }
+            }
 
-        // Tampilkan sideways text pada rentang transisi antar seksi
-        if (rasioSeksi < 0.35) {
-            wadahTransisi.style.opacity = '0';
-            return;
-        }
+            const y = bottomY + (topY - bottomY) * progres;
+            const sudut = progres > 0.005 && progres < 0.995
+                ? -90 * Math.sin(progres * Math.PI)
+                : 0;
 
-        const t = Math.min(1, Math.max(0, (rasioSeksi - 0.35) / 0.65));
-        const tautanBerikut = daftarTautan.find(
-            (el) => el.dataset.scrollspyTarget === seksiBerikutnya.dataset.scrollspyId,
-        );
-        const labelBerikut = tautanBerikut?.dataset.scrollspyLabel || seksiBerikutnya.dataset.scrollspyId || '';
-
-        if (wadahTransisi.textContent !== labelBerikut) {
-            wadahTransisi.textContent = labelBerikut;
-        }
-
-        const temaGelap = navKanan.dataset.temaAktif === 'gelap';
-        const targetY = (0.5 - t) * 56;
-        posisiYTerakhir += (targetY - posisiYTerakhir) * 0.35;
-
-        wadahTransisi.style.opacity = String((Math.sin(t * Math.PI) * 0.92).toFixed(3));
-        wadahTransisi.style.color = temaGelap ? 'var(--color-golden-yellow)' : 'var(--color-midnight-blue)';
-        wadahTransisi.style.transform = `translate3d(0, ${posisiYTerakhir.toFixed(1)}px, 0) rotate(180deg)`;
+            tautan.dataset.scrollspyProgres = progres.toFixed(3);
+            tautan.dataset.scrollspySudut = sudut.toFixed(1);
+            tautan.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotate(${sudut.toFixed(1)}deg)`;
+        });
     };
 
-    const aturSeksiAktif = (idAktif, temaAktif, titikBaca = window.scrollY) => {
+    const aturSeksiAktif = (idAktif, temaAktif) => {
         navKanan.dataset.temaAktif = temaAktif || 'terang';
         const temaGelap = temaAktif === 'gelap';
-        const indeksAktif = Math.max(
-            0,
-            daftarSeksi.findIndex((s) => s.dataset.scrollspyId === idAktif),
-        );
 
-        if (grupAtas && grupBawah && indeksAktif !== indeksAktifTerakhir) {
-            indeksAktifTerakhir = indeksAktif;
-            daftarTautan.forEach((tautan) => {
-                const idx = Number(tautan.dataset.scrollspyIndex ?? 0);
-                if (idx <= indeksAktif) {
-                    grupAtas.appendChild(tautan);
-                } else {
-                    grupBawah.appendChild(tautan);
-                }
-            });
-        }
-
-        perbaruiTransisiSideways(indeksAktif, titikBaca);
+        perbaruiPosisiItemKontinu();
 
         if (backdrop) {
             backdrop.classList.toggle('bg-[#151442]/45', temaGelap);
@@ -676,7 +653,7 @@ function inisialisasiRevealEditorial() {
 
         gsap.fromTo(
             el,
-            { filter: 'blur(8px)', opacity: 0.15, y: 14 },
+            { filter: 'blur(12px)', opacity: 0.1, y: 24 },
             {
                 filter: 'blur(0px)',
                 opacity: 1,
@@ -684,9 +661,9 @@ function inisialisasiRevealEditorial() {
                 ease: 'none',
                 scrollTrigger: {
                     trigger: el,
-                    start: 'top 92%',
-                    end: 'top 76%',
-                    scrub: 0.35,
+                    start: 'top 95%',
+                    end: 'top 55%',
+                    scrub: 0.65,
                     onLeave: () => {
                         el.style.willChange = 'auto';
                         el.setAttribute('data-reveal-konten', 'tajam');

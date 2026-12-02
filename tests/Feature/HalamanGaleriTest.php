@@ -24,13 +24,23 @@ class HalamanGaleriTest extends TestCase
         $respons->assertStatus(200);
         $respons->assertSee('Pelantikan Pengurus 2026/2027');
         $respons->assertSee('Sesi Praktik Lokakarya IoT');
+        $respons->assertSee('Acara');
+        $respons->assertSee('Momen Acak');
         $respons->assertSee('data-galeri-lightbox', false);
+        $respons->assertSee('Panel Admin');
 
-        $responsAlbum = $this->get('/id/galeri?album=Pelantikan');
+        $responsAlbum = $this->get('/id/galeri?album=organisasi');
         $responsAlbum->assertStatus(200);
         $responsAlbum->assertSee('Pelantikan Pengurus 2026/2027');
         $responsAlbum->assertDontSee('Sesi Praktik Lokakarya IoT');
 
-        $this->get('/en/gallery')->assertStatus(200);
+        $responsEn = $this->get('/en/gallery');
+        $responsEn->assertStatus(200);
+        $responsEn->assertSee('Events');
+        $responsEn->assertSee('Random Moments');
+        $responsEn->assertSee('Admin Panel');
+        $responsEn->assertDontSee('Panel Admin');
+        $responsEn->assertDontSee('Momen Acak');
+        $responsEn->assertDontSee('Kunjungan Industri');
     }
 }

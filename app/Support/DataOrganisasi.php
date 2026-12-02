@@ -159,4 +159,41 @@ class DataOrganisasi
             ['tanya' => 'Apakah mahasiswa baru semester awal boleh ikut program kerja?', 'jawab' => 'Boleh. Mahasiswa semester awal dapat langsung mengikuti lokakarya teknis, kepanitiaan, maupun kelompok riset setelah terdaftar.'],
         ];
     }
+
+    /**
+     * Daftar 5 kategori galeri umum dwibahasa.
+     *
+     * @return array<string, array{id: string, en: string}>
+     */
+    public static function kategoriGaleri(): array
+    {
+        return [
+            'acara' => ['id' => 'Acara', 'en' => 'Events'],
+            'organisasi' => ['id' => 'Organisasi', 'en' => 'Organization'],
+            'komunitas' => ['id' => 'Komunitas', 'en' => 'Community'],
+            'dokumentasi' => ['id' => 'Dokumentasi', 'en' => 'Documentation'],
+            'momen-acak' => ['id' => 'Momen Acak', 'en' => 'Random Moments'],
+        ];
+    }
+
+    public static function labelKategoriGaleri(string $kode, string $locale): string
+    {
+        $daftar = self::kategoriGaleri();
+        $kunci = strtolower(trim($kode));
+
+        if (isset($daftar[$kunci])) {
+            return $daftar[$kunci][$locale === 'en' ? 'en' : 'id'];
+        }
+
+        return $kode;
+    }
+
+    public static function labelKategoriAcara(string $kategori, string $locale): string
+    {
+        if ($locale === 'en' && strcasecmp(trim($kategori), 'Lainnya') === 0) {
+            return 'Others';
+        }
+
+        return $kategori;
+    }
 }
