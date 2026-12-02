@@ -13,18 +13,21 @@
         <div class="grid gap-6 md:grid-cols-2">
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Nama Perusahaan / Instansi</label>
-                <input type="text" name="nama" value="{{ old('nama', $mitra->nama) }}" required class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <input type="text" name="nama" maxlength="150" value="{{ old('nama', $mitra->nama) }}" required class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <x-error-kolom kolom="nama" />
             </div>
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Tautan Website (Opsional)</label>
-                <input type="url" name="tautan_website" value="{{ old('tautan_website', $mitra->tautan_website) }}" placeholder="https://..." class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <input type="url" name="tautan_website" maxlength="255" value="{{ old('tautan_website', $mitra->tautan_website) }}" placeholder="https://..." class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <x-error-kolom kolom="tautan_website" />
             </div>
         </div>
 
         <div class="grid gap-6 md:grid-cols-2">
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Urutan Tampil</label>
-                <input type="number" name="urutan" min="0" value="{{ old('urutan', $mitra->urutan ?? 0) }}" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <input type="number" name="urutan" min="0" max="9999" value="{{ old('urutan', $mitra->urutan ?? 0) }}" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <x-error-kolom kolom="urutan" />
             </div>
             <div class="flex items-end pb-2">
                 <label class="flex items-center gap-2 text-sm text-[var(--color-deep-navy)]">

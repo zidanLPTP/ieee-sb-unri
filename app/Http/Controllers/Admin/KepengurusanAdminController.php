@@ -4,17 +4,19 @@ namespace App\Http\Controllers\Admin;
 
 use App\Contracts\KontrakLayananMedia;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\PerbaruiDepartemenRequest;
+use App\Http\Requests\Admin\PerbaruiRelasiDepartemenRequest;
+use App\Http\Requests\Admin\SimpanPengurusRequest;
+use App\Http\Requests\Admin\SimpanPeriodeRequest;
 use App\Models\Departemen;
 use App\Models\Pengurus;
 use App\Models\PeriodeKepengurusan;
 use App\Models\RelasiPeriodeDepartemen;
-use App\Rules\ValidasiGambarAman;
 use App\Services\LayananCachePublik;
 use App\Traits\KelolaMediaDanSlug;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class KepengurusanAdminController extends Controller
@@ -65,12 +67,9 @@ class KepengurusanAdminController extends Controller
         ]);
     }
 
-    public function simpanPeriode(Request $request): RedirectResponse
+    public function simpanPeriode(SimpanPeriodeRequest $request): RedirectResponse
     {
-        $data = $request->validate([
-            'nama_periode' => ['required', 'string', 'max:20', 'unique:periode_kepengurusan,nama_periode'],
-            'urutan' => ['nullable', 'integer', 'min:0'],
-        ]);
+        $data = $request->validated();
 
         PeriodeKepengurusan::create([
             'nama_periode' => $data['nama_periode'],
@@ -107,15 +106,9 @@ class KepengurusanAdminController extends Controller
         return redirect()->route('admin.kepengurusan.indeks')->with('sukses', 'Periode kepengurusan berhasil dihapus.');
     }
 
-    public function perbaruiDepartemen(Request $request, Departemen $departemen): RedirectResponse
+    public function perbaruiDepartemen(PerbaruiDepartemenRequest $request, Departemen $departemen): RedirectResponse
     {
-        $data = $request->validate([
-            'nama_id' => ['nullable', 'string', 'max:255'],
-            'nama_en' => ['nullable', 'string', 'max:255'],
-            'deskripsi_id' => ['nullable', 'string', 'max:2000'],
-            'deskripsi_en' => ['nullable', 'string', 'max:2000'],
-        ]);
-        $this->pastikanMinimalSatuBahasa($data, ['nama']);
+        $data = $request->validated();
 
         $departemen->update($data);
         $this->cachePublik->bersihkan();
@@ -123,13 +116,9 @@ class KepengurusanAdminController extends Controller
         return back()->with('sukses', "Data departemen {$departemen->nama_en} berhasil diperbarui.");
     }
 
-    public function perbaruiRelasi(Request $request): RedirectResponse
+    public function perbaruiRelasi(PerbaruiRelasiDepartemenRequest $request): RedirectResponse
     {
-        $data = $request->validate([
-            'periode_id' => ['required', 'exists:periode_kepengurusan,id'],
-            'relasi' => ['required', 'array'],
-            'relasi.*' => ['required', 'in:vice_director_1,vice_director_2,vice_director_3'],
-        ]);
+        $data = $request->validated();
 
         DB::transaction(function () use ($data): void {
             $urutan = 1;
@@ -158,10 +147,9 @@ class KepengurusanAdminController extends Controller
             ->with('sukses', 'Relasi Vice Director ke Departemen berhasil disimpan.');
     }
 
-    public function simpanPengurus(Request $request): RedirectResponse
+    public function simpanPengurus(SimpanPengurusRequest $request): RedirectResponse
     {
-        $data = $this->validasiPengurus($request);
-        $this->validasiKeunikanJabatan($data);
+        $data = $request->validated();
         $data['foto_path'] = $this->gantiGambar($this->media, $request->file('foto'), null, 'pengurus');
         $data['urutan'] = (int) ($data['urutan'] ?? 0);
 
@@ -183,10 +171,9 @@ class KepengurusanAdminController extends Controller
         ]);
     }
 
-    public function perbaruiPengurus(Request $request, Pengurus $pengurus): RedirectResponse
+    public function perbaruiPengurus(SimpanPengurusRequest $request, Pengurus $pengurus): RedirectResponse
     {
-        $data = $this->validasiPengurus($request);
-        $this->validasiKeunikanJabatan($data, $pengurus->id);
+        $data = $request->validated();
         $data['foto_path'] = $this->gantiGambar($this->media, $request->file('foto'), $pengurus->foto_path, 'pengurus');
         $data['urutan'] = (int) ($data['urutan'] ?? 0);
 
@@ -208,81 +195,5 @@ class KepengurusanAdminController extends Controller
         return redirect()
             ->route('admin.kepengurusan.indeks', ['periode_id' => $periodeId])
             ->with('sukses', 'Data pengurus berhasil dihapus.');
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function validasiPengurus(Request $request): array
-    {
-        return $request->validate([
-            'periode_id' => ['required', 'exists:periode_kepengurusan,id'],
-            'departemen_id' => ['nullable', 'exists:departemen,id'],
-            'nama' => ['required', 'string', 'max:255'],
-            'jabatan' => ['required', 'in:counselor_1,counselor_2,director,vice_director_1,vice_director_2,vice_director_3,kepala_departemen,anggota'],
-            'label_jabatan_id' => ['nullable', 'string', 'max:255'],
-            'label_jabatan_en' => ['nullable', 'string', 'max:255'],
-            'linkedin_url' => ['nullable', 'url:http,https', 'max:255'],
-            'urutan' => ['nullable', 'integer', 'min:0'],
-            'foto' => ['nullable', new ValidasiGambarAman()],
-        ]);
-    }
-
-    /**
-     * Pastikan jabatan pimpinan (maks. 1/periode) dan kepala departemen (maks. 1/periode/departemen) unik.
-     *
-     * @param  array<string, mixed>  $data
-     */
-    private function validasiKeunikanJabatan(array $data, ?int $abaikanId = null): void
-    {
-        $jabatan = (string) $data['jabatan'];
-        $periodeId = (int) $data['periode_id'];
-        $departemenId = ! empty($data['departemen_id']) ? (int) $data['departemen_id'] : null;
-
-        $jabatanTunggal = [
-            'counselor_1',
-            'counselor_2',
-            'director',
-            'vice_director_1',
-            'vice_director_2',
-            'vice_director_3',
-        ];
-
-        if (in_array($jabatan, $jabatanTunggal, true)) {
-            $sudahAda = Pengurus::query()
-                ->where('periode_id', $periodeId)
-                ->where('jabatan', $jabatan)
-                ->when($abaikanId !== null, fn ($q) => $q->where('id', '!=', $abaikanId))
-                ->exists();
-
-            if ($sudahAda) {
-                throw ValidationException::withMessages([
-                    'jabatan' => 'Jabatan pimpinan ini sudah terisi pada periode terpilih (maksimal 1 orang per periode).',
-                ]);
-            }
-
-            return;
-        }
-
-        if (in_array($jabatan, ['kepala_departemen', 'anggota'], true) && $departemenId === null) {
-            throw ValidationException::withMessages([
-                'departemen_id' => 'Departemen wajib dipilih untuk jabatan Kepala Departemen atau Anggota.',
-            ]);
-        }
-
-        if ($jabatan === 'kepala_departemen') {
-            $sudahAda = Pengurus::query()
-                ->where('periode_id', $periodeId)
-                ->where('jabatan', 'kepala_departemen')
-                ->where('departemen_id', $departemenId)
-                ->when($abaikanId !== null, fn ($q) => $q->where('id', '!=', $abaikanId))
-                ->exists();
-
-            if ($sudahAda) {
-                throw ValidationException::withMessages([
-                    'jabatan' => 'Kepala Departemen untuk departemen dan periode ini sudah terisi (maksimal 1 orang).',
-                ]);
-            }
-        }
     }
 }

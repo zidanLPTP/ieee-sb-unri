@@ -4,12 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Contracts\KontrakLayananMedia;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\SimpanGaleriRequest;
 use App\Models\Galeri;
-use App\Rules\ValidasiGambarAman;
 use App\Services\LayananCachePublik;
 use App\Traits\KelolaMediaDanSlug;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class GaleriAdminController extends Controller
@@ -37,10 +36,9 @@ class GaleriAdminController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(SimpanGaleriRequest $request): RedirectResponse
     {
-        $data = $this->validasi($request);
-        $this->pastikanMinimalSatuBahasa($data, ['judul']);
+        $data = $request->validated();
 
         $data['gambar_path'] = $this->gantiGambar($this->media, $request->file('gambar'), null, 'galeri');
         $data['urutan'] = (int) ($data['urutan'] ?? 0);
@@ -59,10 +57,9 @@ class GaleriAdminController extends Controller
         ]);
     }
 
-    public function update(Request $request, Galeri $galeri): RedirectResponse
+    public function update(SimpanGaleriRequest $request, Galeri $galeri): RedirectResponse
     {
-        $data = $this->validasi($request);
-        $this->pastikanMinimalSatuBahasa($data, ['judul']);
+        $data = $request->validated();
 
         $data['gambar_path'] = $this->gantiGambar($this->media, $request->file('gambar'), $galeri->gambar_path, 'galeri');
         $data['urutan'] = (int) ($data['urutan'] ?? 0);
@@ -80,22 +77,5 @@ class GaleriAdminController extends Controller
         $this->cachePublik->bersihkan();
 
         return redirect()->route('admin.galeri.index')->with('sukses', 'Foto galeri berhasil dihapus.');
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function validasi(Request $request): array
-    {
-        return $request->validate([
-            'judul_id' => ['nullable', 'string', 'max:255'],
-            'judul_en' => ['nullable', 'string', 'max:255'],
-            'keterangan_id' => ['nullable', 'string', 'max:1000'],
-            'keterangan_en' => ['nullable', 'string', 'max:1000'],
-            'nama_album' => ['required', 'string', 'max:120'],
-            'tanggal_kegiatan' => ['required', 'date'],
-            'urutan' => ['nullable', 'integer', 'min:0'],
-            'gambar' => ['nullable', new ValidasiGambarAman()],
-        ]);
     }
 }

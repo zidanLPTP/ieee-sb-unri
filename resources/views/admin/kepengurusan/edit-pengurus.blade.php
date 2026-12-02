@@ -16,8 +16,10 @@
                     name="nama"
                     value="{{ old('nama', $pengurus->nama) }}"
                     required
+                    maxlength="150"
                     class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm"
                 >
+                <x-error-kolom kolom="nama" />
             </div>
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Periode Kepengurusan</label>
@@ -50,6 +52,7 @@
                         </option>
                     @endforeach
                 </select>
+                <x-error-kolom kolom="jabatan" />
             </div>
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Departemen (jika Kepala / Anggota)</label>
@@ -61,6 +64,7 @@
                         </option>
                     @endforeach
                 </select>
+                <x-error-kolom kolom="departemen_id" />
             </div>
         </div>
 
@@ -92,9 +96,11 @@
                     type="url"
                     name="linkedin_url"
                     value="{{ old('linkedin_url', $pengurus->linkedin_url) }}"
+                    maxlength="255"
                     placeholder="https://linkedin.com/in/..."
                     class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm"
                 >
+                <x-error-kolom kolom="linkedin_url" />
             </div>
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Urutan Tampil</label>

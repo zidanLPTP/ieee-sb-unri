@@ -101,6 +101,7 @@ class AdminCrudTest extends TestCase
             'nama_album' => 'Workshop Teknis',
             'tanggal_kegiatan' => now()->toDateString(),
             'urutan' => 10,
+            'gambar' => UploadedFile::fake()->image('galeri.png', 400, 300),
         ])->assertRedirect('/admin/galeri');
         $this->assertDatabaseHas('galeri', ['judul_id' => 'Foto Dokumentasi Baru']);
 

@@ -3,20 +3,16 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\TerjemahanRequest;
 use App\Services\LayananTerjemahan;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Throwable;
 
 class TerjemahanAdminController extends Controller
 {
-    public function terjemahkan(Request $request, LayananTerjemahan $layanan): JsonResponse
+    public function terjemahkan(TerjemahanRequest $request, LayananTerjemahan $layanan): JsonResponse
     {
-        $data = $request->validate([
-            'arah' => ['required', 'in:id_ke_en,en_ke_id'],
-            'fields' => ['required', 'array', 'min:1'],
-            'fields.*' => ['nullable', 'string', 'max:20000'],
-        ]);
+        $data = $request->validated();
 
         $fields = array_filter($data['fields'], fn ($nilai) => is_string($nilai) && trim($nilai) !== '');
         if ($fields === []) {

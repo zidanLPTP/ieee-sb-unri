@@ -4,12 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Contracts\KontrakLayananMedia;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\SimpanMitraRequest;
 use App\Models\Mitra;
-use App\Rules\ValidasiGambarAman;
 use App\Services\LayananCachePublik;
 use App\Traits\KelolaMediaDanSlug;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class MitraAdminController extends Controller
@@ -37,9 +36,9 @@ class MitraAdminController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(SimpanMitraRequest $request): RedirectResponse
     {
-        $data = $this->validasi($request);
+        $data = $request->validated();
         $data['logo_path'] = $this->gantiGambar($this->media, $request->file('logo'), null, 'mitra');
         $data['is_aktif'] = $request->boolean('is_aktif');
         $data['urutan'] = (int) ($data['urutan'] ?? 0);
@@ -58,9 +57,9 @@ class MitraAdminController extends Controller
         ]);
     }
 
-    public function update(Request $request, Mitra $mitra): RedirectResponse
+    public function update(SimpanMitraRequest $request, Mitra $mitra): RedirectResponse
     {
-        $data = $this->validasi($request);
+        $data = $request->validated();
         $data['logo_path'] = $this->gantiGambar($this->media, $request->file('logo'), $mitra->logo_path, 'mitra');
         $data['is_aktif'] = $request->boolean('is_aktif');
         $data['urutan'] = (int) ($data['urutan'] ?? 0);
@@ -78,18 +77,5 @@ class MitraAdminController extends Controller
         $this->cachePublik->bersihkan();
 
         return redirect()->route('admin.mitra.index')->with('sukses', 'Mitra berhasil dihapus.');
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function validasi(Request $request): array
-    {
-        return $request->validate([
-            'nama' => ['required', 'string', 'max:255'],
-            'tautan_website' => ['nullable', 'url:http,https', 'max:255'],
-            'urutan' => ['nullable', 'integer', 'min:0'],
-            'logo' => ['nullable', new ValidasiGambarAman()],
-        ]);
     }
 }

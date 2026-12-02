@@ -110,10 +110,12 @@
                             type="email"
                             value="{{ old('email') }}"
                             required
+                            maxlength="255"
                             autofocus
-                            placeholder="admin@ieeesbunri.org"
+                            placeholder="admin@ieeesb.unri.ac.id"
                             class="mt-2 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] transition-colors focus:border-[var(--color-deep-navy)] focus:bg-[var(--color-surface)] focus:outline-none"
                         >
+                        <x-error-kolom kolom="email" />
                     </div>
 
                     <div>
@@ -125,8 +127,11 @@
                             name="password"
                             type="password"
                             required
+                            minlength="8"
+                            maxlength="255"
                             class="mt-2 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] transition-colors focus:border-[var(--color-deep-navy)] focus:bg-[var(--color-surface)] focus:outline-none"
                         >
+                        <x-error-kolom kolom="password" />
                     </div>
 
                     <label class="flex items-center gap-2.5 text-xs text-[var(--color-ink-muted)]">

@@ -4,12 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Contracts\KontrakLayananMedia;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\SimpanInstagramRequest;
 use App\Models\PostinganInstagram;
-use App\Rules\ValidasiGambarAman;
 use App\Services\LayananCachePublik;
 use App\Traits\KelolaMediaDanSlug;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class InstagramAdminController extends Controller
@@ -37,10 +36,9 @@ class InstagramAdminController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(SimpanInstagramRequest $request): RedirectResponse
     {
-        $data = $this->validasi($request);
-        $this->pastikanMinimalSatuBahasa($data, ['caption']);
+        $data = $request->validated();
 
         $data['gambar_path'] = $this->gantiGambar($this->media, $request->file('gambar'), null, 'instagram');
         $data['is_aktif'] = $request->boolean('is_aktif');
@@ -60,10 +58,9 @@ class InstagramAdminController extends Controller
         ]);
     }
 
-    public function update(Request $request, PostinganInstagram $instagram): RedirectResponse
+    public function update(SimpanInstagramRequest $request, PostinganInstagram $instagram): RedirectResponse
     {
-        $data = $this->validasi($request);
-        $this->pastikanMinimalSatuBahasa($data, ['caption']);
+        $data = $request->validated();
 
         $data['gambar_path'] = $this->gantiGambar($this->media, $request->file('gambar'), $instagram->gambar_path, 'instagram');
         $data['is_aktif'] = $request->boolean('is_aktif');
@@ -82,20 +79,5 @@ class InstagramAdminController extends Controller
         $this->cachePublik->bersihkan();
 
         return redirect()->route('admin.instagram.index')->with('sukses', 'Postingan Instagram berhasil dihapus.');
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function validasi(Request $request): array
-    {
-        return $request->validate([
-            'tautan_post' => ['required', 'url:http,https', 'max:255'],
-            'caption_id' => ['nullable', 'string', 'max:2000'],
-            'caption_en' => ['nullable', 'string', 'max:2000'],
-            'tanggal_posting' => ['required', 'date'],
-            'urutan' => ['nullable', 'integer', 'min:0'],
-            'gambar' => ['nullable', new ValidasiGambarAman()],
-        ]);
     }
 }

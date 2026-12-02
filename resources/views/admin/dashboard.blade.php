@@ -10,7 +10,7 @@
     <section
         id="ringkasan"
         data-scrollspy-id="ringkasan"
-        data-tema="gelap"
+        data-tema="terang"
         class="mb-8 flex flex-wrap items-center justify-between gap-6 border border-[var(--color-hairline-dark)] bg-[var(--color-midnight-blue)] p-6 text-[var(--color-paper-on-dark)] sm:p-8"
     >
         <div class="max-w-2xl">

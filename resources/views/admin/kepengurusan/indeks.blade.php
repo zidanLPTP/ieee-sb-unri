@@ -17,8 +17,11 @@
                 <input
                     type="text"
                     name="nama_periode"
+                    value="{{ old('nama_periode') }}"
                     placeholder="Contoh: 2027/2028"
                     required
+                    maxlength="20"
+                    pattern="\d{4}/\d{4}"
                     class="w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-1.5 font-mono text-xs sm:w-auto"
                 >
                 <button
@@ -139,48 +142,55 @@
                 <div class="grid gap-4 md:grid-cols-3">
                     <div>
                         <label class="block font-mono text-[11px] uppercase text-[var(--color-deep-navy)]">Nama Lengkap</label>
-                        <input type="text" name="nama" required class="mt-1 w-full border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
+                        <input type="text" name="nama" value="{{ old('nama') }}" required maxlength="150" class="mt-1 w-full border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
+                        <x-error-kolom kolom="nama" />
                     </div>
                     <div>
                         <label class="block font-mono text-[11px] uppercase text-[var(--color-deep-navy)]">Jabatan</label>
-                        <select name="jabatan" class="mt-1 w-full border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
-                            <option value="counselor_1">Counselor I</option>
-                            <option value="counselor_2">Counselor II</option>
-                            <option value="director">Director</option>
-                            <option value="vice_director_1">Vice Director I</option>
-                            <option value="vice_director_2">Vice Director II</option>
-                            <option value="vice_director_3">Vice Director III</option>
-                            <option value="kepala_departemen">Kepala Departemen</option>
-                            <option value="anggota">Anggota / Staf Departemen</option>
+                        <select name="jabatan" required class="mt-1 w-full border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
+                            <option value="counselor_1" @selected(old('jabatan') === 'counselor_1')>Counselor I</option>
+                            <option value="counselor_2" @selected(old('jabatan') === 'counselor_2')>Counselor II</option>
+                            <option value="director" @selected(old('jabatan') === 'director')>Director</option>
+                            <option value="vice_director_1" @selected(old('jabatan') === 'vice_director_1')>Vice Director I</option>
+                            <option value="vice_director_2" @selected(old('jabatan') === 'vice_director_2')>Vice Director II</option>
+                            <option value="vice_director_3" @selected(old('jabatan') === 'vice_director_3')>Vice Director III</option>
+                            <option value="kepala_departemen" @selected(old('jabatan') === 'kepala_departemen')>Kepala Departemen</option>
+                            <option value="anggota" @selected(old('jabatan') === 'anggota')>Anggota / Staf Departemen</option>
                         </select>
+                        <x-error-kolom kolom="jabatan" />
                     </div>
                     <div>
                         <label class="block font-mono text-[11px] uppercase text-[var(--color-deep-navy)]">Departemen (jika Kepala / Anggota)</label>
                         <select name="departemen_id" class="mt-1 w-full border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
                             <option value="">- Tidak ada -</option>
                             @foreach ($daftarDepartemen as $dept)
-                                <option value="{{ $dept->id }}">{{ $dept->nama_en }}</option>
+                                <option value="{{ $dept->id }}" @selected((int) old('departemen_id') === $dept->id)>{{ $dept->nama_en }}</option>
                             @endforeach
                         </select>
+                        <x-error-kolom kolom="departemen_id" />
                     </div>
                 </div>
 
                 <div class="grid gap-4 md:grid-cols-4">
                     <div>
                         <label class="block font-mono text-[11px] uppercase text-[var(--color-deep-navy)]">Label Jabatan (ID)</label>
-                        <input type="text" name="label_jabatan_id" placeholder="Contoh: Kepala Departemen" class="mt-1 w-full border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
+                        <input type="text" name="label_jabatan_id" value="{{ old('label_jabatan_id') }}" maxlength="255" placeholder="Contoh: Kepala Departemen" class="mt-1 w-full border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
+                        <x-error-kolom kolom="label_jabatan_id" />
                     </div>
                     <div>
                         <label class="block font-mono text-[11px] uppercase text-[var(--color-deep-navy)]">Label Jabatan (EN)</label>
-                        <input type="text" name="label_jabatan_en" placeholder="Contoh: Head of Department" class="mt-1 w-full border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
+                        <input type="text" name="label_jabatan_en" value="{{ old('label_jabatan_en') }}" maxlength="255" placeholder="Contoh: Head of Department" class="mt-1 w-full border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
+                        <x-error-kolom kolom="label_jabatan_en" />
                     </div>
                     <div>
                         <label class="block font-mono text-[11px] uppercase text-[var(--color-deep-navy)]">LinkedIn (Opsional)</label>
-                        <input type="url" name="linkedin_url" placeholder="https://linkedin.com/in/..." class="mt-1 w-full border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
+                        <input type="url" name="linkedin_url" value="{{ old('linkedin_url') }}" maxlength="255" placeholder="https://linkedin.com/in/..." class="mt-1 w-full border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
+                        <x-error-kolom kolom="linkedin_url" />
                     </div>
                     <div>
                         <label class="block font-mono text-[11px] uppercase text-[var(--color-deep-navy)]">Urutan</label>
-                        <input type="number" name="urutan" min="0" value="0" class="mt-1 w-full border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
+                        <input type="number" name="urutan" min="0" max="9999" value="{{ old('urutan', 0) }}" class="mt-1 w-full border border-[var(--color-hairline-light)] bg-[var(--color-surface)] px-3 py-2 text-sm">
+                        <x-error-kolom kolom="urutan" />
                     </div>
                 </div>
 

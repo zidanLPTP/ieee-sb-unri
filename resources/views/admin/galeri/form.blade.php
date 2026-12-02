@@ -15,26 +15,31 @@
         <div class="grid gap-6 md:grid-cols-2">
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Judul (Indonesia)</label>
-                <input type="text" name="judul_id" data-terjemah-id="judul" value="{{ old('judul_id', $galeri->judul_id) }}" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <input type="text" name="judul_id" data-terjemah-id="judul" maxlength="180" value="{{ old('judul_id', $galeri->judul_id) }}" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <x-error-kolom kolom="judul_id" />
             </div>
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Judul (English)</label>
-                <input type="text" name="judul_en" data-terjemah-en="judul" value="{{ old('judul_en', $galeri->judul_en) }}" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <input type="text" name="judul_en" data-terjemah-en="judul" maxlength="180" value="{{ old('judul_en', $galeri->judul_en) }}" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <x-error-kolom kolom="judul_en" />
             </div>
         </div>
 
         <div class="grid gap-6 md:grid-cols-3">
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Nama Album</label>
-                <input type="text" name="nama_album" value="{{ old('nama_album', $galeri->nama_album) }}" required class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <input type="text" name="nama_album" maxlength="100" value="{{ old('nama_album', $galeri->nama_album) }}" required class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <x-error-kolom kolom="nama_album" />
             </div>
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Tanggal Kegiatan</label>
                 <input type="date" name="tanggal_kegiatan" value="{{ old('tanggal_kegiatan', ($galeri->tanggal_kegiatan ?? now())->format('Y-m-d')) }}" required class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <x-error-kolom kolom="tanggal_kegiatan" />
             </div>
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Urutan Tampil</label>
-                <input type="number" name="urutan" min="0" value="{{ old('urutan', $galeri->urutan ?? 0) }}" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <input type="number" name="urutan" min="0" max="9999" value="{{ old('urutan', $galeri->urutan ?? 0) }}" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <x-error-kolom kolom="urutan" />
             </div>
         </div>
 

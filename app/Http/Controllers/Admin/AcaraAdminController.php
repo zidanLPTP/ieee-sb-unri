@@ -4,12 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Contracts\KontrakLayananMedia;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\SimpanAcaraRequest;
 use App\Models\Acara;
-use App\Rules\ValidasiGambarAman;
 use App\Services\LayananCachePublik;
 use App\Traits\KelolaMediaDanSlug;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class AcaraAdminController extends Controller
@@ -37,10 +36,9 @@ class AcaraAdminController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(SimpanAcaraRequest $request): RedirectResponse
     {
-        $data = $this->validasi($request);
-        $this->pastikanMinimalSatuBahasa($data, ['judul']);
+        $data = $request->validated();
 
         $judulUtama = (string) ($data['judul_id'] ?: $data['judul_en']);
         $data['slug'] = $this->buatSlugUnik(Acara::class, $judulUtama);
@@ -60,10 +58,9 @@ class AcaraAdminController extends Controller
         ]);
     }
 
-    public function update(Request $request, Acara $acara): RedirectResponse
+    public function update(SimpanAcaraRequest $request, Acara $acara): RedirectResponse
     {
-        $data = $this->validasi($request);
-        $this->pastikanMinimalSatuBahasa($data, ['judul']);
+        $data = $request->validated();
 
         $judulUtama = (string) ($data['judul_id'] ?: $data['judul_en']);
         $data['slug'] = $this->buatSlugUnik(Acara::class, $judulUtama, $acara->id);
@@ -82,26 +79,5 @@ class AcaraAdminController extends Controller
         $this->cachePublik->bersihkan();
 
         return redirect()->route('admin.acara.index')->with('sukses', 'Acara berhasil dihapus.');
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function validasi(Request $request): array
-    {
-        return $request->validate([
-            'judul_id' => ['nullable', 'string', 'max:255'],
-            'judul_en' => ['nullable', 'string', 'max:255'],
-            'kategori' => ['required', 'string', 'max:80'],
-            'deskripsi_id' => ['nullable', 'string', 'max:20000'],
-            'deskripsi_en' => ['nullable', 'string', 'max:20000'],
-            'waktu_mulai' => ['required', 'date'],
-            'waktu_selesai' => ['nullable', 'date', 'after_or_equal:waktu_mulai'],
-            'tipe_lokasi' => ['required', 'in:offline,online,hybrid'],
-            'lokasi_detail' => ['nullable', 'string', 'max:255'],
-            'tautan_pendaftaran' => ['nullable', 'url:http,https', 'max:255'],
-            'status' => ['required', 'in:draf,terbit'],
-            'poster' => ['nullable', new ValidasiGambarAman()],
-        ]);
     }
 }

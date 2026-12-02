@@ -1,12 +1,13 @@
 @props([
     'seksi' => [],
+    'temaAwal' => 'gelap',
 ])
 
 {{-- Panel Kanan Melayang: Transparan saat Idle, Frosted Glass & Penggaris 0-100 Penuh saat Hover --}}
 <aside
     data-scrollspy-nav
     data-hover="false"
-    data-tema-aktif="gelap"
+    data-tema-aktif="{{ $temaAwal }}"
     aria-label="{{ __('publik.scrollspy.judul_panel') }}"
     class="fixed top-16 right-0 bottom-0 z-30 hidden select-none xl:flex"
 >

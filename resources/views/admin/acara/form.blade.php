@@ -19,9 +19,11 @@
                     type="text"
                     name="judul_id"
                     data-terjemah-id="judul"
+                    maxlength="200"
                     value="{{ old('judul_id', $acara->judul_id) }}"
                     class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm"
                 >
+                <x-error-kolom kolom="judul_id" />
             </div>
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Judul (English)</label>
@@ -29,38 +31,41 @@
                     type="text"
                     name="judul_en"
                     data-terjemah-en="judul"
+                    maxlength="200"
                     value="{{ old('judul_en', $acara->judul_en) }}"
                     class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm"
                 >
+                <x-error-kolom kolom="judul_en" />
             </div>
         </div>
 
         <div class="grid gap-6 md:grid-cols-3">
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Kategori</label>
-                <input
-                    type="text"
-                    name="kategori"
-                    value="{{ old('kategori', $acara->kategori ?? 'Workshop') }}"
-                    required
-                    class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm"
-                >
+                <select name="kategori" required class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                    @foreach (['Workshop', 'Seminar', 'Webinar', 'Competition', 'Tech Talk', 'Lainnya'] as $kat)
+                        <option value="{{ $kat }}" @selected(old('kategori', $acara->kategori ?? 'Workshop') === $kat)>{{ $kat }}</option>
+                    @endforeach
+                </select>
+                <x-error-kolom kolom="kategori" />
             </div>
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Format Lokasi</label>
-                <select name="tipe_lokasi" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <select name="tipe_lokasi" required class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
                     @foreach (['offline', 'online', 'hybrid'] as $tipe)
                         <option value="{{ $tipe }}" @selected(old('tipe_lokasi', $acara->tipe_lokasi) === $tipe)>{{ ucfirst($tipe) }}</option>
                     @endforeach
                 </select>
+                <x-error-kolom kolom="tipe_lokasi" />
             </div>
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Status</label>
-                <select name="status" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <select name="status" required class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
                     @foreach (['draf', 'terbit'] as $st)
                         <option value="{{ $st }}" @selected(old('status', $acara->status ?? 'terbit') === $st)>{{ ucfirst($st) }}</option>
                     @endforeach
                 </select>
+                <x-error-kolom kolom="status" />
             </div>
         </div>
 
@@ -74,6 +79,7 @@
                     required
                     class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm"
                 >
+                <x-error-kolom kolom="waktu_mulai" />
             </div>
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Waktu Selesai</label>
@@ -83,6 +89,7 @@
                     value="{{ old('waktu_selesai', $acara->waktu_selesai?->format('Y-m-d\TH:i')) }}"
                     class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm"
                 >
+                <x-error-kolom kolom="waktu_selesai" />
             </div>
         </div>
 
@@ -93,8 +100,11 @@
                     type="text"
                     name="lokasi_detail"
                     value="{{ old('lokasi_detail', $acara->lokasi_detail) }}"
+                    required
+                    maxlength="255"
                     class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm"
                 >
+                <x-error-kolom kolom="lokasi_detail" />
             </div>
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Tautan Pendaftaran Eksternal</label>
@@ -102,9 +112,11 @@
                     type="url"
                     name="tautan_pendaftaran"
                     value="{{ old('tautan_pendaftaran', $acara->tautan_pendaftaran) }}"
+                    maxlength="255"
                     placeholder="https://..."
                     class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm"
                 >
+                <x-error-kolom kolom="tautan_pendaftaran" />
             </div>
         </div>
 

@@ -125,29 +125,31 @@
                 </div>
             </header>
 
-            <main class="min-w-0 flex-1 overflow-x-hidden p-4 sm:p-8 xl:pr-52">
-                @if (session('sukses'))
-                    <div class="mb-6 flex items-center gap-3 border border-[var(--color-status-success)]/40 bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-status-success)]">
-                        <span class="h-1.5 w-1.5 shrink-0 bg-[var(--color-status-success)]"></span>
-                        <span>{{ session('sukses') }}</span>
-                    </div>
-                @endif
+            <main class="min-w-0 flex-1 overflow-x-hidden">
+                <div data-kontainer-admin class="mx-auto w-full max-w-5xl px-6 py-6 lg:px-10 lg:py-8">
+                    @if (session('sukses'))
+                        <div class="mb-6 flex items-center gap-3 border border-[var(--color-status-success)]/40 bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-status-success)]">
+                            <span class="h-1.5 w-1.5 shrink-0 bg-[var(--color-status-success)]"></span>
+                            <span>{{ session('sukses') }}</span>
+                        </div>
+                    @endif
 
-                @if ($errors->any())
-                    <div class="mb-6 border border-[var(--color-status-error)]/40 bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-status-error)]">
-                        <p class="font-semibold">Mohon periksa kembali isian formulir:</p>
-                        <ul class="mt-1.5 list-disc pl-5 text-xs">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
+                    @if ($errors->any())
+                        <div class="mb-6 border border-[var(--color-status-error)]/40 bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-status-error)]">
+                            <p class="font-semibold">Mohon periksa kembali isian formulir:</p>
+                            <ul class="mt-1.5 list-disc pl-5 text-xs">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
 
-                {{ $slot }}
+                    {{ $slot }}
+                </div>
             </main>
 
-            <x-navigasi-scrollspy :seksi="$seksiScrollspy" />
+            <x-navigasi-scrollspy :seksi="$seksiScrollspy" tema-awal="terang" />
         </div>
     </div>
 </body>

@@ -4,12 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Contracts\KontrakLayananMedia;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\SimpanBeritaRequest;
 use App\Models\Berita;
-use App\Rules\ValidasiGambarAman;
 use App\Services\LayananCachePublik;
 use App\Traits\KelolaMediaDanSlug;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class BeritaAdminController extends Controller
@@ -37,10 +36,9 @@ class BeritaAdminController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(SimpanBeritaRequest $request): RedirectResponse
     {
-        $data = $this->validasi($request);
-        $this->pastikanMinimalSatuBahasa($data, ['judul']);
+        $data = $request->validated();
 
         $judulUtama = (string) ($data['judul_id'] ?: $data['judul_en']);
         $data['slug'] = $this->buatSlugUnik(Berita::class, $judulUtama);
@@ -61,10 +59,9 @@ class BeritaAdminController extends Controller
         ]);
     }
 
-    public function update(Request $request, Berita $berita): RedirectResponse
+    public function update(SimpanBeritaRequest $request, Berita $berita): RedirectResponse
     {
-        $data = $this->validasi($request);
-        $this->pastikanMinimalSatuBahasa($data, ['judul']);
+        $data = $request->validated();
 
         $judulUtama = (string) ($data['judul_id'] ?: $data['judul_en']);
         $data['slug'] = $this->buatSlugUnik(Berita::class, $judulUtama, $berita->id);
@@ -83,24 +80,5 @@ class BeritaAdminController extends Controller
         $this->cachePublik->bersihkan();
 
         return redirect()->route('admin.berita.index')->with('sukses', 'Berita berhasil dihapus.');
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function validasi(Request $request): array
-    {
-        return $request->validate([
-            'judul_id' => ['nullable', 'string', 'max:255'],
-            'judul_en' => ['nullable', 'string', 'max:255'],
-            'ringkasan_id' => ['nullable', 'string', 'max:1000'],
-            'ringkasan_en' => ['nullable', 'string', 'max:1000'],
-            'isi_id' => ['nullable', 'string', 'max:50000'],
-            'isi_en' => ['nullable', 'string', 'max:50000'],
-            'penulis' => ['required', 'string', 'max:120'],
-            'diterbitkan_pada' => ['nullable', 'date'],
-            'status' => ['required', 'in:draf,terbit'],
-            'gambar' => ['nullable', new ValidasiGambarAman()],
-        ]);
     }
 }

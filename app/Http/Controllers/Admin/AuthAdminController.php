@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\MasukAdminRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -17,16 +18,9 @@ class AuthAdminController extends Controller
         return view('admin.masuk');
     }
 
-    public function prosesMasuk(Request $request): RedirectResponse
+    public function prosesMasuk(MasukAdminRequest $request): RedirectResponse
     {
-        $kredensial = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required', 'string'],
-        ], [
-            'email.required' => 'Alamat email wajib diisi.',
-            'email.email' => 'Format alamat email tidak valid.',
-            'password.required' => 'Kata sandi wajib diisi.',
-        ]);
+        $kredensial = $request->validated();
 
         $kunciRate = 'masuk-admin:'.Str::lower((string) $kredensial['email']).'|'.$request->ip();
 

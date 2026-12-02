@@ -15,29 +15,34 @@
         <div class="grid gap-6 md:grid-cols-3">
             <div class="md:col-span-2">
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Tautan Postingan Instagram</label>
-                <input type="url" name="tautan_post" value="{{ old('tautan_post', $instagram->tautan_post ?? 'https://www.instagram.com/ieee.sb.unri') }}" required class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <input type="url" name="tautan_post" maxlength="255" value="{{ old('tautan_post', $instagram->tautan_post ?? 'https://www.instagram.com/ieee.sb.unri') }}" required class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <x-error-kolom kolom="tautan_post" />
             </div>
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Tanggal Posting</label>
                 <input type="date" name="tanggal_posting" value="{{ old('tanggal_posting', ($instagram->tanggal_posting ?? now())->format('Y-m-d')) }}" required class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <x-error-kolom kolom="tanggal_posting" />
             </div>
         </div>
 
         <div class="grid gap-6 md:grid-cols-2">
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Caption (Indonesia)</label>
-                <textarea name="caption_id" data-terjemah-id="caption" rows="4" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">{{ old('caption_id', $instagram->caption_id) }}</textarea>
+                <textarea name="caption_id" data-terjemah-id="caption" rows="4" maxlength="1000" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">{{ old('caption_id', $instagram->caption_id) }}</textarea>
+                <x-error-kolom kolom="caption_id" />
             </div>
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Caption (English)</label>
-                <textarea name="caption_en" data-terjemah-en="caption" rows="4" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">{{ old('caption_en', $instagram->caption_en) }}</textarea>
+                <textarea name="caption_en" data-terjemah-en="caption" rows="4" maxlength="1000" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">{{ old('caption_en', $instagram->caption_en) }}</textarea>
+                <x-error-kolom kolom="caption_en" />
             </div>
         </div>
 
         <div class="grid gap-6 md:grid-cols-2">
             <div>
                 <label class="block font-mono text-xs uppercase text-[var(--color-deep-navy)]">Urutan Tampil</label>
-                <input type="number" name="urutan" min="0" value="{{ old('urutan', $instagram->urutan ?? 0) }}" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <input type="number" name="urutan" min="0" max="9999" value="{{ old('urutan', $instagram->urutan ?? 0) }}" class="mt-1.5 w-full border border-[var(--color-hairline-light)] bg-[var(--color-paper)] px-3 py-2 text-sm">
+                <x-error-kolom kolom="urutan" />
             </div>
             <div class="flex items-end pb-2">
                 <label class="flex items-center gap-2 text-sm text-[var(--color-deep-navy)]">
