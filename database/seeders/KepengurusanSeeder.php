@@ -1,0 +1,191 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Departemen;
+use App\Models\Pengurus;
+use App\Models\PeriodeKepengurusan;
+use App\Models\RelasiPeriodeDepartemen;
+use Illuminate\Database\Seeder;
+
+class KepengurusanSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $periodeAktif = PeriodeKepengurusan::updateOrCreate(
+            ['nama_periode' => '2026/2027'],
+            ['is_aktif' => true, 'urutan' => 1]
+        );
+
+        PeriodeKepengurusan::updateOrCreate(
+            ['nama_periode' => '2025/2026'],
+            ['is_aktif' => false, 'urutan' => 2]
+        );
+
+        $daftarDepartemen = [
+            [
+                'kode' => 'membership-internal-relations',
+                'nama_id' => 'Keanggotaan & Hubungan Internal',
+                'nama_en' => 'Membership & Internal Relations',
+                'deskripsi_id' => 'Mengelola data keanggotaan sekaligus menjaga kekompakan internal organisasi. Departemen ini menangani proses rekrutmen, memantau keaktifan anggota, dan membangun ruang berorganisasi yang solid serta inklusif melalui berbagai program penguatan kapasitas.',
+                'deskripsi_en' => 'Responsible for managing membership databases and fostering internal cohesion. This department oversees recruitment processes, monitors member engagement, and builds a solid, inclusive organizational environment through capacity-building programs.',
+                'vice_director' => 'vice_director_1',
+                'urutan' => 1,
+            ],
+            [
+                'kode' => 'public-relations-partnership',
+                'nama_id' => 'Hubungan Masyarakat & Kemitraan',
+                'nama_en' => 'Public Relations & Partnership',
+                'deskripsi_id' => 'Menjadi penghubung utama dengan pihak eksternal dalam membangun kerja sama strategis bersama institusi akademik maupun mitra profesional. Fokus utamanya adalah menjaga citra organisasi serta merawat jalur komunikasi resmi.',
+                'deskripsi_en' => 'Serves as the primary liaison for external affairs, establishing strategic collaborations with academic institutions and professional partners. Focuses on strengthening the institutional image and maintaining formal communication channels.',
+                'vice_director' => 'vice_director_2',
+                'urutan' => 2,
+            ],
+            [
+                'kode' => 'secretariat',
+                'nama_id' => 'Kesekretariatan',
+                'nama_en' => 'Secretariat',
+                'deskripsi_id' => 'Mengawal seluruh urusan administrasi organisasi, mulai dari persuratan, pengarsipan, hingga pelaporan kegiatan. Departemen ini memastikan alur kerja berjalan rapi, terdokumentasi dengan akurat, dan dapat dipertanggungjawabkan.',
+                'deskripsi_en' => 'Oversees the organization\'s administrative backbone, including correspondence, archival management, and reporting. Ensures procedural efficiency, documentation accuracy, and organizational accountability.',
+                'vice_director' => 'vice_director_3',
+                'urutan' => 3,
+            ],
+            [
+                'kode' => 'information-creative-media',
+                'nama_id' => 'Informasi & Media Kreatif',
+                'nama_en' => 'Information & Creative Media',
+                'deskripsi_id' => 'Menggerakkan identitas visual dan penyebaran informasi organisasi. Departemen ini mengelola kanal media digital, memproduksi konten kreatif, serta mendokumentasikan setiap kegiatan untuk memperkuat jangkauan publik dan kredibilitas IEEE SB UNRI.',
+                'deskripsi_en' => 'Spearheads visual branding and information dissemination. Manages digital media channels, produces creative content, and documents activities to enhance public engagement and organizational credibility.',
+                'vice_director' => 'vice_director_2',
+                'urutan' => 4,
+            ],
+            [
+                'kode' => 'business-affairs',
+                'nama_id' => 'Urusan Bisnis & Pendanaan',
+                'nama_en' => 'Business Affairs',
+                'deskripsi_id' => 'Mengatur strategi keuangan dan inisiatif penggalangan dana organisasi. Departemen ini mengelola anggaran, menjalin sponsorship, serta menjalankan unit usaha mahasiswa agar roda operasional tetap sehat dalam jangka panjang.',
+                'deskripsi_en' => 'Directs financial strategy and fundraising initiatives. Manages budgets, secures sponsorships, and oversees entrepreneurial ventures to ensure the organization\'s long-term economic sustainability and operational feasibility.',
+                'vice_director' => 'vice_director_3',
+                'urutan' => 5,
+            ],
+            [
+                'kode' => 'education',
+                'nama_id' => 'Pendidikan & Pengembangan Teknis',
+                'nama_en' => 'Education',
+                'deskripsi_id' => 'Memfasilitasi pengembangan akademik dan kompetensi teknis melalui lokakarya, seminar, serta inisiatif riset. Departemen ini hadir untuk menumbuhkan budaya inovasi dan memperdalam keahlian rekayasa para anggota.',
+                'deskripsi_en' => 'Facilitates academic and professional development through technical workshops, seminars, and research initiatives. Dedicated to fostering a culture of innovation and enhancing members\' technical competencies.',
+                'vice_director' => 'vice_director_1',
+                'urutan' => 6,
+            ],
+        ];
+
+        $modelDepartemen = [];
+
+        foreach ($daftarDepartemen as $item) {
+            $departemen = Departemen::updateOrCreate(
+                ['kode' => $item['kode']],
+                [
+                    'nama_id' => $item['nama_id'],
+                    'nama_en' => $item['nama_en'],
+                    'deskripsi_id' => $item['deskripsi_id'],
+                    'deskripsi_en' => $item['deskripsi_en'],
+                    'urutan' => $item['urutan'],
+                ]
+            );
+
+            RelasiPeriodeDepartemen::updateOrCreate(
+                [
+                    'periode_id' => $periodeAktif->id,
+                    'departemen_id' => $departemen->id,
+                ],
+                [
+                    'jabatan_vice_director' => $item['vice_director'],
+                    'urutan' => $item['urutan'],
+                ]
+            );
+
+            $modelDepartemen[$item['kode']] = $departemen;
+        }
+
+        $pengurusInti = [
+            [
+                'departemen_id' => null,
+                'nama' => '[Placeholder] Nama Counselor I',
+                'jabatan' => 'counselor_1',
+                'label_jabatan_id' => 'Branch Counselor I',
+                'label_jabatan_en' => 'Branch Counselor I',
+                'urutan' => 1,
+            ],
+            [
+                'departemen_id' => null,
+                'nama' => '[Placeholder] Nama Counselor II',
+                'jabatan' => 'counselor_2',
+                'label_jabatan_id' => 'Branch Counselor II',
+                'label_jabatan_en' => 'Branch Counselor II',
+                'urutan' => 2,
+            ],
+            [
+                'departemen_id' => null,
+                'nama' => '[Placeholder] Nama Director',
+                'jabatan' => 'director',
+                'label_jabatan_id' => 'Branch Director',
+                'label_jabatan_en' => 'Branch Director',
+                'urutan' => 3,
+            ],
+            [
+                'departemen_id' => null,
+                'nama' => '[Placeholder] Nama Vice Director I',
+                'jabatan' => 'vice_director_1',
+                'label_jabatan_id' => 'Vice Director I',
+                'label_jabatan_en' => 'Vice Director I',
+                'urutan' => 4,
+            ],
+            [
+                'departemen_id' => null,
+                'nama' => '[Placeholder] Nama Vice Director II',
+                'jabatan' => 'vice_director_2',
+                'label_jabatan_id' => 'Vice Director II',
+                'label_jabatan_en' => 'Vice Director II',
+                'urutan' => 5,
+            ],
+            [
+                'departemen_id' => null,
+                'nama' => '[Placeholder] Nama Vice Director III',
+                'jabatan' => 'vice_director_3',
+                'label_jabatan_id' => 'Vice Director III',
+                'label_jabatan_en' => 'Vice Director III',
+                'urutan' => 6,
+            ],
+        ];
+
+        $urutanKepala = 7;
+        foreach ($modelDepartemen as $departemen) {
+            $pengurusInti[] = [
+                'departemen_id' => $departemen->id,
+                'nama' => '[Placeholder] Kepala '.$departemen->nama_en,
+                'jabatan' => 'kepala_departemen',
+                'label_jabatan_id' => 'Kepala Departemen '.$departemen->nama_id,
+                'label_jabatan_en' => 'Head of '.$departemen->nama_en,
+                'urutan' => $urutanKepala++,
+            ];
+        }
+
+        foreach ($pengurusInti as $data) {
+            Pengurus::updateOrCreate(
+                [
+                    'periode_id' => $periodeAktif->id,
+                    'jabatan' => $data['jabatan'],
+                    'departemen_id' => $data['departemen_id'],
+                ],
+                [
+                    'nama' => $data['nama'],
+                    'label_jabatan_id' => $data['label_jabatan_id'],
+                    'label_jabatan_en' => $data['label_jabatan_en'],
+                    'foto_path' => null,
+                    'linkedin_url' => null,
+                    'urutan' => $data['urutan'],
+                ]
+            );
+        }
+    }
+}
