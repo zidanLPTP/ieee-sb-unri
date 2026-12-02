@@ -48,11 +48,14 @@
                 </div>
 
                 <div class="lg:col-span-5">
-                    <x-placeholder-visual
-                        rasio="4/3"
-                        label="PROFIL IEEE SB UNRI"
-                        tema="gelap"
-                    />
+                    <div class="border border-[var(--color-hairline-dark)] bg-[var(--color-deep-navy)] p-2">
+                        <img
+                            src="{{ asset('images/beranda/sekretariat.webp') }}"
+                            alt="{{ $localeAktif === 'id' ? 'Sekretariat IEEE SB UNRI' : 'IEEE SB UNRI Secretariat' }}"
+                            loading="lazy"
+                            class="aspect-[4/3] w-full object-cover"
+                        >
+                    </div>
                 </div>
             </div>
         </div>

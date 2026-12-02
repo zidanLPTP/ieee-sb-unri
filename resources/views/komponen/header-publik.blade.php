@@ -20,9 +20,11 @@
             href="{{ route("{$localeAktif}.beranda") }}"
             class="flex items-center gap-3 border-r border-[var(--color-hairline-light)] pr-5 text-[var(--color-midnight-blue)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-steel-blue)] sm:pr-7"
         >
-            <span class="flex h-8 w-8 items-center justify-center bg-[var(--color-midnight-blue)] font-mono text-xs font-semibold tracking-wider text-[var(--color-golden-yellow)]">
-                SB
-            </span>
+            <img
+                src="{{ asset('images/merek/logo-ieeesb-gelap.svg') }}"
+                alt="{{ __('publik.singkatan') }}"
+                class="h-8 w-auto shrink-0"
+            >
             <span class="flex flex-col leading-tight">
                 <span class="font-display text-sm font-bold tracking-tight text-[var(--color-midnight-blue)]">
                     {{ __('publik.singkatan') }}

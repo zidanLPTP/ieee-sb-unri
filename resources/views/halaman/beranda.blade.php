@@ -99,11 +99,12 @@
 
             <div class="grid items-stretch border border-[var(--color-hairline-light)] bg-[var(--color-surface)] lg:grid-cols-12 lg:divide-x lg:divide-[var(--color-hairline-light)]">
                 <div class="p-6 lg:col-span-5">
-                    <x-placeholder-visual
-                        rasio="3/4"
-                        label="SEKRETARIAT FAKULTAS TEKNIK"
-                        tema="terang"
-                    />
+                    <img
+                        src="{{ asset('images/beranda/sekretariat.webp') }}"
+                        alt="{{ $localeAktif === 'id' ? 'Sekretariat Fakultas Teknik Universitas Riau' : 'Faculty of Engineering Secretariat Universitas Riau' }}"
+                        loading="lazy"
+                        class="aspect-[3/4] w-full border border-[var(--color-hairline-light)] object-cover"
+                    >
                 </div>
                 <div class="flex flex-col justify-between border-t border-[var(--color-hairline-light)] p-6 sm:p-10 lg:col-span-7 lg:border-t-0">
                     <div>
@@ -275,7 +276,7 @@
                 tata-letak="tumpuk"
             />
 
-            <div class="grid gap-px border border-[var(--color-hairline-light)] bg-[var(--color-hairline-light)] sm:grid-cols-2 lg:grid-cols-5">
+            <div class="grid gap-px border border-[var(--color-hairline-light)] bg-[var(--color-hairline-light)] sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($daftarMitra as $mitra)
                     @php
                         $logoUrl = $media->url($mitra->logo_path);

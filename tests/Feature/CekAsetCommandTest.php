@@ -17,7 +17,8 @@ class CekAsetCommandTest extends TestCase
         $this->artisan('ieeesb:cek-aset')
             ->expectsOutputToContain('Aset Statis Merek & Ikon')
             ->expectsOutputToContain('Aset Dinamis Database')
-            ->expectsOutputToContain('public/images/merek/logo-ieeesb-terang.svg')
+            ->expectsOutputToContain('public/images/merek/logo-ieeesb-gelap.svg')
+            ->expectsOutputToContain('public/favicon.svg')
             ->expectsOutputToContain('/admin/kepengurusan')
             ->assertExitCode(0);
     }

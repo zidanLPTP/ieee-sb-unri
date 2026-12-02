@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160" fill="none" role="img" aria-label="IEEE Indonesia Section">
+  
+  <polygon points="569,46 569,6 591,46" fill="#00629B" />
+
+  
+  <polygon points="10,114 52,114 52,154" fill="#00629B" />
+
+  
+  <rect x="145" y="47.75" width="444.25" height="64.5" fill="#FFFFFF" stroke="#00629B" stroke-width="3.5" />
+
+  
+  <rect x="10" y="46" width="136" height="68" fill="#00629B" />
+
+  
+  <text x="78" y="96.5" text-anchor="middle" fill="#FFFFFF" font-family="&#39;Plus Jakarta Sans&#39;, &#39;Segoe UI&#39;, &#39;Calibri&#39;, Arial, sans-serif" font-size="47" font-weight="800" letter-spacing="1.5">IEEE</text>
+
+  
+  <text x="367" y="94.5" text-anchor="middle" fill="#00629B" font-family="&#39;Plus Jakarta Sans&#39;, &#39;Segoe UI&#39;, &#39;Calibri&#39;, Arial, sans-serif" font-size="41" font-weight="700" letter-spacing="0.2">Indonesia Section</text>
+</svg>

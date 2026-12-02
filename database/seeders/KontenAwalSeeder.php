@@ -144,14 +144,34 @@ class KontenAwalSeeder extends Seeder
             );
         }
 
-        for ($i = 1; $i <= 5; $i++) {
-            $kode = str_pad((string) $i, 2, '0', STR_PAD_LEFT);
+        $daftarMitra = [
+            [
+                'nama' => 'PT Pertamina Hulu Rokan (PHR)',
+                'logo_path' => 'images/mitra/phr.png',
+                'tautan_website' => 'https://phr.pertamina.com',
+                'urutan' => 1,
+            ],
+            [
+                'nama' => 'PT Riau Andalan Pulp & Paper (RAPP)',
+                'logo_path' => 'images/mitra/rapp.png',
+                'tautan_website' => 'https://www.aprilasia.com',
+                'urutan' => 2,
+            ],
+            [
+                'nama' => 'Rohde & Schwarz',
+                'logo_path' => 'images/mitra/rs.png',
+                'tautan_website' => 'https://www.rohde-schwarz.com',
+                'urutan' => 3,
+            ],
+        ];
+
+        foreach ($daftarMitra as $mitra) {
             Mitra::updateOrCreate(
-                ['nama' => "Partner Industri {$kode}"],
+                ['nama' => $mitra['nama']],
                 [
-                    'logo_path' => null,
-                    'tautan_website' => 'https://ieeesb.unri.ac.id',
-                    'urutan' => $i,
+                    'logo_path' => $mitra['logo_path'],
+                    'tautan_website' => $mitra['tautan_website'],
+                    'urutan' => $mitra['urutan'],
                     'is_aktif' => true,
                 ]
             );

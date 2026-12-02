@@ -47,6 +47,11 @@ class LayananMediaLokal implements KontrakLayananMedia
             return null;
         }
 
-        return '/storage/'.ltrim($path, '/');
+        $bersih = ltrim($path, '/');
+        if (str_starts_with($bersih, 'images/') && file_exists(public_path($bersih))) {
+            return '/'.$bersih;
+        }
+
+        return '/storage/'.$bersih;
     }
 }

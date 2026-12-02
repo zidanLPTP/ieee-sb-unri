@@ -75,7 +75,9 @@ class HalamanBerandaTest extends TestCase
 
         $respons->assertSee('Pelantikan Pengurus IEEE SB UNRI Periode 2026/2027');
         $respons->assertSee('IEEE Tech Talk: Embedded Systems');
-        $respons->assertSee('Partner Industri 01');
+        $respons->assertSee('PT Pertamina Hulu Rokan (PHR)');
+        $respons->assertSee('PT Riau Andalan Pulp & Paper (RAPP)');
+        $respons->assertSee('Rohde & Schwarz');
         $respons->assertSee('data-kalender-acara', false);
 
         $respons->assertDontSee('Berita Draf Tidak Boleh Tampil');

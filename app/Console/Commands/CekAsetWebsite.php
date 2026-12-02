@@ -21,11 +21,11 @@ class CekAsetWebsite extends Command
         $this->info('1. Aset Statis Merek & Ikon');
 
         $daftarStatis = [
-            ['Logo IEEE SB UNRI (Terang)', 'public/images/merek/logo-ieeesb-terang.svg', 'SVG / PNG', 'Tinggi ~48px'],
             ['Logo IEEE SB UNRI (Gelap)', 'public/images/merek/logo-ieeesb-gelap.svg', 'SVG / PNG', 'Tinggi ~48px'],
             ['Logo IEEE Indonesia Section', 'public/images/merek/logo-ieee-indonesia.svg', 'SVG / PNG', 'Proporsional'],
             ['Logo Universitas Riau', 'public/images/merek/logo-unri.png', 'PNG / SVG', '1:1 (512x512px)'],
-            ['Favicon Website', 'public/favicon.ico', 'ICO / PNG', '1:1 (48x48px)'],
+            ['Favicon SVG Utama', 'public/favicon.svg', 'SVG', 'Vektor 1:1'],
+            ['Favicon Cadangan ICO', 'public/favicon.ico', 'ICO / PNG', '1:1 (48x48px)'],
             ['OpenGraph Cover', 'public/images/merek/og-cover.webp', 'WebP / JPG', '16:9 (1200x630px)'],
             ['Foto Hero Beranda', 'public/images/beranda/hero-utama.webp', 'WebP', '4:3 (1600x1200px)'],
             ['Foto Sekretariat FT UNRI', 'public/images/beranda/sekretariat.webp', 'WebP', '3:4 (900x1200px)'],
