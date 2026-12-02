@@ -164,14 +164,24 @@ class KepengurusanSeeder extends Seeder
             ],
         ];
 
+        $namaKepalaDepartemen = [
+            'membership-internal-relations' => 'Wenfey Estefan',
+            'public-relations-partnership' => 'Naufal Labib Ramadhani',
+            'secretariat' => 'Laila Karunia',
+            'information-creative-media' => 'Diva Septiana Devani',
+            'business-affairs' => 'Aida Fitri Rahman',
+            'education' => 'Jessyca Hayfa',
+        ];
+
         $urutanKepala = 7;
-        foreach ($modelDepartemen as $departemen) {
+        foreach ($modelDepartemen as $kodeDept => $departemen) {
             $pengurusInti[] = [
                 'departemen_id' => $departemen->id,
-                'nama' => '[Placeholder] Kepala '.$departemen->nama_en,
+                'nama' => $namaKepalaDepartemen[$kodeDept],
                 'jabatan' => 'kepala_departemen',
                 'label_jabatan_id' => 'Kepala Departemen '.$departemen->nama_id,
                 'label_jabatan_en' => 'Head of '.$departemen->nama_en,
+                'foto_path' => "images/pengurus/kepala-{$kodeDept}.webp",
                 'urutan' => $urutanKepala++,
             ];
         }
@@ -194,32 +204,57 @@ class KepengurusanSeeder extends Seeder
             );
         }
 
-        $anggotaContoh = [
-            [
-                'departemen_id' => $modelDepartemen['education']->id,
-                'nama' => '[Placeholder] Anggota Education 01',
-                'jabatan' => 'anggota',
-                'label_jabatan_id' => 'Staf Departemen Education',
-                'label_jabatan_en' => 'Education Department Staff',
-                'urutan' => 20,
+        $daftarAnggotaPerDept = [
+            'membership-internal-relations' => [
+                'Deval Athaya Saputra',
+                'Aditya Irawan',
+                'Muhammad Juliansyah',
             ],
-            [
-                'departemen_id' => $modelDepartemen['education']->id,
-                'nama' => '[Placeholder] Anggota Education 02',
-                'jabatan' => 'anggota',
-                'label_jabatan_id' => 'Staf Departemen Education',
-                'label_jabatan_en' => 'Education Department Staff',
-                'urutan' => 21,
+            'public-relations-partnership' => [
+                'Muhammad Fathir Zharif',
+                'Rexsya Dwi Prayogi',
+                'Afif Affandi Hazwan',
             ],
-            [
-                'departemen_id' => $modelDepartemen['information-creative-media']->id,
-                'nama' => '[Placeholder] Anggota Media 01',
-                'jabatan' => 'anggota',
-                'label_jabatan_id' => 'Staf Informasi & Media Kreatif',
-                'label_jabatan_en' => 'Information & Creative Media Staff',
-                'urutan' => 22,
+            'secretariat' => [
+                'Yoga Eka Saputra',
+                'Rama Nuzul Ihsan',
+                'Aris Tri Cahya Wardhana',
+            ],
+            'information-creative-media' => [
+                'Monalisa Ester Pratika',
+                'Zhidan Iannov Saaba',
+                'Aqeela Nadya Syafwa',
+                'Muhammad Reza Afwan',
+                'Fathin Ahmad Zidan',
+            ],
+            'business-affairs' => [
+                'Rizki Wahyudi',
+                'Christian Dofarel',
+            ],
+            'education' => [
+                'Farel Dezal Rivano',
+                'Hafizhahtul Fitri',
+                'Dini Khoirunnisa Purba',
+                'Reina Gusti Nanda',
+                'Jhonatan Napitupulu',
             ],
         ];
+
+        $anggotaContoh = [];
+        $urutanAnggota = 20;
+        foreach ($daftarAnggotaPerDept as $kodeDept => $daftarNama) {
+            $departemen = $modelDepartemen[$kodeDept];
+            foreach ($daftarNama as $namaAnggota) {
+                $anggotaContoh[] = [
+                    'departemen_id' => $departemen->id,
+                    'nama' => $namaAnggota,
+                    'jabatan' => 'anggota',
+                    'label_jabatan_id' => 'Staf '.$departemen->nama_id,
+                    'label_jabatan_en' => $departemen->nama_en.' Staff',
+                    'urutan' => $urutanAnggota++,
+                ];
+            }
+        }
 
         foreach ($anggotaContoh as $anggota) {
             Pengurus::updateOrCreate(

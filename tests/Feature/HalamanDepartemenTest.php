@@ -23,9 +23,9 @@ class HalamanDepartemenTest extends TestCase
         $responsId = $this->get('/id/departemen/education');
         $responsId->assertStatus(200);
         $responsId->assertSee('Pendidikan & Pengembangan Teknis');
-        $responsId->assertSee('[Placeholder] Kepala Education');
-        $responsId->assertSee('[Placeholder] Anggota Education 01');
-        $responsId->assertSee('[Placeholder] Anggota Education 02');
+        $responsId->assertSee('Jessyca Hayfa');
+        $responsId->assertSee('Farel Dezal Rivano');
+        $responsId->assertSee('Hafizhahtul Fitri');
         $responsId->assertSee(route('en.departemen.detail', ['kode' => 'education']), false);
 
         $responsEn = $this->get('/en/departments/education');

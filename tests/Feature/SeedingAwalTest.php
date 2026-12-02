@@ -28,8 +28,8 @@ class SeedingAwalTest extends TestCase
         $this->assertDatabaseCount('departemen', 6);
         $this->assertDatabaseCount('relasi_periode_departemen', 6);
 
-        // Periode aktif 2026/2027: 2 Counselor + 1 Director + 3 Vice Director + 6 Kepala Departemen + 3 Anggota contoh = 15 pengurus
-        $this->assertDatabaseCount('pengurus', 15);
+        // Periode aktif 2026/2027: 2 Counselor + 1 Director + 3 Vice Director + 6 Kepala Departemen + 21 Anggota = 33 pengurus
+        $this->assertDatabaseCount('pengurus', 33);
         $this->assertDatabaseCount('acara', 4);
         $this->assertDatabaseCount('berita', 3);
         $this->assertDatabaseCount('galeri', 6);

@@ -165,10 +165,33 @@
 
                 @if ($daftarAnggota->isNotEmpty())
                     <div class="grid gap-px border border-[var(--color-hairline-light)] bg-[var(--color-hairline-light)] sm:grid-cols-2 lg:grid-cols-3">
-                        @foreach ($daftarAnggota as $anggota)
-                            <div class="bg-[var(--color-surface)] p-6">
-                                <x-kartu-pengurus :pengurus="$anggota" :media="$media" />
-                            </div>
+                        @foreach ($daftarAnggota as $index => $anggota)
+                            @php
+                                $fotoAnggota = $media->url($anggota->foto_path);
+                            @endphp
+                            <article class="flex flex-col justify-between bg-[var(--color-surface)] p-6">
+                                @if ($fotoAnggota)
+                                    <div class="mb-4 overflow-hidden">
+                                        <img
+                                            src="{{ $fotoAnggota }}"
+                                            alt="{{ $anggota->nama }}"
+                                            loading="lazy"
+                                            class="aspect-[3/4] w-full object-cover"
+                                        >
+                                    </div>
+                                @endif
+                                <div>
+                                    <p class="font-mono text-xs tracking-[0.08em] text-[var(--color-muted-gold)]">
+                                        {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
+                                    </p>
+                                    <h4 class="mt-2 font-display text-xl font-semibold text-[var(--color-deep-navy)]">
+                                        {{ $anggota->nama }}
+                                    </h4>
+                                    <p class="mt-1 font-mono text-[11px] tracking-[0.06em] uppercase text-[var(--color-ink-muted)]">
+                                        {{ $anggota->teksBilingual('label_jabatan', $localeAktif) ?? __('publik.departemen.anggota') }}
+                                    </p>
+                                </div>
+                            </article>
                         @endforeach
                     </div>
                 @else

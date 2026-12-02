@@ -34,7 +34,7 @@ class HalamanTentangTest extends TestCase
         $respons->assertSee('Hasby Fakhrezi Kamal');
         $respons->assertSee('Sofa Dwi Putra');
         $respons->assertSee('Muhammad Erwa Sandyka');
-        $respons->assertSee('[Placeholder] Kepala Education');
+        $respons->assertSee('Jessyca Hayfa');
 
         $responsEn = $this->get('/en/about');
         $responsEn->assertStatus(200);
