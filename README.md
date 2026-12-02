@@ -1,12 +1,12 @@
 # Website Resmi IEEE Student Branch Universitas Riau
 
-Repositori ini berisi kode sumber website resmi IEEE Student Branch Universitas Riau (`ieeesb.unri.ac.id`). Website ini menyajikan informasi organisasi, profil kepengurusan lintas periode, jadwal acara, berita, galeri dokumentasi, serta halaman pengantar pendaftaran anggota IEEE.
+Repositori ini berisi kode sumber website resmi IEEE Student Branch Universitas Riau (`ieeesb.unri.ac.id`). Website ini menyajikan informasi organisasi, profil kepengurusan lintas periode, jadwal acara, berita, galeri dokumentasi, halaman pengantar pendaftaran anggota IEEE, serta panel admin CMS untuk pengelolaan konten.
 
 ## Prasyarat Lingkungan
 
 Proyek ini dibangun dengan stack berikut:
 
-- PHP 8.4 (dikunci pada `config.platform.php` di `composer.json`)
+- PHP 8.4 (dikunci pada `config.platform.php: 8.4.1` di `composer.json`)
 - Composer 2.x
 - MySQL 8.0 atau MariaDB 10.6+
 - Node.js 22.x dan npm 11.x
@@ -46,28 +46,59 @@ npm run build
 php artisan serve
 ```
 
-## Konfigurasi Lingkungan
+Akun admin awal hasil seeder dapat digunakan di `/admin/masuk`:
 
-Beberapa variabel penting di `.env`:
+- Email: `admin@ieeesb.unri.ac.id`
+- Kata sandi bawaan: `IeeeSbUnri!2026` (segera ubah setelah masuk ke produksi)
 
-- `DB_CONNECTION=mysql` beserta `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` untuk koneksi MySQL.
-- `MEDIA_DRIVER` mendukung `local` (bawaan pengembangan), `r2` (Cloudflare R2 melalui S3 driver dengan `R2_*`), dan `cloudinary` (opsional dengan `CLOUDINARY_*`).
-- `GEMINI_API_KEY` dan `GEMINI_MODEL` digunakan oleh layanan terjemahan admin (`LayananTerjemahan`).
-- `CACHE_STORE=file` dan `SESSION_DRIVER=file` dipakai agar ramah terhadap batas sumber daya shared hosting.
+## Konfigurasi Media, Cache, dan Gemini AI
+
+Seluruh pengaturan layanan eksternal dikendalikan melalui berkas `.env`:
+
+- Penyimpanan media (`MEDIA_DRIVER`):
+  - `local`: bawaan pengembangan lokal, menyimpan gambar ke `storage/app/public` tanpa akun eksternal.
+  - `r2`: Cloudflare R2 berbasis S3 driver (`league/flysystem-aws-s3-v3`). Isi `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, `R2_ENDPOINT`, dan `R2_PUBLIC_URL`.
+  - `cloudinary`: kerangka opsional dengan variabel `CLOUDINARY_*`.
+- Terjemahan otomatis admin (`GEMINI_API_KEY` dan `GEMINI_MODEL`):
+  - Diisi menggunakan API key Google Gemini untuk mengaktifkan tombol terjemahan ID dan EN pada formulir admin.
+- Cache halaman publik (`CACHE_STORE=file` dan `SESSION_DRIVER=file`):
+  - Mengurangi beban proses PHP pada shared hosting. Cache otomatis dibersihkan setiap kali admin menyimpan perubahan, dan dapat disegarkan manual lewat tombol di Dashboard Admin.
 
 ## Pengujian
 
-Suite pengujian otomatis menggunakan PHPUnit dengan database SQLite in-memory sesuai konfigurasi `phpunit.xml`:
+Jalankan seluruh suite PHPUnit:
 
 ```bash
 php artisan test
 ```
 
-## Catatan Deploy cPanel (Zero-SSH)
+Validasi konfigurasi Composer dan build aset produksi:
 
-Aplikasi ini dirancang untuk berjalan di shared hosting cPanel tanpa akses SSH:
+```bash
+composer validate
+npm run build
+```
 
-1. Jalankan `npm run build` dan `composer install --no-dev --optimize-autoloader` di komputer lokal.
-2. Unggah berkas aplikasi tanpa menyertakan folder `node_modules`, `.git`, `tests`, dan berkas `.env` lokal.
-3. Letakkan inti Laravel di luar `public_html` dan arahkan isi folder `public/` ke direktori root domain `ieeesb.unri.ac.id`.
-4. Atur berkas `.env` produksi dengan `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`, `CACHE_STORE=file`, dan `MEDIA_DRIVER=r2`.
+## Panduan Deploy Zero-SSH ke cPanel
+
+Aplikasi ini dirancang agar berjalan di shared hosting cPanel tanpa akses SSH, dengan batas RAM 512 MB dan 8 Entry Processes.
+
+1. Di komputer lokal, jalankan skrip pengemasan untuk membangun aset Vite dan membuat arsip ZIP bersih tanpa `node_modules`, `tests`, `.git`, dan `.env` lokal:
+
+```powershell
+./scripts/kemas-cpanel.ps1 -OptimasiVendorNoDev
+```
+
+Setelah selesai mengemas, jalankan kembali `composer install` di lokal jika Anda ingin mengembalikan dependensi pengujian (`require-dev`).
+
+2. Ekspor database lokal ke berkas `.sql` (misalnya via `mysqldump -u root ieeesb_unri > ieeesb_unri.sql`) lalu impor melalui phpMyAdmin di cPanel.
+3. Di MultiPHP Manager cPanel, pastikan versi PHP untuk domain `ieeesb.unri.ac.id` diatur ke **PHP 8.4**.
+4. Ekstrak inti Laravel di luar `public_html` (misalnya `/home/USER/ieeesb_app`), lalu salin isi folder `public/` ke direktori root domain dan sesuaikan `index.php` merujuk contoh di `public/index.cpanel.example.php`.
+5. Buat berkas `.env` di `/home/USER/ieeesb_app/.env` dengan pengaturan produksi:
+   - `APP_ENV=production`
+   - `APP_DEBUG=false`
+   - `SESSION_SECURE_COOKIE=true`
+   - `CACHE_STORE=file`
+   - `SESSION_DRIVER=file`
+   - `MEDIA_DRIVER=r2` beserta kredensial Cloudflare R2
+6. Jika suatu saat mengubah data di luar panel admin, gunakan tombol **Segarkan Cache Halaman Publik** pada Dashboard `/admin`.

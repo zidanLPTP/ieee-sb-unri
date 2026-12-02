@@ -9,20 +9,25 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
- * Kerangka driver Cloudflare R2 berbasis S3-compatible Flysystem.
- * Siap diaktifkan melalui MEDIA_DRIVER=r2 dan kredensial R2_* pada .env.
+ * Driver penyimpanan media Cloudflare R2 berbasis S3-compatible Flysystem.
+ * Aktif otomatis saat MEDIA_DRIVER=r2 dan variabel R2_* diisi pada .env.
  */
 class LayananMediaR2 implements KontrakLayananMedia
 {
-    private ?Filesystem $disk = null;
+    public function __construct(
+        private ?Filesystem $disk = null,
+    ) {}
 
     public function unggah(UploadedFile $file, string $folder): string
     {
-        $folderBersih = trim(str_replace('..', '', $folder), '/');
+        $folderBersih = trim(preg_replace('/[^a-zA-Z0-9_\/-]/', '', $folder) ?? '', '/');
+        $folderBersih = str_replace('..', '', $folderBersih);
+        $folderFinal = $folderBersih !== '' ? $folderBersih : 'umum';
+
         $ekstensi = $file->guessExtension() ?: 'webp';
         $namaFile = Str::uuid()->toString().'.'.$ekstensi;
 
-        return $this->disk()->putFileAs($folderBersih, $file, $namaFile, 'public');
+        return $this->disk()->putFileAs($folderFinal, $file, $namaFile, 'public');
     }
 
     public function hapus(?string $path): void
