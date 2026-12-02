@@ -8,7 +8,7 @@
     class="grid border border-[var(--color-hairline-light)] bg-[var(--color-surface)] lg:grid-cols-12 lg:divide-x lg:divide-[var(--color-hairline-light)]"
 >
     {{-- Grid Kalender Bulanan --}}
-    <div class="p-6 lg:col-span-7">
+    <div class="p-4 sm:p-6 lg:col-span-7">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-hairline-light)] pb-4">
             <h3 class="font-display text-2xl font-semibold tracking-tight text-[var(--color-deep-navy)]" x-text="judulBulan"></h3>
             <div class="flex items-center border border-[var(--color-hairline-light)] divide-x divide-[var(--color-hairline-light)] font-mono text-xs">

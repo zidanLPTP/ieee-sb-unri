@@ -2,20 +2,20 @@
     'seksi' => [],
 ])
 
-{{-- Panel Kanan Melayang (Floating Overlay): State Idle Frosted Blur & State Hover Penggaris 0-100 --}}
+{{-- Panel Kanan Melayang: Transparan saat Idle, Frosted Glass & Penggaris 0-100 Penuh saat Hover --}}
 <aside
     data-scrollspy-nav
     data-hover="false"
     data-tema-aktif="gelap"
     aria-label="{{ __('publik.scrollspy.judul_panel') }}"
-    class="group/indeks fixed top-16 right-0 bottom-0 z-30 hidden select-none xl:flex"
+    class="fixed top-16 right-0 bottom-0 z-30 hidden select-none xl:flex"
 >
-    {{-- Lapisan Frosted Blur Adaptif yang Memudar Lembut ke Arah Kiri --}}
+    {{-- Lapisan Frosted Blur: Sepenuhnya Nonaktif (none/transparent) saat Idle, Aktif Lembut saat Hover --}}
     <div
         data-scrollspy-backdrop
         aria-hidden="true"
-        class="pointer-events-none absolute inset-y-0 right-0 -left-16 bg-[#151442]/50 backdrop-blur-md transition-all duration-300"
-        style="-webkit-mask-image: linear-gradient(to left, black 62%, transparent 100%); mask-image: linear-gradient(to left, black 62%, transparent 100%);"
+        class="pointer-events-none absolute inset-y-0 right-0 -left-14 hidden transition-opacity duration-200"
+        style="-webkit-mask-image: linear-gradient(to left, black 68%, transparent 100%); mask-image: linear-gradient(to left, black 68%, transparent 100%);"
     ></div>
 
     {{-- State Idle: Daftar Seksi Ringkas Rata Kanan --}}
@@ -30,29 +30,30 @@
                         href="#{{ $item['id'] }}"
                         data-scrollspy-target="{{ $item['id'] }}"
                         aria-current="false"
-                        class="group flex items-center justify-end gap-2 text-right text-[11px] leading-tight tracking-wide text-[var(--color-muted-on-dark)] opacity-50 transition-all duration-300 hover:opacity-100"
+                        class="group flex items-center justify-end gap-2 text-right text-[11px] leading-tight tracking-wide text-[var(--color-muted-on-dark)] opacity-55 transition-all duration-200 hover:opacity-100"
+                        style="text-shadow: 0 1px 6px rgba(21, 20, 66, 0.45);"
                     >
                         <span class="truncate">{{ $item['label'] }}</span>
                         <span
                             data-scrollspy-line
-                            class="h-px w-2.5 shrink-0 bg-current opacity-40 transition-all duration-300 group-hover:w-4"
+                            class="h-px w-2.5 shrink-0 bg-current opacity-40 transition-all duration-200 group-hover:w-4"
                         ></span>
                     </a>
                 @endforeach
             </div>
         </nav>
 
-        {{-- State Hover: Daftar Seksi Proporsional Sepanjang Tinggi Penggaris --}}
+        {{-- State Hover: Daftar Seksi Proporsional Sepanjang Tinggi Rel Kanan --}}
         <nav
             data-scrollspy-proporsional
-            class="pointer-events-none relative z-10 hidden w-48 py-6 pr-3"
+            class="pointer-events-none relative z-10 hidden h-full w-48 py-5 pr-3"
         >
             @foreach ($seksi as $item)
                 <a
                     href="#{{ $item['id'] }}"
                     data-scrollspy-prop-target="{{ $item['id'] }}"
                     aria-current="false"
-                    class="pointer-events-auto absolute right-3 flex -translate-y-1/2 items-center justify-end gap-2 text-right text-[11px] leading-none tracking-wide text-[var(--color-muted-on-dark)] opacity-60 transition-colors duration-200 hover:opacity-100"
+                    class="pointer-events-auto absolute right-3 flex -translate-y-1/2 items-center justify-end gap-2 text-right text-[11px] leading-none tracking-wide text-[var(--color-muted-on-dark)] opacity-65 transition-colors duration-200 hover:opacity-100"
                     style="top: 0%"
                 >
                     <span class="whitespace-nowrap">{{ $item['label'] }}</span>
@@ -62,10 +63,10 @@
         </nav>
     @endif
 
-    {{-- Jalur Penggaris Vertikal Kanan --}}
+    {{-- Jalur Penggaris Vertikal Kanan (Membentang Penuh Atas ke Bawah) --}}
     <div
         data-penggaris-kanan
-        class="relative z-10 flex w-14 flex-col justify-between border-l border-[var(--color-hairline-dark)] py-6 text-[var(--color-muted-on-dark)] transition-colors duration-300"
+        class="relative z-10 flex h-full w-14 flex-col justify-between border-l border-[var(--color-hairline-dark)] py-4 text-[var(--color-muted-on-dark)] transition-colors duration-200"
     >
         {{-- Ticks Ringkas Mode Idle (Kelipatan 10) --}}
         <div data-ticks-idle class="flex h-full flex-col justify-between">
@@ -85,10 +86,13 @@
                 @php
                     $isMajor = $i % 5 === 0;
                 @endphp
-                <div class="relative flex h-[2px] w-full items-center justify-start">
+                <div class="relative flex h-px w-full items-center justify-start">
                     @if ($isMajor)
-                        <span class="h-px w-3.5 bg-current opacity-50"></span>
-                        <span class="ml-1.5 font-mono text-[8px] leading-none tracking-wider opacity-65">
+                        <span class="h-px w-3.5 bg-current opacity-55"></span>
+                        <span
+                            data-ruler-num="{{ $i }}"
+                            class="ml-1.5 font-mono text-[8px] leading-none tracking-wider opacity-70"
+                        >
                             {{ $i }}
                         </span>
                     @else
@@ -112,10 +116,10 @@
             class="pointer-events-none absolute right-0 left-0 flex -translate-y-1/2 items-center transition-[top] duration-75"
             style="top: 0%"
         >
-            <span class="h-[2px] w-4 bg-[var(--color-golden-yellow)] transition-colors duration-300" data-scroll-progress-tick></span>
+            <span class="h-[2px] w-4 bg-[var(--color-golden-yellow)] transition-colors duration-200" data-scroll-progress-tick></span>
             <span
                 data-scroll-progress-label
-                class="ml-1 bg-[var(--color-midnight-blue)] px-1 font-mono text-[10px] font-semibold tracking-wider text-[var(--color-golden-yellow)] transition-colors duration-300"
+                class="ml-1 bg-[var(--color-midnight-blue)] px-1 font-mono text-[10px] font-semibold tracking-wider text-[var(--color-golden-yellow)] transition-colors duration-200"
             >
                 000%
             </span>

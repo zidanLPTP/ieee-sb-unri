@@ -313,10 +313,26 @@ function inisialisasiScrollspy() {
     const aturModeHover = (aktif) => {
         navKanan.dataset.hover = aktif ? 'true' : 'false';
 
-        if (navIdle) navIdle.classList.toggle('hidden', aktif);
-        if (navProporsional) navProporsional.classList.toggle('hidden', !aktif);
-        if (ticksIdle) ticksIdle.classList.toggle('hidden', aktif);
-        if (ticksHover) ticksHover.classList.toggle('hidden', !aktif);
+        if (backdrop) {
+            backdrop.classList.toggle('hidden', !aktif);
+            backdrop.classList.toggle('backdrop-blur-sm', aktif);
+        }
+        if (navIdle) {
+            navIdle.classList.toggle('hidden', aktif);
+            navIdle.classList.toggle('flex', !aktif);
+        }
+        if (navProporsional) {
+            navProporsional.classList.toggle('hidden', !aktif);
+            navProporsional.classList.toggle('block', aktif);
+        }
+        if (ticksIdle) {
+            ticksIdle.classList.toggle('hidden', aktif);
+            ticksIdle.classList.toggle('flex', !aktif);
+        }
+        if (ticksHover) {
+            ticksHover.classList.toggle('hidden', !aktif);
+            ticksHover.classList.toggle('flex', aktif);
+        }
         if (viewportBand) viewportBand.classList.toggle('hidden', !aktif);
         if (kursorGaris && !aktif) kursorGaris.classList.add('hidden');
 
@@ -362,9 +378,15 @@ function inisialisasiScrollspy() {
         const temaGelap = temaAktif === 'gelap';
 
         if (backdrop) {
-            backdrop.classList.toggle('bg-[#151442]/55', temaGelap);
-            backdrop.classList.toggle('bg-[#F8F7F4]/70', !temaGelap);
+            backdrop.classList.toggle('bg-[#151442]/45', temaGelap);
+            backdrop.classList.toggle('bg-[#F8F7F4]/65', !temaGelap);
         }
+
+        daftarTautan.forEach((tautan) => {
+            tautan.style.textShadow = temaGelap
+                ? '0 1px 6px rgba(21, 20, 66, 0.55)'
+                : '0 1px 6px rgba(248, 247, 244, 0.85)';
+        });
 
         if (penggarisKanan) {
             penggarisKanan.classList.toggle('border-[var(--color-hairline-dark)]', temaGelap);

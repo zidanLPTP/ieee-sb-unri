@@ -34,6 +34,14 @@ return [
             'visi_misi' => 'Visi, Misi & Pilar',
             'kepengurusan' => 'Kepengurusan',
         ],
+        'berita' => [
+            'utama' => 'Berita Utama',
+            'daftar' => 'Daftar Artikel',
+        ],
+        'galeri' => [
+            'pengantar' => 'Pengantar & Album',
+            'koleksi' => 'Koleksi Foto',
+        ],
     ],
     'status' => [
         'terbit' => 'Terbit',

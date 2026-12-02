@@ -34,6 +34,14 @@ return [
             'visi_misi' => 'Vision, Missions & Pillars',
             'kepengurusan' => 'Executive Board',
         ],
+        'berita' => [
+            'utama' => 'Featured Story',
+            'daftar' => 'All Articles',
+        ],
+        'galeri' => [
+            'pengantar' => 'Overview & Albums',
+            'koleksi' => 'Photo Archive',
+        ],
     ],
     'status' => [
         'terbit' => 'Published',

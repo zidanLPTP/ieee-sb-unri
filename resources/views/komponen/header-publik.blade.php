@@ -49,19 +49,19 @@
         <div class="flex items-stretch">
             <div
                 aria-label="{{ __('publik.navigasi.pengalih_bahasa') }}"
-                class="flex items-center border-l border-[var(--color-hairline-light)] px-3 font-mono text-xs sm:px-4"
+                class="flex items-center border-l border-[var(--color-hairline-light)] px-2 font-mono text-xs sm:px-4"
             >
                 <a
                     href="{{ ruteBahasaLain('id') }}"
                     data-lang-switch="id"
-                    class="px-2 py-1 transition-colors {{ $localeAktif === 'id' ? 'bg-[var(--color-midnight-blue)] font-semibold text-[var(--color-paper-on-dark)]' : 'text-[var(--color-ink-muted)] hover:text-[var(--color-midnight-blue)]' }}"
+                    class="flex min-h-[44px] min-w-[38px] items-center justify-center px-2 py-1 transition-colors sm:min-h-0 sm:min-w-0 {{ $localeAktif === 'id' ? 'bg-[var(--color-midnight-blue)] font-semibold text-[var(--color-paper-on-dark)]' : 'text-[var(--color-ink-muted)] hover:text-[var(--color-midnight-blue)]' }}"
                 >
                     ID
                 </a>
                 <a
                     href="{{ ruteBahasaLain('en') }}"
                     data-lang-switch="en"
-                    class="px-2 py-1 transition-colors {{ $localeAktif === 'en' ? 'bg-[var(--color-midnight-blue)] font-semibold text-[var(--color-paper-on-dark)]' : 'text-[var(--color-ink-muted)] hover:text-[var(--color-midnight-blue)]' }}"
+                    class="flex min-h-[44px] min-w-[38px] items-center justify-center px-2 py-1 transition-colors sm:min-h-0 sm:min-w-0 {{ $localeAktif === 'en' ? 'bg-[var(--color-midnight-blue)] font-semibold text-[var(--color-paper-on-dark)]' : 'text-[var(--color-ink-muted)] hover:text-[var(--color-midnight-blue)]' }}"
                 >
                     EN
                 </a>
@@ -79,7 +79,7 @@
                 @click="menuTerbuka = !menuTerbuka"
                 :aria-expanded="menuTerbuka.toString()"
                 aria-label="{{ __('publik.navigasi.buka_menu') }}"
-                class="flex items-center justify-center border-l border-[var(--color-hairline-light)] px-3.5 text-[var(--color-midnight-blue)] md:hidden"
+                class="flex min-h-[44px] min-w-[44px] items-center justify-center border-l border-[var(--color-hairline-light)] px-3 text-[var(--color-midnight-blue)] md:hidden"
             >
                 <svg x-show="!menuTerbuka" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
                     <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="square" />

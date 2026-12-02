@@ -72,10 +72,11 @@ Jalankan seluruh suite PHPUnit:
 php artisan test
 ```
 
-Validasi konfigurasi Composer dan build aset produksi:
+Validasi konfigurasi Composer, cek kelengkapan aset visual, dan build aset produksi:
 
 ```bash
 composer validate
+php artisan ieeesb:cek-aset
 npm run build
 ```
 
