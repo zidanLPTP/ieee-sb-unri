@@ -28,9 +28,12 @@ class HalamanTentangTest extends TestCase
         $respons->assertSee('Memperkuat IEEE SB UNRI sebagai organisasi yang profesional');
         $respons->assertSee('2026/2027');
         $respons->assertSee('2025/2026');
-        $respons->assertSee('[Placeholder] Nama Counselor I');
-        $respons->assertSee('[Placeholder] Nama Director');
-        $respons->assertSee('[Placeholder] Nama Vice Director I');
+        $respons->assertSee('Assoc. Prof. Dr. Yusnita Rahayu, S.T., M.Eng., SMIEEE');
+        $respons->assertSee('Ika Mayla Sari, S.T., M.T, MIEEE');
+        $respons->assertSee('Rangga Byian Tri Putra');
+        $respons->assertSee('Hasby Fakhrezi Kamal');
+        $respons->assertSee('Sofa Dwi Putra');
+        $respons->assertSee('Muhammad Erwa Sandyka');
         $respons->assertSee('[Placeholder] Kepala Education');
 
         $responsEn = $this->get('/en/about');
@@ -54,11 +57,11 @@ class HalamanTentangTest extends TestCase
         $responsArsip = $this->get('/id/tentang?periode=2025-2026');
         $responsArsip->assertStatus(200);
         $responsArsip->assertSee('Dr. Arsip Counselor');
-        $responsArsip->assertDontSee('[Placeholder] Nama Director');
+        $responsArsip->assertDontSee('Rangga Byian Tri Putra');
 
         // Parameter tidak valid harus aman dan fallback ke periode aktif 2026/2027
         $responsInvalid = $this->get('/id/tentang?periode=tidak-valid-999');
         $responsInvalid->assertStatus(200);
-        $responsInvalid->assertSee('[Placeholder] Nama Director');
+        $responsInvalid->assertSee('Rangga Byian Tri Putra');
     }
 }

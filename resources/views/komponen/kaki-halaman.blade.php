@@ -21,23 +21,19 @@
                     {{ __('publik.slogan') }}
                 </p>
 
-                <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--color-hairline-dark)] pt-5">
-                    <div class="border border-[var(--color-hairline-dark)] bg-[var(--color-surface)] px-3 py-2">
-                        <img
-                            src="{{ asset('images/merek/logo-ieee-indonesia.svg') }}"
-                            alt="IEEE Indonesia Section"
-                            loading="lazy"
-                            class="h-7 w-auto object-contain"
-                        >
-                    </div>
-                    <div class="border border-[var(--color-hairline-dark)] bg-[var(--color-surface)] px-3 py-2">
-                        <img
-                            src="{{ asset('images/merek/logo-unri.png') }}"
-                            alt="Universitas Riau"
-                            loading="lazy"
-                            class="h-7 w-auto object-contain"
-                        >
-                    </div>
+                <div class="mt-6 flex flex-wrap items-center gap-6 border-t border-[var(--color-hairline-dark)] pt-5">
+                    <img
+                        src="{{ asset('images/merek/logo-ieee-indonesia.svg') }}"
+                        alt="IEEE Indonesia Section"
+                        loading="lazy"
+                        class="h-9 w-auto object-contain"
+                    >
+                    <img
+                        src="{{ asset('images/merek/logo-unri.png') }}"
+                        alt="Universitas Riau"
+                        loading="lazy"
+                        class="h-10 w-auto object-contain"
+                    >
                 </div>
 
                 <div class="mt-5 border-t border-[var(--color-hairline-dark)] pt-5">
