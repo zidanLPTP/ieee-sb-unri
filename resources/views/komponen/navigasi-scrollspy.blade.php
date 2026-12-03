@@ -30,15 +30,19 @@
                     href="#{{ $item['id'] }}"
                     data-scrollspy-target="{{ $item['id'] }}"
                     data-scrollspy-index="{{ $index }}"
-                    data-scrollspy-label="{{ $item['label'] }}"
                     aria-current="{{ $index === 0 ? 'true' : 'false' }}"
-                    style="top: 0px; right: 16px; transform-origin: right center;"
-                    class="pointer-events-auto group absolute flex items-center justify-end gap-2 whitespace-nowrap text-right leading-tight tracking-wide transition-colors duration-200 hover:opacity-100 {{ $index === 0 ? 'text-sm font-bold opacity-100' : 'text-[11px] font-normal opacity-50' }}"
+                    style="top: 0px; right: 16px;"
+                    class="pointer-events-auto group absolute flex items-center justify-end gap-2 whitespace-nowrap text-right leading-tight tracking-wide transition-colors duration-200 motion-reduce:transition-none hover:opacity-100 {{ $index === 0 ? 'text-sm font-bold opacity-100' : 'text-[11px] font-normal opacity-50' }}"
                 >
-                    <span>{{ $item['label'] }}</span>
                     <span
-                        data-scrollspy-line
-                        class="h-px shrink-0 bg-current transition-all duration-200 {{ $index === 0 ? 'w-5 opacity-100' : 'w-2.5 opacity-40 group-hover:w-4' }}"
+                        data-scrollspy-label
+                        style="transform-origin: right center;"
+                        class="inline-block will-change-transform motion-reduce:transition-none"
+                    >{{ $item['label'] }}</span>
+                    <span
+                        data-scrollspy-garis
+                        style="transform-origin: right center;"
+                        class="h-px shrink-0 bg-current transition-[opacity,transform,width] duration-150 motion-reduce:transition-none {{ $index === 0 ? 'w-5' : 'w-2.5 group-hover:w-4' }}"
                     ></span>
                 </a>
             @endforeach
@@ -67,7 +71,7 @@
     {{-- Jalur Penggaris Vertikal Kanan (Membentang Penuh Atas ke Bawah) --}}
     <div
         data-penggaris-kanan
-        class="relative z-10 flex h-full w-14 flex-col justify-between border-l border-[var(--color-hairline-dark)] py-4 text-[var(--color-muted-on-dark)] transition-colors duration-200"
+        class="pointer-events-auto relative z-10 flex h-full w-14 flex-col justify-between border-l border-[var(--color-hairline-dark)] py-4 text-[var(--color-muted-on-dark)] transition-colors duration-200"
     >
         {{-- Ticks Ringkas Mode Idle (Kelipatan 10) --}}
         <div data-ticks-idle class="flex h-full flex-col justify-between">

@@ -384,35 +384,70 @@ function inisialisasiScrollspy() {
         const tinggiPanel = navIdle.getBoundingClientRect().height || (window.innerHeight - 64);
         const total = daftarTautan.length;
         const tinggiDokumen = document.documentElement.scrollHeight;
-        const batasBawah = window.scrollY + window.innerHeight >= tinggiDokumen - 24;
         const winH = window.innerHeight;
+        const maxScroll = Math.max(1, tinggiDokumen - winH - 24);
+        const scrollSekarang = Math.min(maxScroll, Math.max(0, window.scrollY));
+        const batasBawah = window.scrollY + winH >= tinggiDokumen - 24;
+
+        // Hitung titik batas terurut naik secara ketat agar jendela transisi tidak pernah tumpang tindih
+        const batas = [0];
+        if (total > 1) {
+            const minGap = Math.max(16, maxScroll / Math.max(2, total * 2.5));
+            for (let idx = 1; idx < total; idx++) {
+                const seksi = daftarSeksi[idx];
+                const seksiTop = seksi ? (seksi.getBoundingClientRect().top + window.scrollY) : (idx * (maxScroll / total));
+                const ideal = Math.max(minGap * idx, Math.min(maxScroll - minGap * (total - 1 - idx), seksiTop - winH * 0.35));
+                const nilai = Math.max(batas[idx - 1] + minGap, ideal);
+                batas.push(Math.min(maxScroll, nilai));
+            }
+        }
 
         daftarTautan.forEach((tautan, idx) => {
             const topY = 24 + idx * 24;
             const bottomY = Math.max(topY + 48, tinggiPanel - 28 - (total - 1 - idx) * 24);
+            const labelEl = tautan.querySelector('[data-scrollspy-label]');
+            const garisEl = tautan.querySelector('[data-scrollspy-garis]');
 
             let progres = 0;
-            if (idx === 0 || batasBawah || kurangiGerak) {
-                progres = idx === 0 || batasBawah ? 1 : 0;
+            if (idx === 0 || batasBawah) {
+                progres = 1;
+            } else if (kurangiGerak) {
+                progres = scrollSekarang >= batas[idx] ? 1 : 0;
             } else {
-                const seksi = daftarSeksi[idx];
-                if (seksi) {
-                    const seksiTop = seksi.getBoundingClientRect().top + window.scrollY;
-                    const mulai = seksiTop - winH * 0.55;
-                    const selesai = seksiTop - winH * 0.18;
-                    const rentang = Math.max(1, selesai - mulai);
-                    progres = Math.min(1, Math.max(0, (window.scrollY - mulai) / rentang));
-                }
+                const low = idx === 1 ? 0 : (batas[idx - 1] + batas[idx]) / 2;
+                const high = idx === total - 1 ? maxScroll : (batas[idx] + batas[idx + 1]) / 2;
+                const jarakKiri = batas[idx] - low;
+                const jarakKanan = high - batas[idx];
+                const halfSpan = Math.max(4, Math.min(jarakKiri * 0.85, jarakKanan * 0.85, winH * 0.16));
+                const mulai = batas[idx] - halfSpan;
+                const selesai = batas[idx] + halfSpan;
+                const rentang = Math.max(1, selesai - mulai);
+                const raw = Math.min(1, Math.max(0, (scrollSekarang - mulai) / rentang));
+                progres = raw <= 0 ? 0 : raw >= 1 ? 1 : raw * raw * (3 - 2 * raw);
             }
 
+            const dalamTransisi = !kurangiGerak && progres > 0 && progres < 1;
             const y = bottomY + (topY - bottomY) * progres;
-            const sudut = progres > 0.005 && progres < 0.995
-                ? -90 * Math.sin(progres * Math.PI)
-                : 0;
+            const sudut = dalamTransisi ? -90 * Math.sin(progres * Math.PI) : 0;
 
             tautan.dataset.scrollspyProgres = progres.toFixed(3);
             tautan.dataset.scrollspySudut = sudut.toFixed(1);
-            tautan.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotate(${sudut.toFixed(1)}deg)`;
+            tautan.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+
+            if (labelEl) {
+                labelEl.style.transform = `rotate(${sudut.toFixed(1)}deg)`;
+            }
+            if (garisEl) {
+                if (dalamTransisi) {
+                    garisEl.style.transitionDuration = '0ms';
+                    garisEl.style.opacity = '0';
+                    garisEl.style.transform = 'scaleX(0)';
+                } else {
+                    garisEl.style.transitionDuration = kurangiGerak ? '0ms' : '150ms';
+                    garisEl.style.opacity = '1';
+                    garisEl.style.transform = 'scaleX(1)';
+                }
+            }
         });
     };
 
@@ -466,7 +501,7 @@ function inisialisasiScrollspy() {
 
         daftarTautan.forEach((tautan) => {
             const cocok = tautan.dataset.scrollspyTarget === idAktif;
-            const garis = tautan.querySelector('[data-scrollspy-line]');
+            const garis = tautan.querySelector('[data-scrollspy-garis]');
 
             tautan.setAttribute('aria-current', cocok ? 'true' : 'false');
 
@@ -487,15 +522,15 @@ function inisialisasiScrollspy() {
                 tautan.classList.add('text-sm', 'font-bold', 'opacity-100');
                 tautan.classList.add(temaGelap ? 'text-[var(--color-golden-yellow)]' : 'text-[var(--color-midnight-blue)]');
                 if (garis) {
-                    garis.classList.remove('w-2.5', 'opacity-40');
-                    garis.classList.add('w-5', 'opacity-100');
+                    garis.classList.remove('w-2.5');
+                    garis.classList.add('w-5');
                 }
             } else {
                 tautan.classList.add('text-[11px]', 'font-normal', 'opacity-50');
                 tautan.classList.add(temaGelap ? 'text-[var(--color-muted-on-dark)]' : 'text-[var(--color-ink-muted)]');
                 if (garis) {
-                    garis.classList.remove('w-5', 'opacity-100');
-                    garis.classList.add('w-2.5', 'opacity-40');
+                    garis.classList.remove('w-5');
+                    garis.classList.add('w-2.5');
                 }
             }
         });
